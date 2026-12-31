@@ -1,11 +1,12 @@
-// Prova da correção: print sem cortes, voz IA por cena, controles só
-// com símbolos, sem sumário duplicado, curso único substituindo o antigo.
+// Prova das 8 aulas: print sem cortes, voz IA por cena, controles só
+// com símbolos, índice das aulas para escolha, sem sumário duplicado,
+// curso único substituindo o antigo.
 import { existsSync, readFileSync, statSync } from 'node:fs';
-const dados = JSON.parse(readFileSync('public/dados/cursos/professor-4-v2.json', 'utf8'));
+const dados = JSON.parse(readFileSync('public/dados/cursos/professor-8-v1.json', 'utf8'));
 const comp = readFileSync('src/dalet/modules/AulasProfessorSection.tsx', 'utf8');
 const cursos = readFileSync('src/dalet/modules/CursosIdiomasSection.tsx', 'utf8');
 let n = 0; const ok = (c: boolean, m: string) => { n++; if (!c) throw new Error(m); };
-ok(dados.aulas.length === 4, '4 aulas');
+ok(dados.aulas.length === 8, '8 aulas');
 for (const a of dados.aulas) {
   ok(a.scenes.length === 6, `${a.num} 6 cenas`);
   const palavras = a.scenes.reduce((t: number, s: { s: string }) => t + s.s.split(/\s+/).length, 0);
@@ -20,6 +21,14 @@ ok(!comp.includes('speechSynthesis'), 'sem voz do aparelho');
 ok(comp.includes('preload="none"') && comp.includes('preservesPitch'), 'áudio só da cena, velocidade sem mudar o tom');
 ok(comp.includes('atob') && comp.includes("type: 'audio/mpeg'"), 'voz da cena decodificada ao tocar');
 ok(!comp.includes('Sumário') && !comp.includes('<dialog'), 'sem sumário duplicado');
+ok(comp.includes('Índice das aulas') && comp.includes('indexbtn') && comp.includes('☰'), 'botão do índice das aulas');
+ok(comp.includes('aria-expanded={indexOpen}') && comp.includes('aria-label="Índice das aulas"'), 'índice acessível');
+ok(comp.includes('Buscar aula no índice') && comp.includes('buscaIndice'), 'busca dentro do índice');
+ok(comp.includes('idiomas.map') && comp.includes('className="grupo"'), 'índice agrupado por idioma');
+ok(comp.includes('a.objective') && comp.includes('aula atual'), 'índice com título, objetivo e aula atual marcada');
+ok(comp.includes('setIndexOpen(false)') && comp.includes("e.key === 'Escape'"), 'escolher, fechar e Esc fecham o índice');
+ok(comp.includes('.index .lista{flex:1;min-height:0;overflow-y:auto'), 'índice rola só dentro do painel');
+ok(dados.aulas.every((a: { title: string; objective: string }) => a.title && a.objective), 'toda aula tem título e objetivo para o índice');
 for (const rotulo of ['Iniciar', 'Anterior', 'Próxima', 'Automático', 'Música de fundo', 'Anotações', 'Tela inteira']) {
   ok(!comp.includes(`>${rotulo}</button>`) && !comp.includes(`${rotulo}:`), `controle só símbolo: ${rotulo}`);
 }
@@ -28,4 +37,8 @@ ok(!comp.includes('drop-shadow'), 'sem sombra pesada na animação');
 ok(comp.includes('prefers-reduced-motion'), 'movimento reduzido respeitado');
 ok(cursos.includes('AulasProfessorSection') && !cursos.includes('carregarCurso') && !cursos.includes('hebraico-1-24'), 'curso único, antigo substituído');
 ok(comp.includes('dalet-curso-anotacoes-v1'), 'anotações do curso salvas');
+ok(comp.includes('professor-8-v1.json'), 'componente lê os dados das 8 aulas');
+ok(comp.includes('repeat(8,minmax(0,1fr))'), '8 cards em uma fileira na tela larga');
+const titulos = dados.aulas.map((a: { lang: string; num: string }) => `${a.lang} ${a.num}`);
+ok(new Set(titulos).size === 8, 'sem aula duplicada');
 console.log(`check-aulas-professor: ${n} verificações verdes`);

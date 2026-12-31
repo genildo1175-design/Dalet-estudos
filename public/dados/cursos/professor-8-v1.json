@@ -1,0 +1,534 @@
+{
+ "versao": 1,
+ "aulas": [
+  {
+   "lang": "Hebraico bíblico",
+   "num": "Aula 1",
+   "title": "O sistema consonantal e a direção da leitura",
+   "objective": "Ao final, você reconhece a natureza consonantal da escrita, lê da direita para a esquerda e distingue letras finais e pares gráficos semelhantes.",
+   "quiz": {
+    "q": "Em בְּרֵאשִׁית, qual é a primeira letra na ordem de leitura?",
+    "o": [
+     "ת, à esquerda",
+     "ב, à direita",
+     "שׁ, no meio"
+    ],
+    "a": 1,
+    "why": "Correto: a leitura começa pela direita; ב abre a palavra."
+   },
+   "scenes": [
+    {
+     "g": "open",
+     "gaze": "student",
+     "h": "Uma língua, um sistema de escrita",
+     "b": "<div class=\"big\">בְּרֵאשִׁית</div><p style=\"text-align:center\"><i>bereshit</i> · “no princípio” · Gênesis 1:1</p>",
+     "s": "Bem-vindo ao curso de hebraico bíblico. Nosso método será universitário, mas direto: cada regra nascerá de uma palavra real do texto, será explicada com precisão e depois verificada em leitura. Começamos por bereshit, a primeira palavra de Gênesis. Antes de traduzir, precisamos enxergar o sistema: o hebraico bíblico é escrito, em sua base, por consoantes, e a leitura avança da direita para a esquerda.",
+     "audio": "/audio/cursos/professor/hebraico-1-cena1.mp3.b64.txt"
+    },
+    {
+     "g": "point",
+     "gaze": "board",
+     "h": "Vinte e duas consoantes",
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>א–ה</b><span>álef a hê</span></div><div class=\"cell\"><b>ו–י</b><span>vav a yod</span></div><div class=\"cell\"><b>כ–ת</b><span>kaf a tav</span></div></div><p>São 22 sinais consonantais básicos.</p>",
+     "s": "O alfabeto possui vinte e duas consoantes. Alguns sinais também ajudam a indicar vogais em certas posições; são as chamadas matres lectionis, “mães de leitura”, especialmente álef, hê, vav e yod. Isso não transforma o sistema em alfabeto vocálico como o português. A estrutura da palavra continua apoiada nas consoantes, e é por isso que reconhecer a raiz consonantal será decisivo para morfologia e exegese.",
+     "audio": "/audio/cursos/professor/hebraico-1-cena2.mp3.b64.txt"
+    },
+    {
+     "g": "write",
+     "gaze": "board",
+     "h": "Cinco formas finais",
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>ך ם ן</b><span>kaf · mem · nun</span></div><div class=\"cell\"><b>ף ץ</b><span>pe · tsadi</span></div><div class=\"cell\"><b>מֶלֶךְ</b><span>mélekh · rei</span></div></div>",
+     "s": "Cinco letras assumem forma especial quando encerram a palavra: kaf, mem, nun, pe e tsadi. Não são letras novas nem sons novos; é apenas grafia posicional. Em mélekh, rei, o kaf final aparece como ך. O estudante deve automatizar esse reconhecimento, porque uma pausa para decifrar a forma final quebra a leitura da frase e prejudica a percepção da sintaxe.",
+     "audio": "/audio/cursos/professor/hebraico-1-cena3.mp3.b64.txt"
+    },
+    {
+     "g": "point",
+     "gaze": "board",
+     "h": "Precisão gráfica",
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>ד / ר</b><span>canto reto / curvo</span></div><div class=\"cell\"><b>ה / ח / ת</b><span>abertura e traços</span></div><div class=\"cell\"><b>ב / כ</b><span>base e curva</span></div></div>",
+     "s": "A leitura acadêmica exige precisão gráfica. Dálet e rêsh diferem pelo canto; hê, het e tav exigem atenção aos traços superiores e às aberturas; bet e kaf podem ser confundidos em fontes pequenas. Um único sinal altera raiz, lexema e interpretação. Por isso, nesta etapa, leia devagar e nomeie a letra antes de pronunciar a palavra. Velocidade virá da exatidão repetida, não de adivinhação pelo contexto.",
+     "audio": "/audio/cursos/professor/hebraico-1-cena4.mp3.b64.txt"
+    },
+    {
+     "g": "open",
+     "gaze": "student",
+     "h": "Raiz e padrão",
+     "b": "<div class=\"big\">שׁ־מ־ר</div><p style=\"text-align:center\">guardar · שָׁמַר · שֹׁמֵר · מִשְׁמָר</p>",
+     "s": "Observe a raiz shin, mem, rêsh, ligada à ideia de guardar. Ela aparece em formas verbais e nominais diferentes. O hebraico organiza grande parte do vocabulário por raízes consonantais combinadas a padrões vocálicos e afixos. Quem aprende apenas traduções isoladas fica dependente do dicionário; quem reconhece raiz e padrão começa a prever formas, comparar ocorrências e argumentar exegeticamente com evidência morfológica.",
+     "audio": "/audio/cursos/professor/hebraico-1-cena5.mp3.b64.txt"
+    },
+    {
+     "g": "count",
+     "gaze": "student",
+     "h": "Síntese da aula",
+     "b": "<p><span class=\"hl\">1.</span> Leia da direita para a esquerda.</p><p><span class=\"hl\">2.</span> Identifique consoantes e formas finais.</p><p><span class=\"hl\">3.</span> Procure a raiz antes de traduzir.</p>",
+     "s": "Síntese: leia da direita para a esquerda, reconheça as vinte e duas consoantes e as cinco formas finais, diferencie letras semelhantes e procure a raiz antes de traduzir. Agora responda à verificação abaixo. Na próxima aula, estudaremos os sinais vocálicos massoréticos, a sílaba, o shevá e o dagesh, que transformam a sequência consonantal em leitura controlada e analisável.",
+     "audio": "/audio/cursos/professor/hebraico-1-cena6.mp3.b64.txt"
+    }
+   ]
+  },
+  {
+   "lang": "Hebraico bíblico",
+   "num": "Aula 2",
+   "title": "Vogais massoréticas, sílaba, shevá e dagesh",
+   "objective": "Ao final, você identifica as principais vogais, divide sílabas, distingue shevá vocal de silencioso e explica as funções básicas do dagesh.",
+   "quiz": {
+    "q": "Em בְּרֵאשִׁית, o ponto dentro do ב é:",
+    "o": [
+     "dagesh",
+     "acento de frase",
+     "sinal de plural"
+    ],
+    "a": 0,
+    "why": "Correto: é dagesh; aqui marca a pronúncia forte do bet."
+   },
+   "scenes": [
+    {
+     "g": "open",
+     "gaze": "student",
+     "h": "A vocalização massorética",
+     "b": "<div class=\"big\">דָּבָר</div><p style=\"text-align:center\"><i>davar</i> · palavra, coisa, assunto</p>",
+     "s": "Na aula anterior, vimos a estrutura consonantal. Agora entram os sinais vocálicos preservados e sistematizados pela tradição massorética. Em davar, os pontos e traços orientam a pronúncia e também registram uma interpretação antiga do texto. Eles não são enfeite tipográfico: distinguem formas, indicam sílabas e, em muitos casos, decidem se uma sequência é substantivo, verbo ou construção gramatical específica.",
+     "audio": "/audio/cursos/professor/hebraico-2-cena1.mp3.b64.txt"
+    },
+    {
+     "g": "point",
+     "gaze": "board",
+     "h": "Vogais principais",
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>ַ ָ</b><span>patah · qamats</span></div><div class=\"cell\"><b>ֶ ֵ ִ</b><span>segol · tsere · hiriq</span></div><div class=\"cell\"><b>ֹ וּ ֻ</b><span>holam · shureq · qubuts</span></div></div>",
+     "s": "As vogais principais se organizam em famílias de timbre a, e, i, o e u, com diferenças de quantidade e de comportamento em sílaba aberta ou fechada. Para leitura inicial, reconheça patah e qamats, segol e tsere, hiriq, holam, shureq e qubuts. A análise avançada perguntará também por redução vocálica, acento e posição na palavra, porque a mesma raiz pode mudar de vocalização conforme flexão e contexto prosódico.",
+     "audio": "/audio/cursos/professor/hebraico-2-cena2.mp3.b64.txt"
+    },
+    {
+     "g": "write",
+     "gaze": "board",
+     "h": "Sílaba aberta e fechada",
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>דָּ־בָר</b><span>da-var</span></div><div class=\"cell\"><b>מֶ־לֶךְ</b><span>me-lekh</span></div><div class=\"cell\"><b>בְּ־רֵא־שִׁית</b><span>be-re-shit</span></div></div>",
+     "s": "A sílaba hebraica normalmente começa por consoante. Ela é aberta quando termina em vogal e fechada quando termina em consoante. Essa distinção explica grande parte da alternância entre vogais longas e breves e ajuda a prever reduções quando sufixos são acrescentados. Antes de decorar paradigmas, treine dividir a palavra em sílabas e localizar o acento; a morfologia se torna muito menos arbitrária.",
+     "audio": "/audio/cursos/professor/hebraico-2-cena3.mp3.b64.txt"
+    },
+    {
+     "g": "point",
+     "gaze": "board",
+     "h": "Shevá: vocal ou silencioso",
+     "b": "<div class=\"big\">בְּרֵאשִׁית</div><p style=\"text-align:center\">shevá inicial vocal · leitura breve</p><div class=\"rule\"></div><p>Após vogal breve em sílaba fechada, tende a ser silencioso.</p>",
+     "s": "O shevá, dois pontos verticais, pode ser vocal, com pronúncia muito breve, ou silencioso, marcando fechamento de sílaba. No início de bereshit, ele é vocal. Depois de vogal breve em sílaba fechada, geralmente é silencioso. Há regras adicionais envolvendo consoantes iguais, guturais e posição do acento. O ponto acadêmico é este: não pronuncie automaticamente todo shevá; determine sua função pela estrutura silábica.",
+     "audio": "/audio/cursos/professor/hebraico-2-cena4.mp3.b64.txt"
+    },
+    {
+     "g": "count",
+     "gaze": "student",
+     "h": "Dagesh: dois trabalhos",
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>בּ / ב</b><span>forte / fricativo</span></div><div class=\"cell\"><b>קִטֵּל</b><span>geminação</span></div><div class=\"cell\"><b>הַמֶּלֶךְ</b><span>assimilação do artigo</span></div></div>",
+     "s": "O dagesh é o ponto dentro da consoante. Nas letras begadkefat, ele pode indicar pronúncia oclusiva em oposição à fricativa. Em outros contextos, marca geminação, isto é, consoante dobrada, função central em temas verbais como o piel e também resultado de assimilação, como no artigo definido antes de substantivo. Portanto, pergunte sempre: este ponto altera pronúncia, representa duplicação morfológica ou resulta de assimilação fonética?",
+     "audio": "/audio/cursos/professor/hebraico-2-cena5.mp3.b64.txt"
+    },
+    {
+     "g": "open",
+     "gaze": "student",
+     "h": "Leitura controlada",
+     "b": "<p><span class=\"hl\">Consoante → vogal → sílaba → acento → forma.</span></p><p>Essa ordem evita tradução por impressão visual.</p>",
+     "s": "Feche a aula com um procedimento: identifique consoantes, sinais vocálicos, sílabas, acento e só então a forma gramatical. Aplique isso a bereshit e davar, em voz alta, sem pressa. Responda à verificação. Na sequência do curso, entraremos em substantivos, gênero, número, estado construto e artigo, sempre retornando ao texto para que a gramática sirva à leitura, e não o contrário.",
+     "audio": "/audio/cursos/professor/hebraico-2-cena6.mp3.b64.txt"
+    }
+   ]
+  },
+  {
+   "lang": "Grego bíblico",
+   "num": "Aula 1",
+   "title": "Alfabeto, fonologia e acentuação do koiné",
+   "objective": "Ao final, você lê o alfabeto grego, reconhece ditongos e espíritos, e entende a função básica do acento na leitura do Novo Testamento.",
+   "quiz": {
+    "q": "Em λόγος, o acento agudo está sobre:",
+    "o": [
+     "lambda",
+     "ômicron",
+     "sigma final"
+    ],
+    "a": 1,
+    "why": "Correto: λόγος acentua o ômicron."
+   },
+   "scenes": [
+    {
+     "g": "open",
+     "gaze": "student",
+     "h": "Grego koiné, língua do Novo Testamento",
+     "b": "<div class=\"big\">λόγος</div><p style=\"text-align:center\"><i>lógos</i> · palavra, discurso, razão</p>",
+     "s": "Bem-vindo ao grego bíblico. Estudaremos o koiné, a língua comum do período helenístico e romano, com atenção à morfologia, à sintaxe e ao uso real no Novo Testamento. Começamos por lógos. Para ler com responsabilidade, não basta reconhecer letras: é preciso dominar sons, acento, espíritos e a relação entre grafia histórica e pronúncia adotada no curso, que será declarada com transparência.",
+     "audio": "/audio/cursos/professor/grego-1-cena1.mp3.b64.txt"
+    },
+    {
+     "g": "point",
+     "gaze": "board",
+     "h": "Vinte e quatro letras",
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>Αα Ββ Γγ Δδ</b><span>alfa a delta</span></div><div class=\"cell\"><b>Εε Ζζ Ηη Θθ</b><span>épsilon a theta</span></div><div class=\"cell\"><b>Σσ/ς Ωω</b><span>sigma · ômega</span></div></div>",
+     "s": "O alfabeto grego tem vinte e quatro letras. Observe desde já o sigma final, escrito ς no fim da palavra, e a diferença entre épsilon e eta, ômicron e ômega. Algumas letras representam sons sem equivalente exato em português, como theta, khi e phi em sua realização histórica. A transliteração ajuda no início, mas a meta é ler diretamente o grego e reconhecer formas sem converter cada palavra ao alfabeto latino.",
+     "audio": "/audio/cursos/professor/grego-1-cena2.mp3.b64.txt"
+    },
+    {
+     "g": "write",
+     "gaze": "board",
+     "h": "Vogais e ditongos",
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>αι ει οι</b><span>ai · ei · oi</span></div><div class=\"cell\"><b>αυ ευ ου</b><span>au · eu · ou</span></div><div class=\"cell\"><b>ᾳ ῃ ῳ</b><span>iota subscrito</span></div></div>",
+     "s": "As vogais podem ser breves ou longas, e os ditongos combinam duas vogais numa mesma sílaba. O iota subscrito, como em ᾳ, é historicamente importante e aparece em terminações de dativo; na pronúncia escolar moderna ele normalmente não é articulado separadamente. Distinguir ditongo de vogais em sílabas separadas afeta acentuação, métrica em textos poéticos e, sobretudo, a segmentação morfológica das terminações.",
+     "audio": "/audio/cursos/professor/grego-1-cena3.mp3.b64.txt"
+    },
+    {
+     "g": "point",
+     "gaze": "board",
+     "h": "Espíritos e acentos",
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>ἀ / ἁ</b><span>suave / áspero</span></div><div class=\"cell\"><b>ά ὰ ᾶ</b><span>agudo · grave · circunflexo</span></div><div class=\"cell\"><b>ἐν ἀρχῇ</b><span>João 1:1</span></div></div>",
+     "s": "Palavra iniciada por vogal recebe espírito suave ou áspero; o áspero representa aspiração inicial na tradição clássica. Os acentos agudo, grave e circunflexo seguem regras de posição e quantidade vocálica. Em en arkhê, no princípio, observe espírito, acento e iota subscrito. A acentuação não é ornamento editorial: ela auxilia pronúncia, distingue formas e revela como os editores entenderam a estrutura da palavra.",
+     "audio": "/audio/cursos/professor/grego-1-cena4.mp3.b64.txt"
+    },
+    {
+     "g": "open",
+     "gaze": "student",
+     "h": "Pronúncia declarada",
+     "b": "<p><span class=\"hl\">Reconstruída, erasmiana ou moderna?</span></p><p>O curso declara o sistema e mantém consistência.</p>",
+     "s": "Há sistemas diferentes de pronúncia: reconstruído, erasmiano escolar e grego moderno. Nenhum deve ser apresentado como se fosse gravação do século primeiro. O procedimento acadêmico é declarar o sistema, manter consistência e saber onde ele simplifica a história fonética. Para exegese, o essencial é reconhecer grafia, morfologia e sintaxe; a pronúncia serve à leitura fluente e à memorização, sem virar argumento teológico indevido.",
+     "audio": "/audio/cursos/professor/grego-1-cena5.mp3.b64.txt"
+    },
+    {
+     "g": "count",
+     "gaze": "student",
+     "h": "Síntese da aula",
+     "b": "<p><span class=\"hl\">Letra → som → sílaba → acento → forma.</span></p><p>Leia λόγος e ἐν ἀρχῇ em voz alta.</p>",
+     "s": "Síntese: domine as vinte e quatro letras, o sigma final, vogais longas e breves, ditongos, espíritos e acentos. Leia lógos e en arkhê em voz alta, marcando a sílaba tônica. Depois responda à verificação. Na próxima aula, estudaremos substantivos, gênero, número e casos, porque no grego a função sintática é indicada sobretudo pelas terminações, e não apenas pela ordem das palavras.",
+     "audio": "/audio/cursos/professor/grego-1-cena6.mp3.b64.txt"
+    }
+   ]
+  },
+  {
+   "lang": "Grego bíblico",
+   "num": "Aula 2",
+   "title": "Substantivos, casos e artigo definido",
+   "objective": "Ao final, você distingue nominativo, genitivo, dativo, acusativo e vocativo, e reconhece o artigo como marcador de gênero, número e caso.",
+   "quiz": {
+    "q": "Em τοῦ λόγου, a forma indica principalmente:",
+    "o": [
+     "nominativo singular",
+     "genitivo singular",
+     "acusativo plural"
+    ],
+    "a": 1,
+    "why": "Correto: τοῦ λόγου é genitivo singular."
+   },
+   "scenes": [
+    {
+     "g": "open",
+     "gaze": "student",
+     "h": "A terminação carrega a função",
+     "b": "<div class=\"big\">ὁ λόγος</div><p style=\"text-align:center\">“a palavra” · nominativo singular masculino</p>",
+     "s": "No grego, a terminação do substantivo e do artigo informa gênero, número e caso. Em ho lógos, temos nominativo singular masculino. Isso permite ordem de palavras mais flexível que a do português e cria possibilidades de ênfase que o tradutor precisa perceber. A pergunta exegética não é somente “qual é a tradução?”, mas “que função esta forma exerce na oração e por que o autor a colocou nesta posição?”",
+     "audio": "/audio/cursos/professor/grego-2-cena1.mp3.b64.txt"
+    },
+    {
+     "g": "point",
+     "gaze": "board",
+     "h": "Os cinco casos",
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>Nominativo</b><span>sujeito / predicado</span></div><div class=\"cell\"><b>Genitivo</b><span>relação / origem</span></div><div class=\"cell\"><b>Dativo</b><span>interesse / meio / lugar</span></div></div><div class=\"grid\"><div class=\"cell\"><b>Acusativo</b><span>objeto / extensão</span></div><div class=\"cell\"><b>Vocativo</b><span>chamamento</span></div><div class=\"cell\"><b>Contexto</b><span>decide o uso</span></div></div>",
+     "s": "Os casos principais são nominativo, genitivo, dativo, acusativo e vocativo. Em linhas gerais: nominativo para sujeito e predicado; genitivo para relação, posse, origem e separação; dativo para interesse, instrumento e localização; acusativo para objeto e extensão; vocativo para chamamento. Essas são portas de entrada, não traduções automáticas. Cada caso possui usos variados, e o contexto sintático decide a função concreta.",
+     "audio": "/audio/cursos/professor/grego-2-cena2.mp3.b64.txt"
+    },
+    {
+     "g": "write",
+     "gaze": "board",
+     "h": "Paradigma de λόγος",
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>ὁ λόγος</b><span>nominativo</span></div><div class=\"cell\"><b>τοῦ λόγου</b><span>genitivo</span></div><div class=\"cell\"><b>τῷ λόγῳ</b><span>dativo</span></div></div><div class=\"grid\"><div class=\"cell\"><b>τὸν λόγον</b><span>acusativo</span></div><div class=\"cell\"><b>λόγε</b><span>vocativo</span></div><div class=\"cell\"><b>οἱ λόγοι</b><span>plural</span></div></div>",
+     "s": "Observe o paradigma singular de lógos: ho lógos, tou lógou, tôi lógôi, ton lógon e o vocativo lóge. O artigo acompanha gênero, número e caso e frequentemente ajuda a identificar a função mesmo quando a terminação do substantivo é ambígua. Memorize o paradigma em voz alta, mas sempre ligado a frases; paradigma sem sintaxe vira lista morta, enquanto forma reconhecida em contexto se transforma em leitura.",
+     "audio": "/audio/cursos/professor/grego-2-cena3.mp3.b64.txt"
+    },
+    {
+     "g": "point",
+     "gaze": "board",
+     "h": "Gênero gramatical",
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>ὁ</b><span>masculino</span></div><div class=\"cell\"><b>ἡ</b><span>feminino</span></div><div class=\"cell\"><b>τό</b><span>neutro</span></div></div><p>Gênero gramatical não equivale a sexo natural.</p>",
+     "s": "O grego possui masculino, feminino e neutro. Gênero gramatical não equivale necessariamente a sexo natural; é uma classe morfológica que governa concordância de artigo, adjetivo, pronome e particípio. Em João um, a concordância ajuda a acompanhar referentes e relações. Um erro comum é construir teologia sobre gênero gramatical isolado; o procedimento correto é analisar concordância, referente e construção completa.",
+     "audio": "/audio/cursos/professor/grego-2-cena4.mp3.b64.txt"
+    },
+    {
+     "g": "open",
+     "gaze": "student",
+     "h": "Artigo e ausência de artigo",
+     "b": "<div class=\"big\">θεὸς ἦν ὁ λόγος</div><p style=\"text-align:center\">João 1:1 · ordem e artigo importam</p>",
+     "s": "O artigo definido pode indicar referente conhecido, classe, posse implícita ou função substantivadora. Sua ausência também pode ser significativa, mas não autoriza tradução automática por um artigo indefinido. Em theós ên ho lógos, ordem, artigo e predicado exigem análise sintática cuidadosa. Gramática não resolve sozinha toda a teologia do versículo, porém impede leituras que ignoram a construção grega.",
+     "audio": "/audio/cursos/professor/grego-2-cena5.mp3.b64.txt"
+    },
+    {
+     "g": "count",
+     "gaze": "student",
+     "h": "Procedimento de análise",
+     "b": "<p><span class=\"hl\">Forma → caso → função → relação na oração.</span></p><p>Nunca traduza a terminação isolada do contexto.</p>",
+     "s": "Feche com o procedimento: identifique forma, gênero, número e caso; determine a função provável; confirme pela relação com verbo, preposição e demais constituintes. Aplique a tou lógou e ton lógon antes de responder à verificação. Na próxima aula, entraremos na primeira e segunda declinações e na concordância do adjetivo, ampliando o repertório para leitura contínua de João.",
+     "audio": "/audio/cursos/professor/grego-2-cena6.mp3.b64.txt"
+    }
+   ]
+  },
+  {
+   "lang": "Hebraico bíblico",
+   "num": "Aula 3",
+   "objective": "Ao final, você reconhece gênero e número do substantivo e lê uma cadeia de estado construto sem traduzir palavra por palavra.",
+   "quiz": {
+    "a": 1,
+    "o": [
+     "Porque é verbo",
+     "Porque o construto recebe a definição do segundo termo",
+     "Porque substantivo não leva artigo"
+    ],
+    "q": "Em דְּבַר־יְהוָה, por que דְּבַר não leva artigo?",
+    "why": "Correto: no estado construto, quem define a expressão é o termo seguinte, יְהוָה."
+   },
+   "scenes": [
+    {
+     "b": "<div class=\"big\">מֶלֶךְ · סֵפֶר · אָרֶץ</div><p style=\"text-align:center\">mélekh, rei · séfer, livro · érets, terra</p>",
+     "g": "open",
+     "gaze": "student",
+     "h": "O substantivo no sistema",
+     "s": "Nesta aula, o substantivo hebraico será tratado como sistema, não como lista de vocabulário. Cada substantivo carrega três informações que o leitor precisa reconhecer de imediato: gênero, número e estado. Gênero e número aparecem nas terminações; o estado aparece na relação com a palavra seguinte. Quem domina esses três sinais lê a frase com precisão e não depende de adivinhar pelo contexto.",
+     "audio": "/audio/cursos/professor/hebraico-3-cena1.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>מֶלֶךְ</b><span>masculino · rei</span></div><div class=\"cell\"><b>תּוֹרָה</b><span>feminino · instrução</span></div><div class=\"cell\"><b>בְּרִית</b><span>feminino · aliança</span></div></div>",
+     "g": "point",
+     "gaze": "board",
+     "h": "Gênero: masculino e feminino",
+     "s": "O hebraico tem dois gêneros, masculino e feminino, sem neutro. Muitos femininos terminam em áh ou em tav, como torá e berit, mas a terminação não é lei absoluta: érets, terra, é feminino sem marca visível. Por isso, o dicionário registra o gênero de cada palavra, e o adjetivo e o verbo concordam com ele. Aprender o substantivo já com o gênero evita erro de concordância depois.",
+     "audio": "/audio/cursos/professor/hebraico-3-cena2.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>מְלָכִים</b><span>reis · -im</span></div><div class=\"cell\"><b>תּוֹרוֹת</b><span>instruções · -ot</span></div><div class=\"cell\"><b>יָדַיִם</b><span>duas mãos · dual</span></div></div>",
+     "g": "write",
+     "gaze": "board",
+     "h": "Número: singular, plural e dual",
+     "s": "O plural masculino costuma terminar em im, e o feminino, em ot, como melakhim, reis, e torot, instruções. Há exceções que precisam ser memorizadas com a palavra, e existe ainda o dual, usado sobretudo para pares naturais do corpo e medidas de tempo, como yadáyim, duas mãos. A vogal da raiz frequentemente se reduz no plural, porque a sílaba tônica se desloca para a terminação.",
+     "audio": "/audio/cursos/professor/hebraico-3-cena3.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"big\">דָּבָר → דְּבַר־יְהוָה</div><p style=\"text-align:center\">palavra → palavra do Senhor</p>",
+     "g": "point",
+     "gaze": "board",
+     "h": "Estado absoluto e construto",
+     "s": "Quando um substantivo depende diretamente do seguinte, ele entra no estado construto, a relação chamada smikhut. Davar, palavra, torna-se devar em devar Adonai, palavra do Senhor. O primeiro termo perde o artigo e pode encurtar as vogais; quem define toda a expressão é o segundo termo. Traduzimos com de, mas a estrutura hebraica é uma unidade só, e deve ser lida como uma unidade.",
+     "audio": "/audio/cursos/professor/hebraico-3-cena4.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>תּוֹרַת</b><span>torat · instrução de</span></div><div class=\"cell\"><b>מַלְכֵי</b><span>malkhei · reis de</span></div><div class=\"cell\"><b>בֵּית</b><span>beit · casa de</span></div></div>",
+     "g": "write",
+     "gaze": "board",
+     "h": "Mudanças no construto",
+     "s": "No construto, o feminino em áh troca a terminação por at, como torat, instrução de. O plural masculino troca im por ei, como malkhei, reis de. Alguns substantivos mudam bastante, como báyit, casa, que vira beit. Essas formas não são palavras novas: são o mesmo substantivo em relação de dependência. Reconhecê-las de imediato é o que separa leitura fluente de decifração lenta.",
+     "audio": "/audio/cursos/professor/hebraico-3-cena5.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"big\">דְּבַר־יְהוָה</div><p style=\"text-align:center\">construto + nome próprio definido</p>",
+     "g": "count",
+     "gaze": "student",
+     "h": "Leitura controlada",
+     "s": "Feche a aula lendo a cadeia inteira antes de traduzir: devar Adonai. Primeiro termo em construto, sem artigo; segundo termo, nome próprio, definido por natureza; portanto, a expressão inteira é definida: a palavra do Senhor. Aplique o mesmo procedimento a gênero, número e estado em cada substantivo do texto, e a sintaxe da frase começará a se revelar pela própria morfologia.",
+     "audio": "/audio/cursos/professor/hebraico-3-cena6.mp3.b64.txt"
+    }
+   ],
+   "title": "Substantivo: gênero, número e estado construto"
+  },
+  {
+   "lang": "Hebraico bíblico",
+   "num": "Aula 4",
+   "objective": "Ao final, você reconhece o artigo definido, as preposições inseparáveis e os sufixos pronominais colados ao substantivo.",
+   "quiz": {
+    "a": 0,
+    "o": [
+     "Porque álef não recebe dagesh",
+     "Porque é plural",
+     "Porque é estado construto"
+    ],
+    "q": "Em הָאָרֶץ, por que o artigo tem qamats e não patach com dagesh?",
+    "why": "Correto: diante de gutural como o álef, o artigo alonga a vogal em vez de dobrar a consoante."
+   },
+   "scenes": [
+    {
+     "b": "<div class=\"big\">הַמֶּלֶךְ</div><p style=\"text-align:center\">ha-mélekh · o rei</p>",
+     "g": "open",
+     "gaze": "student",
+     "h": "O artigo definido",
+     "s": "O hebraico não tem artigo indefinido; tem apenas o definido, um prefixo colado ao substantivo: ha, com patach e dagesh forte na consoante seguinte, como ha-mélekh, o rei. Diante de guturais, que não recebem dagesh, a vogal do artigo se alonga, como em ha-árets, a terra. Reconhecer esse prefixo é reconhecer, de imediato, que o substantivo está definido.",
+     "audio": "/audio/cursos/professor/hebraico-4-cena1.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>הַמֶּלֶךְ</b><span>o rei, já conhecido</span></div><div class=\"cell\"><b>מֶלֶךְ</b><span>um rei, qualquer</span></div><div class=\"cell\"><b>דָּוִד</b><span>nome próprio, sem artigo</span></div></div>",
+     "g": "point",
+     "gaze": "board",
+     "h": "Quando o artigo aparece",
+     "s": "O artigo marca aquilo que já é conhecido ou único no contexto; sem artigo, o substantivo tende a ser indefinido. Nomes próprios nunca levam artigo, porque já são definidos por natureza. E lembre a aula anterior: o primeiro termo de um construto também não leva artigo, pois recebe a definição do termo seguinte. Artigo, portanto, é sinal de sintaxe, não enfeite de tradução.",
+     "audio": "/audio/cursos/professor/hebraico-4-cena2.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>בְּבַיִת</b><span>em casa</span></div><div class=\"cell\"><b>כְּמֶלֶךְ</b><span>como rei</span></div><div class=\"cell\"><b>לְמֶלֶךְ</b><span>para o rei</span></div></div>",
+     "g": "write",
+     "gaze": "board",
+     "h": "Preposições inseparáveis",
+     "s": "Três preposições se colam ao substantivo como prefixo: be, em ou com; ke, como; e le, para ou a. Normalmente levam shevá, como em be-váyit, em casa. Diante de substantivo definido, o artigo se funde com a preposição: ba-báyit, na casa, e la-mélekh, para o rei. Quem não reconhece a fusão procura no dicionário uma palavra que não existe.",
+     "audio": "/audio/cursos/professor/hebraico-4-cena3.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>מִן</b><span>de, desde</span></div><div class=\"cell\"><b>אֶל · עַל</b><span>para · sobre</span></div><div class=\"cell\"><b>אֵת</b><span>marca objeto definido</span></div></div>",
+     "g": "point",
+     "gaze": "board",
+     "h": "Preposições separadas e o et",
+     "s": "Outras preposições são palavras separadas: min, de; el, para; al, sobre. Atenção especial ao et: antes de objeto direto definido, ele apenas marca esse objeto e não se traduz; antes de substantivo com sufixo, pode significar com. Distinguir os dois usos do et evita um dos erros mais comuns de quem traduz o hebraico palavra por palavra, sem analisar a estrutura da oração.",
+     "audio": "/audio/cursos/professor/hebraico-4-cena4.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>סִפְרִי</b><span>meu livro</span></div><div class=\"cell\"><b>סִפְרְךָ</b><span>teu livro</span></div><div class=\"cell\"><b>סִפְרוֹ</b><span>livro dele</span></div></div>",
+     "g": "write",
+     "gaze": "board",
+     "h": "Sufixos pronominais",
+     "s": "A posse se expressa com sufixos colados ao substantivo, que assume forma de construto: sifri, meu livro; sifrekhá, teu livro; sifró, livro dele. Os mesmos sufixos se colam às preposições, como lo, para ele, e bi, em mim. Cada sufixo carrega pessoa, gênero e número. Dominar essa tabela pequena destrava uma parte enorme do texto bíblico, sobretudo nos Salmos.",
+     "audio": "/audio/cursos/professor/hebraico-4-cena5.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"big\">הַמֶּלֶךְ בַּבַּיִת</div><p style=\"text-align:center\">o rei, na casa</p>",
+     "g": "count",
+     "gaze": "student",
+     "h": "Síntese da aula",
+     "s": "Leia agora a expressão completa: ha-mélekh ba-báyit, o rei, na casa. Artigo no primeiro substantivo, preposição fundida com artigo no segundo. Some a isso os sufixos pronominais, e você já reconhece a maior parte das pequenas peças que ligam a frase hebraica. Na próxima etapa, o verbo assumirá o centro, com suas conjugações e seus tempos. Esse é o fundamento para ler sem tropeçar nas formas pequenas do texto.",
+     "audio": "/audio/cursos/professor/hebraico-4-cena6.mp3.b64.txt"
+    }
+   ],
+   "title": "Artigo, preposições e sufixos pronominais"
+  },
+  {
+   "lang": "Grego bíblico",
+   "num": "Aula 3",
+   "objective": "Ao final, você declina substantivos da primeira e da segunda declinações e faz o adjetivo concordar em gênero, número e caso.",
+   "quiz": {
+    "a": 1,
+    "o": [
+     "ἔργοι",
+     "ἔργα",
+     "ἔργων"
+    ],
+    "q": "Qual é o nominativo plural de ἔργον, obra?",
+    "why": "Correto: no neutro, nominativo e acusativo plurais terminam em -α: ἔργα."
+   },
+   "scenes": [
+    {
+     "b": "<div class=\"big\">λόγος · ἀρχή · ἔργον</div><p style=\"text-align:center\">palavra · princípio · obra</p>",
+     "g": "open",
+     "gaze": "student",
+     "h": "Declinação é sistema",
+     "s": "Declinar não é decorar tabelas soltas; é reconhecer o sistema de terminações que marca a função da palavra na frase. Nesta aula, a primeira e a segunda declinações serão apresentadas juntas, porque o adjetivo grego usa as duas ao mesmo tempo. Quem enxerga o sistema reconhece a forma nova sem consultar a tabela a cada versículo do Novo Testamento.",
+     "audio": "/audio/cursos/professor/grego-3-cena1.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>λόγος</b><span>masculino · -ος</span></div><div class=\"cell\"><b>ἔργον</b><span>neutro · -ον</span></div><div class=\"cell\"><b>ἔργα</b><span>neutro plural · -α</span></div></div>",
+     "g": "point",
+     "gaze": "board",
+     "h": "Segunda declinação",
+     "s": "A segunda declinação reúne masculinos em os, como lógos, e neutros em on, como érgon, obra. No neutro, nominativo e acusativo são sempre iguais, e no plural terminam em a: érga, obras. Essa regra vale para todo neutro grego, em qualquer declinação. Ela resolve ambiguidades reais de leitura, porque um neutro plural pode parecer singular para quem traduz só pela terminação.",
+     "audio": "/audio/cursos/professor/grego-3-cena2.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>ἀρχή</b><span>feminino · -ή</span></div><div class=\"cell\"><b>ἡμέρα</b><span>feminino · -α</span></div><div class=\"cell\"><b>προφήτης</b><span>masculino · -ης</span></div></div>",
+     "g": "write",
+     "gaze": "board",
+     "h": "Primeira declinação",
+     "s": "A primeira declinação é predominantemente feminina, com nominativo em e longo ou em a, como arkhé, princípio, e heméra, dia. Mas há masculinos nela, como prophétes, profeta, reconhecíveis pelo artigo masculino. O genitivo singular dos femininos termina em es ou as, conforme a vogal do tema. Mais uma vez, o artigo confirma gênero e caso quando a terminação, sozinha, poderia enganar o leitor.",
+     "audio": "/audio/cursos/professor/grego-3-cena3.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>ἀγαθός</b><span>masculino</span></div><div class=\"cell\"><b>ἀγαθή</b><span>feminino</span></div><div class=\"cell\"><b>ἀγαθόν</b><span>neutro</span></div></div>",
+     "g": "point",
+     "gaze": "board",
+     "h": "Adjetivos 2-1-2",
+     "s": "A maioria dos adjetivos segue o padrão dois, um, dois: masculino e neutro pela segunda declinação, feminino pela primeira, como agathós, agathé, agathón, bom. O adjetivo concorda com o substantivo em gênero, número e caso, mesmo quando as terminações não são idênticas. Concordância é relação gramatical, não semelhança de som; esse princípio evita erros sérios na análise de frases longas.",
+     "audio": "/audio/cursos/professor/grego-3-cena4.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>ὁ ἀγαθὸς λόγος</b><span>a boa palavra</span></div><div class=\"cell\"><b>ὁ λόγος ἀγαθός</b><span>a palavra é boa</span></div><div class=\"cell\"><b>λόγος ἀγαθός</b><span>palavra boa</span></div></div>",
+     "g": "write",
+     "gaze": "board",
+     "h": "Posição do adjetivo",
+     "s": "A posição do adjetivo em relação ao artigo muda o sentido. Entre artigo e substantivo, ele qualifica: ho agathòs lógos, a boa palavra. Fora dessa posição, com substantivo definido, ele predica: ho lógos agathós, a palavra é boa, mesmo sem verbo expresso. Essa distinção, chamada posição atributiva e predicativa, é decisiva em textos teológicos e deve ser verificada em cada ocorrência.",
+     "audio": "/audio/cursos/professor/grego-3-cena5.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"big\">ἔργον ἀγαθόν</div><p style=\"text-align:center\">obra boa · neutro, singular, nominativo ou acusativo</p>",
+     "g": "count",
+     "gaze": "student",
+     "h": "Leitura controlada",
+     "s": "Feche lendo érgon agathón, obra boa. Substantivo neutro da segunda declinação, adjetivo neutro concordando em gênero, número e caso. Se a frase trouxer verbo transitivo, a expressão pode ser objeto; se não trouxer, é sujeito. A morfologia entrega as possibilidades; a sintaxe decide. É assim que se lê grego com rigor, sem forçar a tradução. Esse procedimento simples sustenta toda a leitura gramatical que vem depois dele.",
+     "audio": "/audio/cursos/professor/grego-3-cena6.mp3.b64.txt"
+    }
+   ],
+   "title": "Primeira e segunda declinações e adjetivos"
+  },
+  {
+   "lang": "Grego bíblico",
+   "num": "Aula 4",
+   "objective": "Ao final, você conjuga o presente do indicativo ativo, reconhece o infinitivo presente e distingue a voz média-passiva.",
+   "quiz": {
+    "a": 1,
+    "o": [
+     "Primeira do singular",
+     "Terceira do plural",
+     "Segunda do plural"
+    ],
+    "q": "Em λέγουσιν, qual é a pessoa e o número?",
+    "why": "Correto: a terminação -ουσιν marca a terceira pessoa do plural: eles dizem."
+   },
+   "scenes": [
+    {
+     "b": "<div class=\"big\">λύω</div><p style=\"text-align:center\">eu solto · presente, ativo, indicativo</p>",
+     "g": "open",
+     "gaze": "student",
+     "h": "O verbo grego em camadas",
+     "s": "O verbo grego carrega, numa só forma, tempo, voz, modo, pessoa e número. Nesta aula, isolaremos uma camada de cada vez, começando pelo presente do indicativo ativo. O presente descreve ação em curso ou habitual, o chamado aspecto imperfeito. Entender o aspecto desde o início evita traduzir cada forma verbal como se fosse apenas relógio, passado, presente e futuro.",
+     "audio": "/audio/cursos/professor/grego-4-cena1.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>λύω · λύεις · λύει</b><span>eu · tu · ele solta</span></div><div class=\"cell\"><b>λύομεν · λύετε</b><span>nós · vós soltais</span></div><div class=\"cell\"><b>λύουσιν</b><span>eles soltam</span></div></div>",
+     "g": "point",
+     "gaze": "board",
+     "h": "Conjugação temática",
+     "s": "Os verbos temáticos ligam a raiz às terminações com vogal de ligação, o ou e. Lyo, eu solto; lyeis, tu soltas; lyei, ele solta; lyomen, nós soltamos; lyete, vós soltais; lyousin, eles soltam. Como a terminação já indica a pessoa, o pronome sujeito só aparece para ênfase ou contraste. Quando o pronome aparece, pergunte por quê: quase sempre há ênfase no texto.",
+     "audio": "/audio/cursos/professor/grego-4-cena2.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"big\">λύειν · λέγειν · πιστεύειν</div><p style=\"text-align:center\">soltar · dizer · crer, em curso</p>",
+     "g": "write",
+     "gaze": "board",
+     "h": "Infinitivo presente",
+     "s": "O infinitivo presente termina em ein: lyein, soltar; légein, dizer; pistéuein, crer. Ele não marca pessoa, mas mantém o aspecto de ação em curso, e por isso aparece depois de verbos como querer, poder e começar. Com o artigo neutro, o infinitivo vira substantivo verbal, construção frequente em Paulo. Reconhecer o infinitivo é reconhecer a arquitetura de muitas frases longas.",
+     "audio": "/audio/cursos/professor/grego-4-cena3.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>ποιέω → ποιῶ</b><span>eu faço</span></div><div class=\"cell\"><b>ἀγαπάω → ἀγαπῶ</b><span>eu amo</span></div><div class=\"cell\"><b>πληρόω → πληρῶ</b><span>eu cumpro</span></div></div>",
+     "g": "point",
+     "gaze": "board",
+     "h": "Verbos contratos",
+     "s": "Quando a raiz termina em vogal, ela se contrai com a vogal de ligação: poieo vira poio, eu faço; agapao vira agapo, eu amo. A forma contraída pode esconder a raiz para quem procura no dicionário pela grafia da frase. A solução é conhecer os três padrões de contração, em e, em a e em o, e desfazer a contração antes de consultar o verbete.",
+     "audio": "/audio/cursos/professor/grego-4-cena4.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"grid\"><div class=\"cell\"><b>λύομαι</b><span>sou solto / solto-me</span></div><div class=\"cell\"><b>ἔρχομαι</b><span>eu venho</span></div><div class=\"cell\"><b>γίνομαι</b><span>eu me torno</span></div></div>",
+     "g": "write",
+     "gaze": "board",
+     "h": "Voz média e passiva",
+     "s": "No presente, média e passiva usam as mesmas terminações: lyomai pode ser sou solto ou solto-me, e o contexto decide. Alguns verbos só existem nessa forma, como érkhomai, eu venho, e gínomai, eu me torno; são os chamados depoentes, com forma média e sentido ativo. Não force passiva onde o verbo é depoente: o dicionário registra esse comportamento em cada verbete.",
+     "audio": "/audio/cursos/professor/grego-4-cena5.mp3.b64.txt"
+    },
+    {
+     "b": "<div class=\"big\">πιστεύω · λέγει · ἔρχεται</div><p style=\"text-align:center\">eu creio · ele diz · ele vem</p>",
+     "g": "count",
+     "gaze": "student",
+     "h": "Síntese da aula",
+     "s": "Leia as três formas finais: pistéuo, eu creio, ativo temático; légei, ele diz, terceira do singular; érkhetai, ele vem, depoente em forma média. Pessoa, número, voz e aspecto identificados sem tabela. Com substantivo, adjetivo e verbo presente dominados, você já lê frases inteiras do Novo Testamento com análise, não com chute. Guarde esse procedimento, porque ele será usado em todas as aulas seguintes do curso.",
+     "audio": "/audio/cursos/professor/grego-4-cena6.mp3.b64.txt"
+    }
+   ],
+   "title": "Verbo: presente do indicativo ativo"
+  }
+ ],
+ "voz": "Voz gerada por IA"
+}
