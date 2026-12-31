@@ -8,6 +8,7 @@ import { carregarDadosServidor } from '../core/dadosServidor';
 import { EmptyState, LoadingState } from '../ui';
 import capaEnoque from '../../assets/images/textos-antigos-enoque-v1.webp';
 import capaJasar from '../../assets/images/textos-antigos-jasar-v1.webp';
+import capaJosefo from '../../assets/images/textos-antigos-josefo-v1.webp';
 import {
   JOSEFO_ARQUIVO_EN,
   JOSEFO_ARQUIVO_PT,
@@ -36,8 +37,8 @@ import {
  * capítulos) em public/dados/josefo/, em português e inglês,
  * ligado a Gênesis 1–35; os demais livros das Antiguidades e
  * a Guerra Judaica ainda não estão aqui e a chamada declara
- * isso. Sem capa própria ainda, o
- * cartão usa painel tipográfico — imagem de outro livro não
+ * isso. Capa própria (textos-antigos-josefo-v1.webp): Josefo
+ * escrevendo, Jerusalém ao fundo — imagem de outro livro não
  * se empresta. O Leitor chega aqui pelo botão "Ler em Josefo"
  * do painel Comentários, já na seção exata.
  *
@@ -102,7 +103,7 @@ const LIVROS = [
     titulo: 'História dos Hebreus',
     arquivo: JOSEFO_ARQUIVO_EN,
     arquivoPt: JOSEFO_ARQUIVO_PT,
-    capa: undefined,
+    capa: capaJosefo,
     capitulos: 22,
     fonteEn: 'William Whiston, 1737',
     resumo:
@@ -174,7 +175,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
   const [livroJosefo, setLivroJosefo] = useState(pedidoJosefo?.livroNumero ?? 1);
   const [livro, setLivro] = useState<LivroAntigo | null>(null);
   const [capitulo, setCapitulo] = useState(pedidoJosefo?.capitulo ?? 1);
-  const [seletorAberto, setSeletorAberto] = useState(false);
+  const [seletorAberto, setSeletorAberto] = useState<'livros' | 'capitulos' | null>(null);
   const [erro, setErro] = useState(false);
   const [idioma, setIdioma] = useState<Idioma>(() => {
     try { return localStorage.getItem(CHAVE_IDIOMA) === 'en' ? 'en' : 'pt'; }
@@ -220,7 +221,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
   useEffect(() => {
     if (!meta) return;
     let vivo = true;
-    setLivro(null); setErro(false); setSeletorAberto(false);
+    setLivro(null); setErro(false); setSeletorAberto(null);
     try {
       const salvo = JSON.parse(localStorage.getItem(CHAVE) ?? '{}');
       const guardado = salvo[chaveLivro] ?? (chaveLivro === 'josefo-livro1' ? salvo.josefo : undefined);
@@ -389,37 +390,60 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
           <div className="h-full rounded-full bg-[var(--dalet-gold-600)]/70 transition-[width] duration-150" style={{ width: `${(capitulo / meta.capitulos) * 100}%` }} />
         </div>
         <div className="relative flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => setSeletorAberto((v) => !v)}
-            aria-expanded={seletorAberto} aria-controls="textos-antigos-grade-capitulos"
-            className="min-h-[48px] cursor-pointer rounded-full bg-[var(--dalet-olive-900)] px-6 text-sm font-semibold text-[var(--dalet-ivory)]">
-            Capítulo {capitulo} {seletorAberto ? '▴' : '▾'}
-          </button>
+          {/* Josefo (pedido de Genildo, 30 dez 2026): onde ficava
+              o botão verde Capítulo entra o botão Livros, que abre
+              todos os livros (I, II, …); onde ficavam Livro I/II
+              entra o botão Capítulos, que abre os capítulos do
+              livro aberto. Nos demais textos antigos, só Capítulos. */}
           {meta.id === 'josefo' && (
-            <span className="inline-flex flex-wrap gap-1" role="group" aria-label="Livro das Antiguidades">
-              {JOSEFO_LIVROS.map((l) => (
-                <button key={l.numero} type="button" aria-pressed={livroJosefo === l.numero}
-                  onClick={() => { pararVoz(); setSeletorAberto(false); setLivroJosefo(l.numero); }}
-                  className={`min-h-[48px] cursor-pointer rounded-full px-5 text-sm font-semibold ${livroJosefo === l.numero ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
-                  {l.rotulo}
-                </button>
-              ))}
-            </span>
+            <button type="button" onClick={() => setSeletorAberto((v) => (v === 'livros' ? null : 'livros'))}
+              aria-expanded={seletorAberto === 'livros'} aria-controls="textos-antigos-grade-livros"
+              className="min-h-[48px] cursor-pointer rounded-full bg-[var(--dalet-olive-900)] px-6 text-sm font-semibold text-[var(--dalet-ivory)]">
+              Livros {seletorAberto === 'livros' ? '▴' : '▾'}
+            </button>
           )}
+          <button type="button" onClick={() => setSeletorAberto((v) => (v === 'capitulos' ? null : 'capitulos'))}
+            aria-expanded={seletorAberto === 'capitulos'} aria-controls="textos-antigos-grade-capitulos"
+            className={`min-h-[48px] cursor-pointer rounded-full px-6 text-sm font-semibold ${meta.id === 'josefo' ? 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]' : 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'}`}>
+            Capítulos {seletorAberto === 'capitulos' ? '▴' : '▾'}
+          </button>
           <Tradutor idioma={idioma} trocarIdioma={trocarIdioma} />
-          {seletorAberto && (
+          {seletorAberto === 'livros' && meta.id === 'josefo' && (
+            <div id="textos-antigos-grade-livros" role="dialog" aria-label="Livros das Antiguidades"
+              className="absolute left-0 top-full z-20 mt-2 w-full min-w-0 max-w-2xl rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-lg sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
+                <button type="button" onClick={() => setSeletorAberto(null)} aria-label="Fechar livros"
+                  className="min-h-[48px] min-w-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] text-base font-semibold text-[var(--dalet-ink)]">✕</button>
+              </div>
+              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">Toque no livro para abrir os capítulos dele</p>
+              <nav aria-label="Livros" className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                {JOSEFO_LIVROS.map((l) => (
+                  <button key={l.numero} type="button" aria-pressed={livroJosefo === l.numero}
+                    aria-current={livroJosefo === l.numero ? 'page' : undefined}
+                    onClick={() => { pararVoz(); setSeletorAberto(null); setLivroJosefo(l.numero); }}
+                    className={`min-h-[56px] cursor-pointer rounded-md px-3 text-sm font-semibold ${livroJosefo === l.numero ? 'border border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
+                    {l.rotulo}
+                    <span className="block text-xs font-medium opacity-80">{l.capitulos} capítulos</span>
+                  </button>
+                ))}
+              </nav>
+            </div>
+          )}
+          {seletorAberto === 'capitulos' && (
             <div id="textos-antigos-grade-capitulos" role="dialog" aria-label={`Capítulos de ${meta.titulo}`}
               className="absolute left-0 top-full z-20 mt-2 w-full min-w-0 max-w-2xl rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-lg sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
-                <button type="button" onClick={() => setSeletorAberto(false)} aria-label="Fechar capítulos"
+                <button type="button" onClick={() => setSeletorAberto(null)} aria-label="Fechar capítulos"
                   className="min-h-[48px] min-w-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] text-base font-semibold text-[var(--dalet-ink)]">✕</button>
               </div>
-              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">Toque no capítulo (1–{meta.capitulos}) para abrir{meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}</p>
+              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">{meta.id === 'josefo' ? `${livroJosefo === 2 ? 'Livro II' : 'Livro I'} · ` : ''}Toque no capítulo (1–{meta.capitulos}) para abrir{meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}</p>
               <nav aria-label="Capítulos" className="mt-3 grid max-h-[50vh] grid-cols-5 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-6">
                 {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
                   <button key={n} type="button" aria-label={meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(n) ? `Capítulo ${n}, ainda não disponível` : `Capítulo ${n}`}
                     disabled={Boolean(meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(n))}
-                    onClick={() => { setSeletorAberto(false); irCapitulo(n); }}
+                    onClick={() => { setSeletorAberto(null); irCapitulo(n); }}
                     aria-current={n === capitulo ? 'page' : undefined}
                     className={`h-12 cursor-pointer rounded-md font-dalet-mono text-base font-medium disabled:cursor-default disabled:opacity-35 ${n === capitulo ? 'border border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
                     {n}

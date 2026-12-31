@@ -149,6 +149,22 @@ afirmar(study.includes('onOpenJosefo'), 'painel recebe a abertura na Biblioteca'
 const leitor = readFileSync(new URL('../src/dalet/modules/LeituraBiblicaModule.tsx', import.meta.url), 'utf8');
 afirmar(leitor.includes("abrirLeitura('textos-antigos')"), 'Leitor abre Biblioteca → Textos antigos');
 
+
+// Botões Livros × Capítulos e banner próprio (30 dez 2026):
+// Livros abre todos os livros; Capítulos abre os capítulos do
+// livro aberto; capa do Josefo no cartão e no banner.
+const vista = readFileSync(new URL('../src/dalet/biblioteca/TextosAntigosView.tsx', import.meta.url), 'utf8');
+afirmar(vista.includes("textos-antigos-josefo-v1.webp"), 'capa própria do Josefo importada');
+afirmar(vista.includes('capa: capaJosefo'), 'História dos Hebreus com capa no cartão e no banner');
+afirmar(!vista.includes('capa: undefined'), 'sem painel tipográfico no lugar da imagem');
+afirmar(vista.includes('Livros {seletorAberto'), 'botão Livros no lugar do Capítulo verde');
+afirmar(vista.includes('Capítulos {seletorAberto'), 'botão Capítulos onde ficavam Livro I/II');
+afirmar(vista.includes('textos-antigos-grade-livros'), 'Livros abre a grade de todos os livros');
+afirmar(vista.includes('textos-antigos-grade-capitulos'), 'Capítulos abre a grade de capítulos do livro');
+afirmar(vista.includes("setSeletorAberto((v) => (v === 'livros' ? null : 'livros'))"), 'Livros abre e fecha a grade de livros');
+afirmar(vista.includes("setSeletorAberto((v) => (v === 'capitulos' ? null : 'capitulos'))"), 'Capítulos abre e fecha a grade de capítulos');
+afirmar(!vista.includes('Capítulo {capitulo}'), 'botão Capítulo antigo saiu');
+
 const palavras = (env: any) =>
   env.dados.capitulos.reduce(
     (a: number, c: any) => a + c.versiculos.reduce((b: number, sec: any) => b + sec.t.split(/\s+/).length, 0),
