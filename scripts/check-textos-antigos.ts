@@ -70,13 +70,15 @@ for (const trecho of [
   'enoque-v1.json', 'jasar-v1.json', 'enoque-pt-v1.json', 'jasar-pt-v1.json',
   // Josefo na mesma vista (30 dez 2026): dados em public/dados/josefo/.
   'História dos Hebreus', 'JOSEFO_ARQUIVO_PT', 'JOSEFO_ARQUIVO_EN',
-  'Fonte histórica · não faz parte do cânon', 'Livro I completo',
+  'Fonte histórica · não faz parte do cânon', 'Antiguidades Judaicas completas, Livros I a XX',
+  // Guerra Judaica em cartão separado (31 dez 2026).
+  "id: 'guerra'", "titulo: 'Guerra Judaica'", 'Livros I a IV · 76 capítulos',
   'arquivoPt', 'Tradução gerada por IA · não revisada',
   'Este capítulo ainda está em inglês',
   // Tradutor por ícone (tipo Chrome) na lista e nas leituras:
   // sem rótulo visível, hover "Tradutor", clique abre PT/EN.
   'Português', 'English', 'dalet-textos-antigos-idioma-v1', 'Tradutor',
-  'title="Tradutor"', 'Capítulo {capitulo}',
+  'title="Tradutor"', 'Capítulos {seletorAberto',
   // Cabeçalho padrão Biblioteca/Wesley: sem barra de sumário
   // própria; manchete DALET | BIBLIOTECA vem do módulo, barra
   // voltar/Ouvir/favorito/PDF com linha de progresso meio
@@ -89,7 +91,7 @@ for (const trecho of [
   // abre grade embutida, tocar vai ao capítulo e fecha.
   'seletorAberto', 'aria-expanded', 'textos-antigos-grade-capitulos',
   'Toque no capítulo', 'grid-cols-5', 'sm:grid-cols-6',
-  'setSeletorAberto(false); irCapitulo(n)',
+  'setSeletorAberto(null); irCapitulo(n)',
   // Subtítulo do capítulo aparece quando a base o traz.
   'cap?.subtitulo',
   // Clicar no capítulo vai ao começo do texto dele, não ao
@@ -106,7 +108,7 @@ afirmar(!view.includes('max-w-[1440px]'), 'sem contêiner duplicado');
 // sumário sem idioma/capítulo repetidos e capítulo só no botão.
 afirmar(!view.includes('Idioma do texto'), 'sem rótulo Idioma do texto');
 afirmar(!view.includes('BotoesIdioma'), 'sem botões PT/EN sempre visíveis');
-afirmar((view.match(/Capítulo \{capitulo\}/g) ?? []).length === 1, 'capítulo só no botão');
+afirmar(!view.includes('Capítulo {capitulo}'), 'capítulo só no botão Capítulos');
 afirmar(!view.includes("scrollTo({ top: 0 })"), 'capítulo não volta ao topo da tela');
 const modulo = readFileSync(new URL('../src/dalet/modules/BibliotecaBiblicaModule.tsx', import.meta.url), 'utf8');
 afirmar(modulo.includes("a.id !== 'textos-antigos' || modo === 'estudo'"), 'aba só no Estudo');

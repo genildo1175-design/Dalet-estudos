@@ -253,7 +253,7 @@ const view = readFileSync(new URL('../src/dalet/biblioteca/TextosAntigosView.tsx
 for (const trecho of [
   "'História dos Hebreus'", 'JOSEFO_ARQUIVO_PT', 'JOSEFO_ARQUIVO_EN',
   'Fonte histórica · não faz parte do cânon', 'Antiguidades Judaicas completas, Livros I a XX', 'JOSEFO_LIVROS',
-  'Guerra Judaica, Livros I a IV', 'Antiguidades I a XX · Guerra I a IV · 332 capítulos', 'os demais livros da Guerra Judaica ainda não estão aqui',
+  'Guerra Judaica, Livros I a IV', 'Antiguidades I a XX · 256 capítulos', 'Livros I a IV · 76 capítulos', 'os demais livros da Guerra Judaica ainda não estão aqui',
   'marcadorSecao: true', 'consumirPedidoJosefo', 'textos-antigos-secao-',
   'Texto bíblico:',
 ]) afirmar(view.includes(trecho), `vista: ${trecho}`);
@@ -288,6 +288,16 @@ afirmar(vista.includes('textos-antigos-grade-capitulos'), 'Capítulos abre a gra
 afirmar(vista.includes("setSeletorAberto((v) => (v === 'livros' ? null : 'livros'))"), 'Livros abre e fecha a grade de livros');
 afirmar(vista.includes("setSeletorAberto((v) => (v === 'capitulos' ? null : 'capitulos'))"), 'Capítulos abre e fecha a grade de capítulos');
 afirmar(!vista.includes('Capítulo {capitulo}'), 'botão Capítulo antigo saiu');
+// Guerra Judaica é outro livro, cartão separado (31 dez 2026):
+// entrada própria ao lado da História, seletor Livros de cada
+// cartão só com os livros da obra, sem acesso duplicado.
+afirmar(vista.includes("id: 'guerra'"), 'cartão próprio da Guerra Judaica');
+afirmar(vista.includes("titulo: 'Guerra Judaica'"), 'título Guerra Judaica no cartão');
+afirmar(vista.includes('capa: capaGuerra'), 'cartão da Guerra com o banner próprio');
+afirmar(!vista.includes('Antiguidades I a XX · Guerra I a IV'), 'Guerra fora do cartão da História');
+afirmar(vista.includes('JOSEFO_LIVROS.filter((l) => l.obra === meta.obra)'), 'seletor Livros só com os livros da obra aberta');
+afirmar(vista.includes("obraPedido === 'guerra' ? 'guerra' : 'josefo'"), 'Ler em Josefo cai no cartão da obra pedida');
+afirmar(vista.includes('ultimoLivroPorObra'), 'cada obra retoma o seu último livro');
 
 const palavras = (env: any) =>
   env.dados.capitulos.reduce(

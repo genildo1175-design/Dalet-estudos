@@ -33,13 +33,17 @@ import {
  * barra voltar/Ouvir/favorito/PDF com a linha meio transparente
  * de progresso vem logo abaixo da manchete, como no Wesley.
  *
- * Josefo (30 dez 2026) entra na mesma vista, sem vista nova:
+ * Josefo (30 dez 2026) entra na mesma vista, sem vista nova.
+ * São duas obras e dois cartões separados (pedido de Genildo,
+ * 31 dez 2026: "é outro livro, tem que ficar separado"):
  * História dos Hebreus (Antiguidades completas, Livros I a XX,
- * 256 capítulos, e Guerra Judaica, Livros I a IV, 76 capítulos)
- * em public/dados/josefo/, em português e inglês, ligado de
+ * 256 capítulos) e Guerra Judaica (Livros I a IV, 76 capítulos),
+ * em public/dados/josefo/, em português e inglês, ligados de
  * Gênesis a Ester, Daniel e aos paralelos do Novo Testamento;
  * os demais livros da Guerra Judaica ainda não estão aqui
- * e a chamada declara isso. Capas próprias: Antiguidades
+ * e a chamada declara isso. O seletor Livros de cada cartão
+ * lista só os livros daquela obra — uma entrada por função,
+ * sem a Guerra escondida dentro da História. Capas próprias: Antiguidades
  * (textos-antigos-josefo-v1.webp), Josefo escrevendo, e Guerra
  * Judaica (textos-antigos-guerra-judaica-v1.svg), Josefo diante
  * de Jerusalém e do acampamento romano — imagem de outro livro
@@ -70,6 +74,7 @@ interface LivroAntigo {
 const LIVROS = [
   {
     id: 'enoque',
+    obra: null,
     titulo: 'Livro de Enoque',
     arquivo: 'enoque-v1.json',
     arquivoPt: 'enoque-pt-v1.json',
@@ -87,6 +92,7 @@ const LIVROS = [
   },
   {
     id: 'jasar',
+    obra: null,
     titulo: 'Livro de Jasar',
     arquivo: 'jasar-v1.json',
     arquivoPt: 'jasar-pt-v1.json',
@@ -104,20 +110,39 @@ const LIVROS = [
   },
   {
     id: 'josefo',
+    obra: 'antiguidades',
     titulo: 'História dos Hebreus',
     arquivo: JOSEFO_ARQUIVO_EN,
     arquivoPt: JOSEFO_ARQUIVO_PT,
     capa: capaJosefo,
-    capitulos: 24,
+    capitulos: 22,
     fonteEn: 'William Whiston, 1737',
     resumo:
-      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas completas, Livros I a XX, e Guerra Judaica, Livros I a IV, em português e inglês, da criação a Tito enviado a cercar Jerusalém.',
+      'Flávio Josefo conta a história do povo hebreu. Antiguidades Judaicas completas, Livros I a XX, em português e inglês, da criação a Floro, na véspera da guerra com Roma.',
     selo: 'Fonte histórica · não faz parte do cânon · Whiston, 1737, domínio público',
     seloLeitura: 'fonte histórica · não faz parte do cânon',
     capitulosDisponiveis: null as readonly number[] | null,
     marcadorSecao: true,
     chamada:
-      'Flávio Josefo — fonte histórica, não faz parte do cânon. Antiguidades Judaicas completas, Livros I a XX, e Guerra Judaica, Livros I a IV, em português e inglês; os demais livros da Guerra Judaica ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.',
+      'Flávio Josefo — fonte histórica, não faz parte do cânon. Antiguidades Judaicas completas, Livros I a XX, em português e inglês. Fonte: William Whiston, 1737, domínio público.',
+  },
+  {
+    id: 'guerra',
+    obra: 'guerra',
+    titulo: 'Guerra Judaica',
+    arquivo: JOSEFO_LIVROS.find((l) => l.obra === 'guerra')!.arquivoEn,
+    arquivoPt: JOSEFO_LIVROS.find((l) => l.obra === 'guerra')!.arquivoPt,
+    capa: capaGuerra,
+    capitulos: 33,
+    fonteEn: 'William Whiston, 1737',
+    resumo:
+      'Flávio Josefo conta a guerra dos judeus contra Roma. Guerra Judaica, Livros I a IV, em português e inglês, de Antíoco e os macabeus a Tito enviado a cercar Jerusalém.',
+    selo: 'Fonte histórica · não faz parte do cânon · Whiston, 1737, domínio público',
+    seloLeitura: 'fonte histórica · não faz parte do cânon',
+    capitulosDisponiveis: null as readonly number[] | null,
+    marcadorSecao: true,
+    chamada:
+      'Flávio Josefo — fonte histórica, não faz parte do cânon. Guerra Judaica, Livros I a IV, em português e inglês; os demais livros da Guerra Judaica ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.',
   },
 ] as const;
 
@@ -173,10 +198,29 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
   // "Ler em Josefo" (painel Comentários do Leitor): abre direto
   // no Josefo, no capítulo/seção pedidos, uma vez só.
   const [pedidoJosefo] = useState(consumirPedidoJosefo);
-  const [aberto, setAberto] = useState<LivroId | null>(pedidoJosefo ? 'josefo' : null);
-  // Josefo tem as duas obras no servidor: o seletor Livros
-  // troca o arquivo (Antiguidades I-XX, Guerra I-IV), sem vista nova.
+  // "Ler em Josefo" cai no cartão da obra pedida: ligação da
+  // Guerra abre Guerra Judaica, não a História dos Hebreus.
+  const obraPedido = pedidoJosefo
+    ? JOSEFO_LIVROS.find((l) => l.numero === pedidoJosefo.livroNumero)?.obra
+    : undefined;
+  const [aberto, setAberto] = useState<LivroId | null>(
+    pedidoJosefo ? (obraPedido === 'guerra' ? 'guerra' : 'josefo') : null,
+  );
+  // Cada obra de Josefo tem o seu cartão; o seletor Livros de
+  // cada um troca o arquivo só dentro da obra (Antiguidades
+  // I-XX num cartão, Guerra I-IV no outro), sem vista nova.
   const [livroJosefo, setLivroJosefo] = useState(pedidoJosefo?.livroNumero ?? 1);
+  // Último livro aberto de cada obra nesta sessão: voltar ao
+  // cartão retoma onde estava, sem cair no livro da outra obra.
+  const [ultimoLivroPorObra, setUltimoLivroPorObra] = useState({
+    antiguidades: obraPedido === 'antiguidades' ? pedidoJosefo!.livroNumero : 1,
+    guerra: obraPedido === 'guerra' ? pedidoJosefo!.livroNumero : 21,
+  });
+  const abrirLivroJosefo = (numero: number) => {
+    const obra = JOSEFO_LIVROS.find((l) => l.numero === numero)?.obra;
+    setLivroJosefo(numero);
+    if (obra) setUltimoLivroPorObra((antes) => ({ ...antes, [obra]: numero }));
+  };
   const [livro, setLivro] = useState<LivroAntigo | null>(null);
   const [capitulo, setCapitulo] = useState(pedidoJosefo?.capitulo ?? 1);
   const [seletorAberto, setSeletorAberto] = useState<'livros' | 'capitulos' | null>(null);
@@ -203,8 +247,9 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
   const metaBase = LIVROS.find((l) => l.id === aberto);
   const meta = useMemo(() => {
     if (!metaBase) return undefined;
-    if (metaBase.id !== 'josefo') return metaBase;
-    const livro = JOSEFO_LIVROS.find((l) => l.numero === livroJosefo) ?? JOSEFO_LIVROS[0];
+    if (!metaBase.obra) return metaBase;
+    const livro = JOSEFO_LIVROS.find((l) => l.numero === livroJosefo && l.obra === metaBase.obra)
+      ?? JOSEFO_LIVROS.find((l) => l.obra === metaBase.obra)!;
     return {
       ...metaBase,
       arquivo: livro.arquivoEn,
@@ -213,16 +258,19 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
       capitulos: livro.capitulos,
       chamada: livro.obra === 'guerra'
         ? `Flávio Josefo, Guerra Judaica, ${livro.rotulo.replace('Guerra ', 'Livro ')} — fonte histórica, não faz parte do cânon. Em português e inglês; os demais livros da Guerra Judaica ainda não estão aqui. Fonte: William Whiston, 1737, domínio público.`
-        : metaBase.chamada,
+        : `Flávio Josefo — fonte histórica, não faz parte do cânon. Antiguidades Judaicas, ${livro.rotulo.replace('Antiguidades ', 'Livro ')}, em português e inglês. Fonte: William Whiston, 1737, domínio público.`,
     };
   }, [metaBase, livroJosefo]);
   // Chave de posição/cache: Josefo guarda por livro (I e II
   // têm capítulos próprios); os demais, pelo id como sempre.
   const chaveLivro = meta
-    ? meta.id === 'josefo'
+    ? meta.obra
       ? `josefo-livro${livroJosefo}`
       : meta.id
     : '';
+  // Os arquivos das duas obras de Josefo trazem livro: 'josefo'
+  // no envelope; o cartão Guerra valida contra o mesmo id.
+  const dadosId: LivroId = meta?.id === 'guerra' ? 'josefo' : (meta?.id ?? 'enoque');
   const livroPt = meta ? ptPorLivro[chaveLivro] : undefined;
   const temPt = Boolean(livroPt);
 
@@ -235,7 +283,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
       const guardado = salvo[chaveLivro] ?? (chaveLivro === 'josefo-livro1' ? salvo.josefo : undefined);
       setCapitulo(Math.min(Math.max(1, guardado ?? 1), meta.capitulos));
     } catch { setCapitulo(1); }
-    carregarDadosServidor(meta.arquivo, validarLivroDe(meta.id))
+    carregarDadosServidor(meta.arquivo, validarLivroDe(dadosId))
       .then((d) => { if (vivo) setLivro(d); })
       .catch(() => { if (vivo) setErro(true); });
     return () => { vivo = false; };
@@ -246,7 +294,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
     if (!meta || idioma !== 'pt' || temPt) return;
     let vivo = true;
     setPtAusente((antes) => ({ ...antes, [chaveLivro]: false }));
-    carregarDadosServidor(meta.arquivoPt, validarLivroDe(meta.id))
+    carregarDadosServidor(meta.arquivoPt, validarLivroDe(dadosId))
       .then((d) => { if (vivo) setPtPorLivro((antes) => ({ ...antes, [chaveLivro]: d })); })
       .catch(() => { if (vivo) setPtAusente((antes) => ({ ...antes, [chaveLivro]: true })); });
     return () => { vivo = false; };
@@ -330,7 +378,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
           </div>
           <div className="grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-2">
             {LIVROS.map((l) => (
-              <button key={l.id} type="button" onClick={() => setAberto(l.id)}
+              <button key={l.id} type="button" onClick={() => { if (l.obra) setLivroJosefo(ultimoLivroPorObra[l.obra]); setAberto(l.id); }}
                 className="min-w-0 cursor-pointer overflow-hidden rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
                 {l.capa ? (
                   <img src={l.capa} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
@@ -343,7 +391,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <span className="block space-y-2 p-5">
                   <span className="block break-words font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">{l.titulo}</span>
                   <span className="block break-words text-sm leading-6 text-[var(--dalet-ink)]">{l.resumo}</span>
-                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Antiguidades I a XX · Guerra I a IV · 332 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
+                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'Antiguidades I a XX · 256 capítulos' : l.id === 'guerra' ? 'Livros I a IV · 76 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
                 </span>
               </button>
             ))}
@@ -403,7 +451,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
               todos os livros (I, II, …); onde ficavam Livro I/II
               entra o botão Capítulos, que abre os capítulos do
               livro aberto. Nos demais textos antigos, só Capítulos. */}
-          {meta.id === 'josefo' && (
+          {meta.obra && (
             <button type="button" onClick={() => setSeletorAberto((v) => (v === 'livros' ? null : 'livros'))}
               aria-expanded={seletorAberto === 'livros'} aria-controls="textos-antigos-grade-livros"
               className="min-h-[48px] cursor-pointer rounded-full bg-[var(--dalet-olive-900)] px-6 text-sm font-semibold text-[var(--dalet-ivory)]">
@@ -412,12 +460,12 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
           )}
           <button type="button" onClick={() => setSeletorAberto((v) => (v === 'capitulos' ? null : 'capitulos'))}
             aria-expanded={seletorAberto === 'capitulos'} aria-controls="textos-antigos-grade-capitulos"
-            className={`min-h-[48px] cursor-pointer rounded-full px-6 text-sm font-semibold ${meta.id === 'josefo' ? 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]' : 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'}`}>
+            className={`min-h-[48px] cursor-pointer rounded-full px-6 text-sm font-semibold ${meta.obra ? 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]' : 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'}`}>
             Capítulos {seletorAberto === 'capitulos' ? '▴' : '▾'}
           </button>
           <Tradutor idioma={idioma} trocarIdioma={trocarIdioma} />
-          {seletorAberto === 'livros' && meta.id === 'josefo' && (
-            <div id="textos-antigos-grade-livros" role="dialog" aria-label="Livros de Josefo"
+          {seletorAberto === 'livros' && meta.obra && (
+            <div id="textos-antigos-grade-livros" role="dialog" aria-label={`Livros de ${meta.titulo}`}
               className="absolute left-0 top-full z-20 mt-2 w-full min-w-0 max-w-2xl rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-lg sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
@@ -426,10 +474,10 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
               </div>
               <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">Toque no livro para abrir os capítulos dele</p>
               <nav aria-label="Livros" className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                {JOSEFO_LIVROS.map((l) => (
+                {JOSEFO_LIVROS.filter((l) => l.obra === meta.obra).map((l) => (
                   <button key={l.numero} type="button" aria-pressed={livroJosefo === l.numero}
                     aria-current={livroJosefo === l.numero ? 'page' : undefined}
-                    onClick={() => { pararVoz(); setSeletorAberto(null); setLivroJosefo(l.numero); }}
+                    onClick={() => { pararVoz(); setSeletorAberto(null); abrirLivroJosefo(l.numero); }}
                     className={`min-h-[56px] cursor-pointer rounded-md px-3 text-sm font-semibold ${livroJosefo === l.numero ? 'border border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
                     {l.rotulo}
                     <span className="block text-xs font-medium opacity-80">{l.capitulos} capítulos</span>
@@ -446,7 +494,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <button type="button" onClick={() => setSeletorAberto(null)} aria-label="Fechar capítulos"
                   className="min-h-[48px] min-w-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] text-base font-semibold text-[var(--dalet-ink)]">✕</button>
               </div>
-              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">{meta.id === 'josefo' ? `${JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? 'Antiguidades I'} · ` : ''}Toque no capítulo (1–{meta.capitulos}) para abrir{meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}</p>
+              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">{meta.obra ? `${JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? ''} · ` : ''}Toque no capítulo (1–{meta.capitulos}) para abrir{meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}</p>
               <nav aria-label="Capítulos" className="mt-3 grid max-h-[50vh] grid-cols-5 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-6">
                 {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
                   <button key={n} type="button" aria-label={meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(n) ? `Capítulo ${n}, ainda não disponível` : `Capítulo ${n}`}
@@ -472,7 +520,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
             <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · {JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotuloObra ?? 'Antiguidades Judaicas'}, {JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? 'Antiguidades I'}</span>
           </div>
         )}
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.id === 'josefo' ? `${JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? 'Antiguidades I'} · ` : ''}{meta.capitulos} capítulos</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.obra ? `${JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)?.rotulo ?? ''} · ` : ''}{meta.capitulos} capítulos</p>
         <h2 className="font-dalet-display break-words text-4xl font-semibold leading-tight text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
         <p className="break-words text-base leading-relaxed text-[var(--dalet-ink-muted)]">{meta.chamada}</p>
       </header>
