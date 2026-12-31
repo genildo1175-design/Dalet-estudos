@@ -52,8 +52,8 @@ const ARQUIVOS: Array<{ origem: string; bytes: number; md5: string }> = [
 ];
 
 function assinar(metodo: string, chaveObjeto: string, corpoHash: string) {
-  const keyId = process.env.B2_KEY_ID_LEITURA ?? '';
-  const appKey = process.env.B2_APP_KEY_LEITURA ?? '';
+  const keyId = (process.env.B2_KEY_ID_LEITURA ?? '').trim();
+  const appKey = (process.env.B2_APP_KEY_LEITURA ?? '').trim();
   const regiao = ENDPOINT.split('.')[1] ?? 'us-east-005';
   const agora = new Date();
   const data = agora.toISOString().slice(0, 10).replace(/-/g, '');

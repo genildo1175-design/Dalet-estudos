@@ -85,8 +85,8 @@ export default function handler(
     res.status(404).end();
     return;
   }
-  const keyId = process.env.B2_KEY_ID_LEITURA;
-  const appKey = process.env.B2_APP_KEY_LEITURA;
+  const keyId = process.env.B2_KEY_ID_LEITURA?.trim();
+  const appKey = process.env.B2_APP_KEY_LEITURA?.trim();
   const ativo = process.env.B2_AUDIO_ATIVO === '1';
   const destino =
     ativo && keyId && appKey
