@@ -600,7 +600,9 @@ check('fronteira conhece a zona nomes', ler('scripts/check-fronteiras.mjs').incl
 const registroPaineis = ler('src/dalet/workspace/workspaceRegistro.ts');
 check('nomes na relação dos painéis', registroPaineis.includes("id: 'catalogo:nomes-biblicos', label: 'Nomes bíblicos', category: 'Análise lexical'"));
 check('painel preguiçoso ligado', ler('src/dalet/workspace/WorkspaceCatalogPanel.tsx').includes("'catalogo:nomes-biblicos': lazy(() => import('./panels/NomesPanel'))"));
-check('adaptador monta o mesmo módulo', ler('src/dalet/workspace/panels/NomesPanel.tsx').includes("from '../../modules/DicionarioNomesModule'"));
+// Lote 7 (1 jan 2027): adaptador compõe o mesmo módulo pelo registro
+// central, sem importar a entrada (composicao->entrada zerada).
+check('adaptador monta o mesmo módulo', ler('src/dalet/workspace/panels/NomesPanel.tsx').includes("moduloDoRegistro<") && ler('src/dalet/workspace/panels/NomesPanel.tsx').includes(">('dicionario-nomes')"));
 
 // Reconhecimento no texto bíblico: só verbete existente, com
 // inicial maiúscula; palavra comum e nome sem verbete não abrem.

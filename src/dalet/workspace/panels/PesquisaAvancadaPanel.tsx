@@ -8,8 +8,13 @@
  * a busca a cada desenho do ambiente.
  */
 import { useMemo } from 'react';
-import PesquisaAvancadaModule from '../../modules/PesquisaAvancadaModule';
-import { panelModuleProps, type PanelToolProps } from './panelTipos';
+import {
+  moduloDoRegistro,
+  panelModuleProps,
+  type PanelToolProps,
+} from './panelTipos';
+
+const PesquisaAvancadaModule = moduloDoRegistro('pesquisa-avancada');
 import { abrirBusca } from '../../core/destinos';
 
 export default function PesquisaAvancadaPanel(props: PanelToolProps) {

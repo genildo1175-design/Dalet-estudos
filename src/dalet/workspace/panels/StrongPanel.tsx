@@ -8,8 +8,13 @@
  * módulo e resetava a busca digitada no painel.
  */
 import { useMemo } from 'react';
-import DicionarioStrongModule from '../../modules/DicionarioStrongModule';
-import { panelModuleProps, type PanelToolProps } from './panelTipos';
+import {
+  moduloDoRegistro,
+  panelModuleProps,
+  type PanelToolProps,
+} from './panelTipos';
+
+const DicionarioStrongModule = moduloDoRegistro('dicionario-strong');
 import { abrirBusca, abrirStrong } from '../../core/destinos';
 
 export default function StrongPanel(props: PanelToolProps) {

@@ -7,17 +7,15 @@
  * Leitor abaixo de ~90 KB para a publicação continuar funcionando.
  */
 import {
-  lazy,
-  Suspense,
   type Dispatch,
+  type ReactNode,
   type RefObject,
   type SetStateAction,
 } from 'react';
 import { DaletIcon } from '../../ui';
-import {
-  BIBLICAL_BOOKS,
-  type BiblicalBook,
-  type ReaderVerse,
+import type {
+  BiblicalBook,
+  ReaderVerse,
 } from '../../data/biblicalBooks';
 import {
   BIBLE_TRANSLATIONS,
@@ -35,15 +33,6 @@ import {
   MusicStatusButton,
   NarrationStatusButton,
 } from '../PlaybackStatusIcons';
-import type { WorkspaceConfig } from '../../core/workspaceContrato';
-
-// Menu de layouts do Workspace preguiçoso: só no Estudo ligado;
-// o Leitor simples nunca o baixa (lote 3 do Modo Simples).
-const WorkspaceLayoutMenu = lazy(() =>
-  import('../../workspace/WorkspaceLayoutMenu').then((m) => ({
-    default: m.WorkspaceLayoutMenu,
-  })),
-);
 
 export interface ReaderChapterHeaderProps {
   annotationMode: boolean;
@@ -93,9 +82,14 @@ export interface ReaderChapterHeaderProps {
   setSelectedVerseNumber: Dispatch<SetStateAction<number | null>>;
   setSettingsOpen: Dispatch<SetStateAction<boolean>>;
   setStudyMode: Dispatch<SetStateAction<boolean>>;
-  /** Configuração do Ambiente de Estudo (ícone na top bar, só ligado). */
-  workspaceConfig: WorkspaceConfig;
-  onWorkspaceConfigChange: (config: WorkspaceConfig) => void;
+  /**
+   * Encaixe do menu de layouts do Ambiente de Estudo (ícone na top
+   * bar, só com o Estudo ligado). Quem monta é a entrada do Leitor
+   * (arquitetura lote 7, 1 jan 2027): o cabeçalho é núcleo e não
+   * importa a composição do Workspace; o menu segue preguiçoso e o
+   * Leitor simples nunca o baixa (lote 3 do Modo Simples).
+   */
+  menuWorkspace?: ReactNode;
   setStudyPanelOpen: Dispatch<SetStateAction<boolean>>;
   setTypographyOpen: Dispatch<SetStateAction<boolean>>;
   setVerseScopeOpen: Dispatch<SetStateAction<boolean>>;
@@ -153,8 +147,7 @@ export function ReaderChapterHeader({
   setSelectedVerseNumber,
   setSettingsOpen,
   setStudyMode,
-  workspaceConfig,
-  onWorkspaceConfigChange,
+  menuWorkspace,
   setStudyPanelOpen,
   setTypographyOpen,
   setVerseScopeOpen,
@@ -400,35 +393,7 @@ export function ReaderChapterHeader({
                 Estudo ligado (15 dez 2026). Abre a escolha de
                 modelo de painéis e "Palavras ligadas" e recolhe ao
                 escolher, sem ocupar a área de trabalho. */}
-            {studyMode && (
-              <Suspense fallback={null}>
-              <WorkspaceLayoutMenu
-                config={workspaceConfig}
-                onConfigChange={onWorkspaceConfigChange}
-                primaryReference={{
-                  bookId: currentBook.id,
-                  chapter: currentChapter,
-                  verse: selectedVerseNumber ?? focusedVerseNumber,
-                  translationId: selectedEditionId,
-                }}
-                onJumpPrimary={(reference) => {
-                  const book = BIBLICAL_BOOKS.find(
-                    (entry) => entry.id === reference.bookId,
-                  );
-                  if (book) {
-                    commitLocationAndHistory(
-                      book,
-                      reference.chapter,
-                      reference.verse,
-                      reference.translationId === 'CVC'
-                        ? 'CVC'
-                        : 'ARC',
-                    );
-                  }
-                }}
-              />
-              </Suspense>
-            )}
+            {studyMode && menuWorkspace}
 
             <div className="flex items-center">
               <button

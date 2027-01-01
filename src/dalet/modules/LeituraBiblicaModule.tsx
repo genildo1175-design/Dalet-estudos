@@ -23,6 +23,14 @@ import type { WordStudyContext } from '../components/WordStudySheet';
 import { ReaderChapterHeader } from '../components/reader/ReaderChapterHeader';
 import { ReaderVerseList } from '../components/reader/ReaderVerseList';
 const TelaDivididaOriginal = lazy(() => import('../components/reader/TelaDivididaOriginal'));
+// Menu de layouts do Workspace preguiçoso: só no Estudo ligado; o
+// Leitor simples nunca o baixa. Montado aqui (entrada compõe) e
+// entregue ao cabeçalho pelo encaixe menuWorkspace (lote 7).
+const WorkspaceLayoutMenu = lazy(() =>
+  import('../workspace/WorkspaceLayoutMenu').then((m) => ({
+    default: m.WorkspaceLayoutMenu,
+  })),
+);
 import { usePanelContext } from '../workspace/usePanelContext';
 import { useWorkspaceLeitor } from '../workspace/useWorkspaceLeitor';
 import { WORKSPACE_ALL_MODULES } from '../workspace/workspaceRegistro';
@@ -3706,8 +3714,33 @@ export default function LeituraBiblicaModule({
         setSelectedVerseNumber={setSelectedVerseNumber}
         setSettingsOpen={setSettingsOpen}
         setStudyMode={setStudyMode}
-        workspaceConfig={workspaceConfig}
-        onWorkspaceConfigChange={setWorkspaceConfig}
+        menuWorkspace={
+          <Suspense fallback={null}>
+            <WorkspaceLayoutMenu
+              config={workspaceConfig}
+              onConfigChange={setWorkspaceConfig}
+              primaryReference={{
+                bookId: currentBook.id,
+                chapter: currentChapter,
+                verse: selectedVerseNumber ?? focusedVerseNumber,
+                translationId: selectedEditionId,
+              }}
+              onJumpPrimary={(reference) => {
+                const book = BIBLICAL_BOOKS.find(
+                  (entry) => entry.id === reference.bookId,
+                );
+                if (book) {
+                  commitLocationAndHistory(
+                    book,
+                    reference.chapter,
+                    reference.verse,
+                    reference.translationId === 'CVC' ? 'CVC' : 'ARC',
+                  );
+                }
+              }}
+            />
+          </Suspense>
+        }
         setStudyPanelOpen={setStudyPanelOpen}
         setTypographyOpen={setTypographyOpen}
         setVerseScopeOpen={setVerseScopeOpen}

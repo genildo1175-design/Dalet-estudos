@@ -7,7 +7,8 @@
  * principal, outra ferramenta abre num painel do ambiente. Fora do
  * Workspace, os módulos continuam exatamente como eram.
  */
-import { useState } from 'react';
+import { useState, type ComponentType } from 'react';
+import { getDaletModuleById } from '../../core/modulesRegistry';
 import { BIBLICAL_BOOKS } from '../../data/biblicalBooks';
 import type { CadernoLugarOpcao } from '../../core/cadernoBase';
 import type { DaletDestino } from '../../core/destinos';
@@ -232,4 +233,19 @@ export function panelModuleProps(
     },
     ...extra,
   };
+}
+
+/**
+ * Módulo de entrada pelo registro central (arquitetura lote 7,
+ * 1 jan 2027): o painel compõe a mesma vista da página inteira sem
+ * importar a entrada — quem importa entrada, só com import()
+ * preguiçoso, é a raiz de composição (core/modulesRegistry.ts).
+ * Mesmo chunk preguiçoso do registro; o Suspense do catálogo cobre
+ * a espera. Props extras de painel (panelContext, palavraClicada…)
+ * seguem declaradas no adaptador, como antes.
+ */
+export function moduloDoRegistro<Props extends DaletModuleProps = DaletModuleProps>(
+  id: DaletModuleId,
+): ComponentType<Props> {
+  return getDaletModuleById(id).component as ComponentType<Props>;
 }

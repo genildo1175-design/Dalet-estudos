@@ -31,10 +31,10 @@
  *   Agregador não é ferramenta: ele compõe as outras, sem base própria
  *   de conteúdo. Composição pode
  *   importar ferramenta e core; NÃO importa entrada, e ferramenta
- *   nem core importam composição. As dívidas que restam dessa
- *   fronteira (4 painéis importando módulo de entrada e o cabeçalho
- *   do Leitor importando menu/tipos do Workspace) seguem explícitas
- *   na baseline, com o nome da regra nova.
+ *   nem core importam composição. As dívidas dessa fronteira foram
+ *   zeradas no lote 7 (1 jan 2027): painéis compõem o módulo pelo
+ *   registro central e o menu do Workspace chega ao cabeçalho do
+ *   Leitor por encaixe montado na entrada.
  * - api/ (servidor): só importa de src/ a zona data (acervo compartilhado)
  *   e o catálogo dos 66 livros do core (core/biblicalBooks.ts, contrato
  *   compartilhado — correção da IA de 15 dez 2026: o servidor apontava

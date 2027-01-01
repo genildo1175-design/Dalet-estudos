@@ -189,9 +189,17 @@ reexportam, nenhum arquivo apagado. O lote 6 registrou `busca/` e
 `assistant/` como composição — agregadores por desenho, como o
 Workspace no lote 4 — resolvendo por desenho as 31 arestas
 agregador→ferramenta (busca 21, assistente 10) e deixando **7/1**.
-Restam só dívidas reais e nomeadas: 4 painéis importando módulo de
-entrada inteiro, o cabeçalho do Leitor importando o menu do Workspace
-e VerseScopeSheet→exegese (2), para os próximos lotes.
+O lote 7 zerou as 7 últimas: os 4 painéis (Interlinear, Nomes,
+Pesquisa Avançada e Strong) compõem o módulo pelo registro central
+(`core/modulesRegistry.ts`, raiz de composição — mesmo chunk
+preguiçoso, Suspense do catálogo cobre a espera); a consulta de
+exegese ganhou dono no núcleo antigo (`services/exegesisService.ts`
++ `services/exegesisContratos.ts`, corpo idêntico, lugares antigos
+reexportam), resolvendo VerseScopeSheet→exegese (2); e o menu de
+layouts do Workspace passou a chegar ao cabeçalho do Leitor por
+encaixe (`menuWorkspace`) montado na entrada do Leitor, preguiçoso
+como antes. Baseline em **0/1**: nenhuma aresta de exceção; resta
+só o arquivo do servidor com Supabase/REST permitido.
 
 A cerca falha se surgir violação nova **e** se uma exceção da baseline sumir sem
 ser removida dela — ou seja, exceção resolvida tem que sair da lista, e a lista
@@ -323,3 +331,17 @@ Strong), sem mudar consulta, tela nem comportamento:
 reexporta os tipos; `interlinear/interlinearProvider.ts` vira
 reexportação temporária. Resultado: cerca verde, baseline de 69
 para **64 arestas** de exceção.
+
+## Arquitetura lote 7 — baseline zerada (1 jan 2027, LOCAL aguardando aprovação)
+
+As 7 últimas exceções resolvidas sem mudar tela nem comportamento:
+painéis do Workspace compõem Interlinear, Nomes, Pesquisa Avançada
+e Strong pelo registro central (`moduloDoRegistro` em
+`workspace/panels/panelTipos.ts`); consulta de exegese com dono no
+núcleo antigo (`services/exegesisService.ts` +
+`services/exegesisContratos.ts`, corpo idêntico conferido por diff,
+`exegesis/contracts.ts` e `exegesis/exegesisProvider.ts` viram
+reexportações); menu do Workspace entregue ao cabeçalho do Leitor
+pelo encaixe `menuWorkspace`, montado preguiçoso na entrada
+`LeituraBiblicaModule`. Nenhum arquivo apagado. Resultado: cerca
+verde, baseline de 7 para **0 arestas** de exceção.

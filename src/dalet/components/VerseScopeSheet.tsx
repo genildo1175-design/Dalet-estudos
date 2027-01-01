@@ -13,8 +13,8 @@ import {
   findVerseScopePilot,
   type VerseScopeStepTone,
 } from '../data/verseScopePilots';
-import type { ExegesisPassageDossier } from '../exegesis/contracts';
-import { createExegesisProvider } from '../exegesis/exegesisProvider';
+import type { ExegesisPassageDossier } from '../services/exegesisContratos';
+import { createExegesisProvider } from '../services/exegesisService';
 import type { BibleTranslationId } from '../services/biblicalTextService';
 import { getBookIdLookupCandidates } from '../services/studyContextBridge';
 import { DaletIcon } from '../ui/DaletIcons';

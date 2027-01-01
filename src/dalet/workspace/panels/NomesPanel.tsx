@@ -12,12 +12,28 @@
  * contexto; tocar no versículo de um nome leva o Leitor
  * principal até ele, sem sair do ambiente.
  */
-import DicionarioNomesModule from '../../modules/DicionarioNomesModule';
+import type { DaletModuleProps } from '../../types/navigation';
 import {
+  moduloDoRegistro,
   panelContextBook,
   panelModuleProps,
   type PanelToolProps,
 } from './panelTipos';
+
+const DicionarioNomesModule = moduloDoRegistro<
+  DaletModuleProps & {
+    palavraClicada?: string;
+    palavraClicadaRevisao?: number;
+    capituloAtual?: {
+      bookId: string;
+      bookName: string;
+      chapter: number;
+      verse: number | null;
+      translationId: string;
+      onIrVersiculo: (verse: number) => void;
+    };
+  }
+>('dicionario-nomes');
 import { abrirPorId } from '../../core/destinos';
 
 export default function NomesPanel(props: PanelToolProps) {

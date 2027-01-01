@@ -1,15 +1,7 @@
 {
   "geradoEm": "2026-12-15",
-  "nota": "Dívida de fronteira conhecida do isolamento do core (Lote 1, reduzida nos lotes seguintes). Exceções só podem diminuir; aumentar exige edição manual revisada deste arquivo. Arquitetura lote 4 (1 jan 2027): workspace/ registrada como composição (como centro/ no lote 1) — 22 arestas painel->ferramenta saíram por desenho e 6 arestas iguais foram renomeadas para as regras novas (composicao->entrada, core->composicao), sem dívida nova. Arquitetura lote 5 (1 jan 2027): catálogo/tipos de Povos no acervo data/povos/ e contratos do Workspace no core — Biblioteca->Povos (2), busca->tipos de Povos (1) e cabeçalho do Leitor->tipos do Workspace (1) resolvidas; baseline em 38 arestas. Arquitetura lote 6 (1 jan 2027): busca/ e assistant/ registradas como composição (agregadores: índice da busca universal e recuperação de fontes do assistente leem todas as ferramentas) — 31 arestas agregador->ferramenta saíram por desenho, sem dívida nova; baseline em 7 arestas (4 painéis importando entrada, cabeçalho do Leitor->menu do Workspace, VerseScopeSheet->exegese 2).",
-  "arestasExcecao": [
-    "composicao->entrada: src/dalet/workspace/panels/InterlinearPanel.tsx -> src/dalet/modules/BibliaInterlinearModule",
-    "composicao->entrada: src/dalet/workspace/panels/NomesPanel.tsx -> src/dalet/modules/DicionarioNomesModule",
-    "composicao->entrada: src/dalet/workspace/panels/PesquisaAvancadaPanel.tsx -> src/dalet/modules/PesquisaAvancadaModule",
-    "composicao->entrada: src/dalet/workspace/panels/StrongPanel.tsx -> src/dalet/modules/DicionarioStrongModule",
-    "core->composicao: src/dalet/components/reader/ReaderChapterHeader.tsx -> src/dalet/workspace/WorkspaceLayoutMenu",
-    "core->feature: src/dalet/components/VerseScopeSheet.tsx -> src/dalet/exegesis/contracts",
-    "core->feature: src/dalet/components/VerseScopeSheet.tsx -> src/dalet/exegesis/exegesisProvider"
-  ],
+  "nota": "Dívida de fronteira conhecida do isolamento do core (Lote 1, reduzida nos lotes seguintes). Exceções só podem diminuir; aumentar exige edição manual revisada deste arquivo. Arquitetura lote 4 (1 jan 2027): workspace/ registrada como composição (como centro/ no lote 1) — 22 arestas painel->ferramenta saíram por desenho e 6 arestas iguais foram renomeadas para as regras novas (composicao->entrada, core->composicao), sem dívida nova. Arquitetura lote 5 (1 jan 2027): catálogo/tipos de Povos no acervo data/povos/ e contratos do Workspace no core — Biblioteca->Povos (2), busca->tipos de Povos (1) e cabeçalho do Leitor->tipos do Workspace (1) resolvidas; baseline em 38 arestas. Arquitetura lote 6 (1 jan 2027): busca/ e assistant/ registradas como composição (agregadores: índice da busca universal e recuperação de fontes do assistente leem todas as ferramentas) — 31 arestas agregador->ferramenta saíram por desenho, sem dívida nova; baseline em 7 arestas (4 painéis importando entrada, cabeçalho do Leitor->menu do Workspace, VerseScopeSheet->exegese 2). Arquitetura lote 7 (1 jan 2027): as 7 últimas resolvidas — 4 painéis compõem o módulo pelo registro central (core/modulesRegistry.ts, raiz de composição), consulta de exegese com dono no núcleo antigo (services/exegesisService.ts + exegesisContratos.ts, lugares antigos reexportam) e menu do Workspace entregue ao cabeçalho do Leitor por encaixe montado na entrada; baseline em 0 arestas.",
+  "arestasExcecao": [],
   "supabasePermitido": [
     "api/_lib/grounding.ts"
   ]
