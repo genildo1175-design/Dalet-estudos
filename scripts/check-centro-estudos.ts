@@ -1,6 +1,6 @@
 /**
  * Prova do Centro de Estudos, primeira etapa (25 dez 2026).
- * Porta em "Estudos", cinco departamentos ligando só ao existente,
+ * Porta em "Estudos", quatro departamentos, uma entrada por assunto,
  * sem duplicar função e sem prometer o que ainda não existe.
  */
 import { readFileSync } from 'node:fs';
@@ -67,30 +67,23 @@ ok(
 );
 
 const departamentos = [
-  'Texto e Leitura',
+  'Texto, Gramática e Análise',
   'Léxico e Vocabulário',
-  'Gramática e Análise Linguística',
   'Laboratório de Pesquisa',
   'Aprendizagem e Formação',
 ];
 for (const titulo of departamentos) {
   ok(modulo.includes(titulo), `departamento presente: ${titulo}`);
 }
-ok((modulo.match(/numero: '0[1-5]'/g) ?? []).length === 5, 'cinco departamentos numerados');
+ok((modulo.match(/numero: '0[1-4]'/g) ?? []).length === 4, 'quatro departamentos numerados');
 
 const destinos = [
   'biblia-interlinear',
   'leitura-biblica',
   'comparador-traducoes',
   'dicionario-strong',
-  'lexico-hebraico',
-  'lexico-grego',
   'concordancia-biblica',
   'dicionario-nomes',
-  'analise-morfologica',
-  'analise-sintatica',
-  'hebraico-biblico',
-  'grego-biblico',
   'laboratorio-exegese',
   'pesquisa-avancada',
   'referencias-cruzadas',
@@ -102,9 +95,16 @@ for (const destino of destinos) {
   ok(modulo.includes(`modulo: '${destino}'`), `ferramenta existente ligada: ${destino}`);
   ok(registro.includes(`id: '${destino}'`), `destino registrado: ${destino}`);
 }
+// Limpeza 1 jan 2027 (ordem de Genildo): assunto duplicado não
+// volta como cartão no Centro.
+for (const duplicado of ['lexico-hebraico', 'lexico-grego', 'analise-morfologica', 'analise-sintatica', 'hebraico-biblico', 'grego-biblico']) {
+  ok(!modulo.includes(`modulo: '${duplicado}'`), `sem cartão duplicado no Centro: ${duplicado}`);
+}
+ok((modulo.match(/modulo: 'biblia-interlinear'/g) ?? []).length === 1, 'Interlinear com uma porta só no Centro');
+ok((modulo.match(/modulo: 'laboratorio-idiomas'/g) ?? []).length === 1, 'Laboratório com uma porta só no Centro');
 
 // Honestidade: nada de promessa do que não existe nem bastidor na tela.
-for (const proibido of ['aramaico', 'em breve', 'piloto', 'lote', 'login', 'curso completo', 'flashcard']) {
+for (const proibido of ['em breve', 'piloto', 'lote', 'login', 'curso completo', 'flashcard']) {
   ok(!modulo.toLowerCase().includes(proibido), `sem promessa/bastidor: ${proibido}`);
 }
 ok(modulo.includes('SumarioRevista'), 'padrão Genealogias (sumário de revista)');
@@ -117,7 +117,7 @@ const chave = ler('src/dalet/components/reader/ReaderExegeticalKey.tsx');
 const painel = ler('src/dalet/components/reader/ReaderStudyPanel.tsx');
 const leitor = ler('src/dalet/modules/LeituraBiblicaModule.tsx');
 const destinosFonte = ler('src/dalet/core/destinos.ts');
-for (const dep of ['centro-texto-leitura', 'centro-lexico', 'centro-gramatica', 'centro-pesquisa']) {
+for (const dep of ['centro-texto-leitura', 'centro-lexico', 'centro-pesquisa']) {
   ok(chave.includes(`departamento: '${dep}'`), `atalho da Chave para ${dep}`);
   ok(modulo.includes(`id: '${dep}'`), `departamento existe no Centro: ${dep}`);
 }
@@ -133,9 +133,9 @@ ok(modulo.includes('abrirStrong(contexto.code!)') && modulo.includes('abrirBusca
 // Lote 3: hebraico introdutório no departamento 05, com exercícios e
 // progresso somente neste aparelho, carregando só ao abrir.
 const hebraico = ler('src/dalet/centro/HebraicoIntrodutorio.tsx');
-ok(modulo.includes("lazy(() => import('../centro/HebraicoIntrodutorio'))"), 'aulas preguiçosas, só ao abrir');
-ok(modulo.includes("departamento.id === 'centro-aprendizagem'"), 'formação dentro do departamento 05');
-ok(modulo.includes('Hebraico introdutório'), 'cartão da formação no Centro');
+ok(!modulo.includes('HebraicoIntrodutorio'), 'sem curso introdutório duplicando as aulas do professor');
+ok(modulo.includes("departamento.id === 'centro-aprendizagem'"), 'formação dentro do departamento 04');
+ok(!modulo.includes('Hebraico introdutório'), 'sem cartão hebraico introdutório no Centro');
 ok((hebraico.match(/id: '(direcao-alfabeto|vogais-niqqud|genesis-1-1|artigo-preposicoes|substantivo|raiz-verbo)'/g) ?? []).length === 6, 'seis aulas introdutórias');
 ok((hebraico.match(/pergunta: '/g) ?? []).length === 18, 'dezoito exercícios, três por aula');
 ok((hebraico.match(/certa: [0-2],/g) ?? []).length === 18, 'cada exercício com resposta certa');
@@ -143,7 +143,7 @@ ok(hebraico.includes('Estudo gerado por IA · não revisado'), 'selo honesto do 
 ok(hebraico.includes('Gesenius') && hebraico.includes('1910') && hebraico.includes('domínio público'), 'fonte clássica livre citada');
 ok(hebraico.includes("'dalet-centro-hebraico-progresso-v1'"), 'progresso persistido neste aparelho');
 ok(hebraico.includes('neste aparelho'), 'progresso local declarado na tela');
-ok(hebraico.includes("onNavigateModule('laboratorio-idiomas')"), 'alfabeto reaproveita o Laboratório, sem duplicar');
+ok(hebraico.includes("onNavigateModule('laboratorio-idiomas')"), 'conteúdo antigo preservado fora da tela, sem entrada');
 ok(hebraico.includes('abrirVersiculo('), 'passagens ligadas ao versículo exato');
 for (const proibido of ['em breve', 'piloto', 'login', 'sincroniz']) {
   ok(!hebraico.toLowerCase().includes(proibido), `sem promessa/bastidor nas aulas: ${proibido}`);
@@ -152,9 +152,9 @@ for (const proibido of ['em breve', 'piloto', 'login', 'sincroniz']) {
 // Lote 4: grego introdutório no departamento 05, mesmo padrão do
 // hebraico, exercícios e progresso somente neste aparelho.
 const grego = ler('src/dalet/centro/GregoIntrodutorio.tsx');
-ok(modulo.includes("lazy(() => import('../centro/GregoIntrodutorio'))"), 'aulas de grego preguiçosas, só ao abrir');
-ok(modulo.includes('Grego introdutório'), 'cartão da formação de grego no Centro');
-ok(modulo.includes("'dalet-centro-grego-aberto-v1'"), 'abrir/fechar grego persiste');
+ok(!modulo.includes('GregoIntrodutorio'), 'sem curso introdutório de grego duplicando as aulas');
+ok(!modulo.includes('Grego introdutório'), 'sem cartão grego introdutório no Centro');
+ok(!modulo.includes('dalet-centro-grego-aberto-v1'), 'sem estado do cartão removido');
 ok((grego.match(/id: '(alfabeto-koine|espiritos-acentos|joao-1-1|artigo-casos|substantivo-declinacoes|verbo-aspecto)'/g) ?? []).length === 6, 'seis aulas introdutórias de grego');
 ok((grego.match(/pergunta: '/g) ?? []).length === 18, 'dezoito exercícios de grego, três por aula');
 ok((grego.match(/certa: [0-2],/g) ?? []).length === 18, 'cada exercício de grego com resposta certa');
@@ -162,7 +162,7 @@ ok(grego.includes('Estudo gerado por IA · não revisado'), 'selo honesto do con
 ok(grego.includes('Robertson') && grego.includes('1914') && grego.includes('domínio público'), 'fonte clássica livre de grego citada');
 ok(grego.includes("'dalet-centro-grego-progresso-v1'"), 'progresso de grego persistido neste aparelho');
 ok(grego.includes('neste aparelho'), 'progresso local de grego declarado na tela');
-ok(grego.includes("onNavigateModule('laboratorio-idiomas')"), 'alfabeto grego reaproveita o Laboratório, sem duplicar');
+ok(grego.includes("onNavigateModule('laboratorio-idiomas')"), 'conteúdo antigo de grego preservado fora da tela');
 ok(grego.includes("livro: 'joa'"), 'passagens de grego ligadas ao versículo exato');
 for (const proibido of ['em breve', 'piloto', 'login', 'sincroniz']) {
   ok(!grego.toLowerCase().includes(proibido), `sem promessa/bastidor nas aulas de grego: ${proibido}`);
@@ -172,7 +172,7 @@ for (const proibido of ['em breve', 'piloto', 'login', 'sincroniz']) {
 // conferido obra a obra, só domínio público, link para a fonte.
 const biblioteca = ler('src/dalet/centro/BibliotecaAcademica.tsx');
 ok(modulo.includes("lazy(() => import('../centro/BibliotecaAcademica'))"), 'catálogo preguiçoso, só ao abrir');
-ok(modulo.includes("departamento.id === 'centro-pesquisa'"), 'biblioteca dentro do departamento 04');
+ok(modulo.includes("departamento.id === 'centro-pesquisa'"), 'biblioteca dentro do departamento 03');
 ok(modulo.includes('Biblioteca acadêmica'), 'cartão da biblioteca no Centro');
 ok(modulo.includes("'dalet-centro-biblioteca-aberta-v1'"), 'abrir/fechar biblioteca persiste');
 ok((biblioteca.match(/id: '(gesenius-gramatica|bdb-lexico|driver-tempos|strack-aramaico|wright-semitico|robertson-gramatica|thayer-lexico|moulton-prolegomena|burton-sintaxe|westcott-hort)'/g) ?? []).length === 10, 'dez obras catalogadas');
@@ -186,7 +186,7 @@ for (const proibido of ['em breve', 'piloto', 'login', 'Strong SBB', 'Enhanced B
 }
 
 // Lote 6: Revista Dalet — Línguas Bíblicas, edição nº 1 curta no
-// departamento 05, padrão editorial das revistas, sem duplicar.
+// departamento 04, padrão editorial das revistas, sem duplicar.
 const revista = ler('src/dalet/centro/RevistaLinguas.tsx');
 ok(modulo.includes("lazy(() => import('../centro/RevistaLinguas'))"), 'revista preguiçosa, só ao abrir');
 ok(modulo.includes('Revista Dalet — Línguas Bíblicas e Pesquisa'), 'cartão da revista no Centro');
@@ -218,8 +218,35 @@ ok(
   'setas do padrão se recolhem com revista editorial aberta — um par só',
 );
 
+// Limpeza de duplicidade (1 jan 2027): morfologia e sintaxe como
+// camadas do Interlinear; Laboratório só aulas + referência rápida;
+// sem portas soltas na inicial, em Descobrir, em Todas as
+// ferramentas nem na busca.
+const interlinear = ler('src/dalet/modules/BibliaInterlinearModule.tsx');
+ok(interlinear.includes("lazy(() => import('../morphology/MorfologiaCamada'))"), 'morfologia preguiçosa como camada');
+ok(interlinear.includes("lazy(() => import('../syntax/SintaxeCamada'))"), 'sintaxe preguiçosa como camada');
+ok(interlinear.includes('MorfologiaCamada') && interlinear.includes('SintaxeCamada'), 'camadas sem cabeçalho repetido');
+ok(interlinear.includes("rotulo: 'Morfologia'") && interlinear.includes("rotulo: 'Sintaxe'"), 'abas das camadas na bancada');
+const laboratorio = ler('src/dalet/modules/LaboratorioIdiomasModule.tsx');
+ok(!laboratorio.includes('hebraico-academico') && !laboratorio.includes('grego-academico'), 'sem abas acadêmicas repetindo as aulas');
+ok(laboratorio.includes('Cursos Interativos'), 'aulas continuam no Laboratório');
+const inicio = ler('src/dalet/modules/InicioModule.tsx');
+ok(!inicio.includes('id="inicio-interlinear"'), 'sem cartão solto do Interlinear na inicial');
+ok(!inicio.includes("moduleId: 'analise-morfologica'"), 'sem atalho solto de morfologia na inicial');
+const descobrir = ler('src/dalet/modules/BuscaDescobrirModule.tsx');
+ok(!descobrir.includes("moduleId: 'biblia-interlinear'"), 'sem cartão solto do Interlinear em Descobrir');
+ok(!descobrir.includes("moduleId: 'analise-morfologica'"), 'sem cartão solto de morfologia em Descobrir');
+const todas = ler('src/dalet/modules/BibliotecaModulosModule.tsx');
+ok(todas.includes("'analise-morfologica'") && todas.includes("'hebraico-biblico'"), 'Todas as ferramentas sem entradas duplicadas de idiomas');
+const buscaIndice = ler('src/dalet/busca/buscaIndiceEstatico.ts');
+ok(buscaIndice.includes("'analise-sintatica'") && buscaIndice.includes("'grego-biblico'"), 'busca sem destino duplicado de idiomas');
+const hebraicoModulo = ler('src/dalet/modules/HebraicoBiblicoModule.tsx');
+const gregoModulo = ler('src/dalet/modules/GregoBiblicoModule.tsx');
+ok(hebraicoModulo.includes("onNavigateModule('laboratorio-idiomas')"), 'tela antiga de hebraico cai na porta única');
+ok(gregoModulo.includes("onNavigateModule('laboratorio-idiomas')"), 'tela antiga de grego cai na porta única');
+
 if (falhas > 0) {
   console.error(`check-centro-estudos: ${falhas} falha(s)`);
   process.exit(1);
 }
-console.log('check-centro-estudos: verde (porta, 5 departamentos, destinos existentes, honestidade)');
+console.log('check-centro-estudos: verde (porta, 4 departamentos, uma entrada por assunto, honestidade)');

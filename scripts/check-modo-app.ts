@@ -760,12 +760,12 @@ check(
     inicioFonte.includes('openDiscoverSearch(searchQuery)'),
 );
 check(
-  'inicial: balões Strong chave vinho e Interlinear colunas roxo (02:13), sem duplicar nos atalhos',
+  'inicial: balão Strong chave vinho; Interlinear sem cartão solto (mora no Centro)',
   inicioFonte.includes('inicio-strong-chave-vinho-v3.webp') &&
-    inicioFonte.includes('inicio-interlinear-colunas-roxo-v3.webp') &&
+    !!inicioFonte.includes('inicio-interlinear-colunas-roxo-v3.webp') &&
     inicioFonte.includes('Estudos avançados') &&
     inicioFonte.includes('Dicionário Strong') &&
-    inicioFonte.includes('Bíblia Interlinear') &&
+    !inicioFonte.includes('id="inicio-interlinear"') &&
     !inicioFonte.includes("label: 'Strong'") &&
     !inicioFonte.includes("label: 'Interlinear'"),
 );
@@ -783,7 +783,8 @@ check(
   'inicial aprovada: funções preservadas, sem botão fingido',
   inicioFonte.includes("onNavigateModule('leitura-biblica')") &&
     inicioFonte.includes("onNavigateModule('dicionario-strong')") &&
-    inicioFonte.includes("onNavigateModule('biblia-interlinear')") &&
+    !inicioFonte.includes("onNavigateModule('biblia-interlinear')") &&
+    !inicioFonte.includes("onNavigateModule('analise-morfologica')") &&
     inicioFonte.includes('<ModoAppButton') &&
     headerFonte.includes('Aa'),
 );
@@ -843,11 +844,10 @@ check(
     inicioFonte.includes('inicio-continuar') &&
     inicioFonte.includes('inicio-descobrir') &&
     inicioFonte.includes('inicio-strong') &&
-    inicioFonte.includes('inicio-interlinear') &&
+    !inicioFonte.includes('inicio-interlinear') &&
     inicioFonte.includes('id="inicio-continuar"') &&
     inicioFonte.includes('id="inicio-descobrir"') &&
     inicioFonte.includes('id="inicio-strong"') &&
-    inicioFonte.includes('id="inicio-interlinear"') &&
     inicioFonte.includes('scrollIntoView') &&
     !inicioFonte.includes('PÁG.'),
 );
@@ -1043,18 +1043,18 @@ check(
     inicioFonte.includes('inicio-continuar-caminho-verde-v3.webp') &&
     inicioFonte.includes('inicio-descobrir-pergaminhos-azul-v2.webp') &&
     inicioFonte.includes('inicio-strong-chave-vinho-v3.webp') &&
-    inicioFonte.includes('inicio-interlinear-colunas-roxo-v3.webp') &&
+    !inicioFonte.includes('inicio-interlinear-colunas-roxo-v3.webp') &&
     cascaCssFonte.includes('inicio-paisagem-amanhecer-v3-leve.webp') &&
     navFonte.includes('inicio-biblia-amanhecer-v3-leve.webp') &&
     !/inicio-(hero-cruz-amanhecer|continuar-biblia-verde|descobrir-pergaminhos-azul|strong-biblia-vinho|interlinear-pergaminho-roxo|paisagem-amanhecer|biblia-amanhecer)\.webp/.test(inicioFonte + inicioCssFonte + cascaCssFonte + navFonte),
 );
 check('inicial 15:44: respiro lateral: margem única do padrão Dalet (1440px)', inicioFonte.includes('max-w-[1440px]') && !inicioFonte.includes('overflow-x-hidden pb-8'));
 check(
-  'inicial: faixa Para hoje até o fim com 37 imagens próprias -v4 (Comunidade/Cursos saíram com a seção Em preparação), nenhuma duplicada nem arte externa',
+  'inicial: faixa Para hoje até o fim com 36 imagens próprias -v4 (Comunidade/Cursos saíram com a seção Em preparação), nenhuma duplicada nem arte externa',
   (() => {
     const faixa = inicioFonte + readFileSync(new URL('../src/dalet/components/QuizBiblico.tsx', import.meta.url), 'utf8');
     const imagens = [...faixa.matchAll(/inicio-[a-z0-9-]+-v4\.webp/g)].map((m) => m[0]);
-    return imagens.length === 37 && new Set(imagens).size === 37 &&
+    return imagens.length === 36 && new Set(imagens).size === 36 &&
       !faixa.includes('wikimediaThumb') && !/[^_]ART\./.test(faixa) &&
       inicioFonte.includes('ORIGINAL_ART[i % ORIGINAL_ART.length]') &&
       inicioFonte.includes('words.slice(0, 14)') &&
@@ -1087,7 +1087,7 @@ check(
   inicioFonte.includes('inicio-continuar-caminho-verde-v3.webp') &&
     inicioFonte.includes('inicio-descobrir-pergaminhos-azul-v2.webp') &&
     inicioFonte.includes('inicio-strong-chave-vinho-v3.webp') &&
-    inicioFonte.includes('inicio-interlinear-colunas-roxo-v3.webp') &&
+    !inicioFonte.includes('inicio-interlinear-colunas-roxo-v3.webp') &&
     inicioFonte.includes('inicio-biblioteca-prateleiras-v3.webp') &&
     inicioFonte.includes('imgBiblioteca') &&
     !inicioFonte.includes('inicio-continuar-biblia-verde') &&
