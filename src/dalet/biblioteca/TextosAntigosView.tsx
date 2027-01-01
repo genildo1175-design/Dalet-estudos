@@ -191,10 +191,10 @@ const LIVROS = [
       'G. H. Pember estuda Gênesis 1–6: a criação, o intervalo, a queda e os dias de Noé, e a ligação com o espiritualismo e a teosofia do seu tempo.',
     selo: 'Estudo clássico · interpretação do autor · G. H. Pember, 1889, domínio público',
     seloLeitura: 'estudo clássico · interpretação do autor',
-    capitulosDisponiveis: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as readonly number[] | null,
+    capitulosDisponiveis: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] as readonly number[] | null,
     marcadorSecao: true,
     chamada:
-      'G. H. Pember — estudo clássico de Gênesis 1–6, interpretação do autor, em português e inglês. Capítulos 1 a 12 aqui; os demais ainda não estão. Fonte: Earth’s Earliest Ages, 5ª edição, 1889, domínio público.',
+      'G. H. Pember — estudo clássico de Gênesis 1–6, interpretação do autor, em português e inglês. Capítulos 1 a 14 aqui; os demais ainda não estão. Fonte: Earth’s Earliest Ages, 5ª edição, 1889, domínio público.',
   },
 ] as const;
 
