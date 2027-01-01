@@ -11260,3 +11260,43 @@ Bíblia completa.
   dentro do teto; cerca de fronteiras (23) e ligacao-paineis já
   falhavam antes desta etapa, sem relação com Josefo. Deploy
   manual de produção na Vercel; não testado nos aparelhos dele.
+
+- Estado de 31 dez 2026 (registrado na noite de 31 dez, sem
+  segredos): Josefo completo nas duas obras publicadas —
+  História dos Hebreus I a XX (256 capítulos) e Guerra Judaica
+  como quarto livro separado em Textos antigos, com imagem
+  própria, completa I a VII (110 capítulos); Josefo inteiro:
+  366 capítulos, 2.127 seções, 1.534 ligações seção a seção,
+  tradução nossa do Whiston 1737 em domínio público, inglês
+  preservado, selos de tradução por IA não revisada e fonte
+  histórica fora do cânon; CPAD/Vicente Pedroso nunca copiado
+  nem consultado. No índice, os livros se chamam História dos
+  Hebreus I a XX e Guerra Judaica I a VII; "Antiguidades
+  Judaicas" fica só na descrição/crédito da fonte e nas
+  citações dos Comentários. Vida e Contra Ápio são obras
+  separadas, ainda não entraram, decisão de Genildo.
+  Cursos com professor: 24 aulas publicadas de 96 (Hebraico
+  1–12 e Grego 1–12, cerca de 3 min cada, nível faculdade,
+  voz masculina por IA baixando só a cena tocada), em Modo
+  Estudo → Laboratório de Idiomas → Cursos interativos →
+  ☰ Índice (só o índice no topo, sem balões de aulas; lista
+  agrupada com busca, toque abre direto na aula). Professor
+  sentado à mesa de professor em todas as aulas, boca
+  seguindo o nível real da voz da cena e fechando nas pausas;
+  retorno da tela diminuída à direita e da tela inteira volta
+  sobre a animação/aula. Faltam 72 aulas publicadas; as
+  próximas 4 (total 28) estavam em preparação na noite de
+  31 dez, sem publicar. Correção do índice de Josefo sem
+  corte embaixo (painéis Livros/Capítulos rolando dentro)
+  aprovada por Genildo na noite de 31 dez e em publicação
+  separada. Áudio dos originais independente do aparelho:
+  geração local hebraico/grego em andamento (52 capítulos na
+  última conferência de 31 dez à tarde), voz feminina
+  aguardando aprovação do ouvido de Genildo, nada subido ao
+  Backblaze nem ligado ao aplicativo; aramaico sem voz aberta
+  limpa, sem fingir com outra voz. Backblaze: 37 áudios
+  copiados e conferidos, ainda não ativados (falta CORS do
+  bucket, apagar função temporária, ligar a variável, provar
+  ao vivo e só então apagar MP3 locais com lista aprovada).
+  Toque, som, pronúncia, sincronização labial e leitura nos
+  aparelhos de Genildo continuam sem prova dele.
