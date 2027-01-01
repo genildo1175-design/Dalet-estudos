@@ -6,12 +6,6 @@ import { falarPronuncia } from '../components/pronuncia';
 const HistoriaEscritaSection = lazy(() =>
   import('./HistoriaEscritaSection').then((m) => ({ default: m.HistoriaEscritaSection })),
 );
-const HebraicoAcademicoSection = lazy(() =>
-  import('./HebraicoAcademicoSection').then((m) => ({ default: m.HebraicoAcademicoSection })),
-);
-const GregoAcademicoSection = lazy(() =>
-  import('./GregoAcademicoSection').then((m) => ({ default: m.GregoAcademicoSection })),
-);
 const AramaicoBiblicoSection = lazy(() =>
   import('./AramaicoBiblicoSection').then((m) => ({ default: m.AramaicoBiblicoSection })),
 );
@@ -51,8 +45,8 @@ export default function LaboratorioIdiomasModule({
   onNavigateModule,
 }: DaletModuleProps) {
   const [activeArea, setActiveArea] = usePersistedState<
-    LanguageLabArea | 'escrita' | 'hebraico-academico' | 'grego-academico' | 'aramaico' | 'latim' | 'cursos'
-  >('dalet-idiomas-area-v1', 'hebraico', oneOf(['hebraico', 'grego', 'escrita', 'hebraico-academico', 'grego-academico', 'aramaico', 'latim', 'cursos']));
+    LanguageLabArea | 'escrita' | 'aramaico' | 'latim' | 'cursos'
+  >('dalet-idiomas-area-v1', 'hebraico', oneOf(['hebraico', 'grego', 'escrita', 'aramaico', 'latim', 'cursos']));
   const [searchQuery, setSearchQuery] = useState('');
   const [greekGrammarFilter, setGreekGrammarFilter] =
     usePersistedState<GreekGrammarFilter>(
@@ -208,26 +202,6 @@ export default function LaboratorioIdiomasModule({
           { id: 'laboratorio-ara-exercicios', rotulo: 'Exercícios' },
           { id: 'laboratorio-ara-bibliografia', rotulo: 'Fontes e método' },
         ]
-      : activeArea === 'grego-academico'
-      ? [
-          { id: 'laboratorio-greac-fonologia', rotulo: 'Fonologia e pronúncia' },
-          { id: 'laboratorio-greac-nome', rotulo: 'Artigo, declinações e pronomes' },
-          { id: 'laboratorio-greac-verbo', rotulo: 'Sistema verbal' },
-          { id: 'laboratorio-greac-sintaxe', rotulo: 'Sintaxe' },
-          { id: 'laboratorio-greac-leitura', rotulo: 'Leitura guiada: João 1.1' },
-          { id: 'laboratorio-greac-exercicios', rotulo: 'Exercícios' },
-          { id: 'laboratorio-greac-bibliografia', rotulo: 'Fontes e método' },
-        ]
-      : activeArea === 'hebraico-academico'
-      ? [
-          { id: 'laboratorio-hebac-fonologia', rotulo: 'Fonologia' },
-          { id: 'laboratorio-hebac-substantivo', rotulo: 'Substantivo, artigo e pronomes' },
-          { id: 'laboratorio-hebac-verbo', rotulo: 'Sistema verbal: os sete troncos' },
-          { id: 'laboratorio-hebac-sintaxe', rotulo: 'Sintaxe' },
-          { id: 'laboratorio-hebac-leitura', rotulo: 'Leitura guiada: Gênesis 1' },
-          { id: 'laboratorio-hebac-exercicios', rotulo: 'Exercícios' },
-          { id: 'laboratorio-hebac-bibliografia', rotulo: 'Fontes e método' },
-        ]
       : activeArea === 'escrita'
       ? [
           { id: 'laboratorio-escrita-historia', rotulo: 'História da escrita' },
@@ -283,7 +257,7 @@ export default function LaboratorioIdiomasModule({
       <SumarioRevista
         rotulo="DALET | LABORATÓRIO DE IDIOMAS"
         titulo="DALET | LABORATÓRIO DE IDIOMAS"
-        chamada="História da escrita, hebraico, grego, aramaico e latim: letras, morfologia, sintaxe e leitura guiada."
+        chamada="Cursos com professor e referência rápida: alfabetos hebraico e grego, história da escrita, aramaico e latim."
         itens={itensSumario}
       />
       {/* Alternância entre Hebraico Bíblico e Grego Bíblico e busca
@@ -365,38 +339,6 @@ export default function LaboratorioIdiomasModule({
             <button
               type="button"
               role="tab"
-              aria-selected={activeArea === 'hebraico-academico'}
-              onClick={() => {
-                setActiveArea('hebraico-academico');
-                setSearchQuery('');
-              }}
-              className={`px-4 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                activeArea === 'hebraico-academico'
-                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
-              }`}
-            >
-              Hebraico Acadêmico
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeArea === 'grego-academico'}
-              onClick={() => {
-                setActiveArea('grego-academico');
-                setSearchQuery('');
-              }}
-              className={`px-4 py-2 rounded text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                activeArea === 'grego-academico'
-                  ? 'bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
-                  : 'text-[var(--dalet-ink-muted)] hover:text-[var(--dalet-ink)]'
-              }`}
-            >
-              Grego Acadêmico
-            </button>
-            <button
-              type="button"
-              role="tab"
               aria-selected={activeArea === 'aramaico'}
               onClick={() => {
                 setActiveArea('aramaico');
@@ -439,11 +381,7 @@ export default function LaboratorioIdiomasModule({
               ? 'Pesquisar letra (ex.: Dalet, Kaf), vogal, sinal massorético ou raiz...'
               : activeArea === 'grego'
                 ? 'Pesquisar letra (ex.: Alfa, Sigma), acento, espírito, declinação ou verbo...'
-                : activeArea === 'hebraico-academico'
-                  ? 'Hebraico acadêmico — role para estudar'
-                  : activeArea === 'grego-academico'
-                    ? 'Grego acadêmico — role para estudar'
-                    : activeArea === 'aramaico'
+                : activeArea === 'aramaico'
                       ? 'Aramaico bíblico — role para estudar'
                       : activeArea === 'latim'
                         ? 'Latim e a inscrição da cruz — role para estudar'
@@ -1005,18 +943,6 @@ export default function LaboratorioIdiomasModule({
       )}
 
       <Suspense fallback={<p className="py-10 text-center text-sm text-[var(--dalet-ink-muted)]">Carregando…</p>}>
-      {activeArea === 'hebraico-academico' && (
-        <HebraicoAcademicoSection
-          onAbrirStrong={() => onNavigateModule('dicionario-strong')}
-        />
-      )}
-
-      {activeArea === 'grego-academico' && (
-        <GregoAcademicoSection
-          onAbrirStrong={() => onNavigateModule('dicionario-strong')}
-        />
-      )}
-
       {activeArea === 'aramaico' && (
         <AramaicoBiblicoSection
           onAbrirStrong={() => onNavigateModule('dicionario-strong')}

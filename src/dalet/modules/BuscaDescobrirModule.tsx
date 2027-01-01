@@ -91,15 +91,6 @@ const MODULE_SHORTCUTS: ModuleShortcut[] = [
     imagemAlt: 'Adão, Eva e as primeiras gerações em pintura clássica',
   },
   {
-    moduleId: 'biblia-interlinear',
-    kicker: 'ORIGINAL',
-    title: 'Bíblia Interlinear',
-    description: 'Hebraico e grego palavra por palavra, com Strong e morfologia.',
-    icon: Layers,
-    imagem: IMG_REGISTRO,
-    imagemAlt: 'Registro antigo das famílias em pintura clássica',
-  },
-  {
     moduleId: 'dicionario-strong',
     kicker: 'LÉXICO',
     title: 'Dicionário Strong',
@@ -107,15 +98,6 @@ const MODULE_SHORTCUTS: ModuleShortcut[] = [
     icon: BookMarked,
     imagem: IMG_NOE_ABRAAO,
     imagemAlt: 'De Noé a Abraão em pintura clássica',
-  },
-  {
-    moduleId: 'analise-morfologica',
-    kicker: 'GRAMÁTICA',
-    title: 'Morfologia',
-    description: 'Formas, classes e ocorrências no texto original.',
-    icon: SlidersHorizontal,
-    imagem: IMG_REIS,
-    imagemAlt: 'Reis de Israel e Judá em pintura clássica',
   },
   {
     moduleId: 'pesquisa-avancada',
@@ -1009,9 +991,7 @@ export default function BuscaDescobrirModule({
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {shortcutsDoModo.filter((shortcut) =>
                 [
-                  'biblia-interlinear',
                   'dicionario-strong',
-                  'analise-morfologica',
                   'pesquisa-avancada',
                   'notas-estudo',
                   'leitura-biblica',

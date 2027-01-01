@@ -15,7 +15,7 @@ export default function BibliotecaModulosModule({
 
   const filteredModules = useMemo(() => {
     const normalized = searchTerm.trim().toLowerCase();
-    const visiveis = DALET_MODULES.filter((m) => m.id !== 'sistema-visual');
+    const visiveis = DALET_MODULES.filter((m) => !['sistema-visual', 'hebraico-biblico', 'grego-biblico', 'lexico-hebraico', 'lexico-grego', 'analise-morfologica', 'analise-sintatica'].includes(m.id));
     if (!normalized) return visiveis;
     return visiveis.filter(
       (item) =>
