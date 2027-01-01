@@ -197,7 +197,7 @@ export function ReaderExegeticalKey(props: ReaderExegeticalKeyProps) {
     const itens: { departamento: string; icone: DaletIconName; rotulo: string }[] = [
       { departamento: 'centro-texto-leitura', icone: 'columns', rotulo: 'Texto e Leitura no Centro de Estudos' },
       { departamento: 'centro-lexico', icone: 'book-marked', rotulo: 'Léxico e Vocabulário no Centro de Estudos' },
-      { departamento: 'centro-gramatica', icone: 'sliders', rotulo: 'Gramática e Análise no Centro de Estudos' },
+      { departamento: 'centro-texto-leitura', icone: 'sliders', rotulo: 'Gramática e Análise no Centro de Estudos' },
       { departamento: 'centro-pesquisa', icone: 'compass', rotulo: 'Laboratório de Pesquisa no Centro de Estudos' },
     ];
     return (

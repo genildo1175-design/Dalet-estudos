@@ -4,10 +4,6 @@ import { abrirBusca, abrirStrong, abrirVersiculo } from '../core/destinos';
 import { usePersistedState } from '../core/usePersistedState';
 import { DaletButton, DaletIcon, SumarioRevista, type DaletIconName } from '../ui';
 
-// Hebraico introdutório: só baixa quando o aluno abre a formação.
-const HebraicoIntrodutorio = lazy(() => import('../centro/HebraicoIntrodutorio'));
-// Grego introdutório: idem, só baixa ao abrir a formação.
-const GregoIntrodutorio = lazy(() => import('../centro/GregoIntrodutorio'));
 // Biblioteca acadêmica: idem, só baixa ao abrir o catálogo.
 const BibliotecaAcademica = lazy(() => import('../centro/BibliotecaAcademica'));
 // Revista Dalet — Línguas Bíblicas: idem, só baixa ao abrir a edição.
@@ -15,7 +11,7 @@ const RevistaLinguas = lazy(() => import('../centro/RevistaLinguas'));
 
 /**
  * Centro de Estudos — primeira etapa (25 dez 2026, aprovado por Genildo).
- * Porta única dos idiomas originais dentro de "Estudos": cinco
+ * Porta única dos idiomas originais dentro de "Estudos": quatro
  * departamentos ligando somente ao que já existe no aplicativo.
  * Nenhum conteúdo novo, nenhuma função duplicada; cada ferramenta
  * continua no módulo dela e só carrega ao ser acionada.
@@ -40,13 +36,13 @@ const DEPARTAMENTOS: DepartamentoCentro[] = [
   {
     id: 'centro-texto-leitura',
     numero: '01',
-    titulo: 'Texto e Leitura',
+    titulo: 'Texto, Gramática e Análise',
     descricao:
-      'O texto original diante dos olhos: interlinear palavra por palavra e traduções lado a lado.',
+      'O texto original diante dos olhos: interlinear palavra por palavra, com morfologia e sintaxe como camadas da mesma bancada.',
     ferramentas: [
       {
         rotulo: 'Bíblia Interlinear',
-        descricao: 'Hebraico e grego alinhados à tradução, palavra por palavra.',
+        descricao: 'Hebraico e grego palavra por palavra, com as camadas de morfologia e sintaxe dentro da mesma bancada.',
         icone: 'columns',
         modulo: 'biblia-interlinear',
       },
@@ -78,18 +74,6 @@ const DEPARTAMENTOS: DepartamentoCentro[] = [
         modulo: 'dicionario-strong',
       },
       {
-        rotulo: 'Léxico Hebraico',
-        descricao: 'Raízes e campos de sentido do Antigo Testamento.',
-        icone: 'scroll',
-        modulo: 'lexico-hebraico',
-      },
-      {
-        rotulo: 'Léxico Grego',
-        descricao: 'Vocabulário e usos do grego do Novo Testamento.',
-        icone: 'lexicon',
-        modulo: 'lexico-grego',
-      },
-      {
         rotulo: 'Concordância Bíblica',
         descricao: 'Todas as ocorrências de uma palavra, com referência clicável.',
         icone: 'book-marked',
@@ -104,41 +88,8 @@ const DEPARTAMENTOS: DepartamentoCentro[] = [
     ],
   },
   {
-    id: 'centro-gramatica',
-    numero: '03',
-    titulo: 'Gramática e Análise Linguística',
-    descricao:
-      'Como a língua funciona: formas das palavras, estrutura das frases e os fundamentos de cada língua.',
-    ferramentas: [
-      {
-        rotulo: 'Análise Morfológica',
-        descricao: 'A forma de cada palavra em passagens de estudo comentadas.',
-        icone: 'sliders',
-        modulo: 'analise-morfologica',
-      },
-      {
-        rotulo: 'Análise Sintática',
-        descricao: 'A estrutura da frase em passagens de estudo com diagrama.',
-        icone: 'git-fork',
-        modulo: 'analise-sintatica',
-      },
-      {
-        rotulo: 'Hebraico Bíblico',
-        descricao: 'Texto massorético, vogais e sistema verbal hebraico.',
-        icone: 'scroll',
-        modulo: 'hebraico-biblico',
-      },
-      {
-        rotulo: 'Grego Bíblico',
-        descricao: 'O grego koiné e a estrutura do Novo Testamento.',
-        icone: 'lexicon',
-        modulo: 'grego-biblico',
-      },
-    ],
-  },
-  {
     id: 'centro-pesquisa',
-    numero: '04',
+    numero: '03',
     titulo: 'Laboratório de Pesquisa',
     descricao:
       'Investigar a fundo: busca avançada, conexões entre textos e o método exegético passo a passo.',
@@ -177,44 +128,22 @@ const DEPARTAMENTOS: DepartamentoCentro[] = [
   },
   {
     id: 'centro-aprendizagem',
-    numero: '05',
+    numero: '04',
     titulo: 'Aprendizagem e Formação',
     descricao:
-      'Para começar e avançar nas línguas: alfabetos, vogais, sinais e gramática em cartões de estudo.',
+      'Para aprender as línguas: cursos com professor e referência rápida de alfabetos, escrita, aramaico e latim.',
     ferramentas: [
       {
         rotulo: 'Laboratório de Idiomas',
-        descricao: 'Alfabeto hebraico e grego, vogais, sinais massoréticos e raízes.',
+        descricao: 'Cursos interativos com professor, alfabetos, história da escrita, aramaico e latim.',
         icone: 'lexicon',
         modulo: 'laboratorio-idiomas',
-      },
-      {
-        rotulo: 'Hebraico Bíblico',
-        descricao: 'Fundamentos da língua do Antigo Testamento.',
-        icone: 'scroll',
-        modulo: 'hebraico-biblico',
-      },
-      {
-        rotulo: 'Grego Bíblico',
-        descricao: 'Fundamentos da língua do Novo Testamento.',
-        icone: 'lexicon',
-        modulo: 'grego-biblico',
       },
     ],
   },
 ];
 
 export default function CentroEstudosModule({ onNavigateModule, onSelectTool, initialDestino, destinoRequestNonce }: DaletModuleProps) {
-  const [hebraicoAberto, setHebraicoAberto] = usePersistedState<boolean>(
-    'dalet-centro-hebraico-aberto-v1',
-    false,
-    (raw) => (typeof raw === 'boolean' ? raw : undefined),
-  );
-  const [gregoAberto, setGregoAberto] = usePersistedState<boolean>(
-    'dalet-centro-grego-aberto-v1',
-    false,
-    (raw) => (typeof raw === 'boolean' ? raw : undefined),
-  );
   const [bibliotecaAberta, setBibliotecaAberta] = usePersistedState<boolean>(
     'dalet-centro-biblioteca-aberta-v1',
     false,
@@ -236,7 +165,7 @@ export default function CentroEstudosModule({ onNavigateModule, onSelectTool, in
       <SumarioRevista
         rotulo="DALET | CENTRO DE ESTUDOS"
         titulo="DALET | CENTRO DE ESTUDOS"
-        chamada="Hebraico e grego bíblicos em cinco departamentos: texto e leitura, léxico, gramática, pesquisa e aprendizagem — tudo o que o Dalet já tem, reunido numa porta só."
+        chamada="Hebraico e grego bíblicos em quatro departamentos: texto e análise, léxico, pesquisa e aprendizagem — cada assunto numa porta só."
         itens={DEPARTAMENTOS.map((d) => ({ id: d.id, rotulo: d.titulo }))}
       />
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -352,52 +281,6 @@ export default function CentroEstudosModule({ onNavigateModule, onSelectTool, in
           )}
           {departamento.id === 'centro-aprendizagem' && (
             <div className="space-y-3">
-              <button
-                type="button"
-                aria-expanded={hebraicoAberto}
-                onClick={() => setHebraicoAberto((aberto) => !aberto)}
-                className="flex min-h-[96px] w-full cursor-pointer items-start gap-3 rounded-lg border border-[var(--dalet-gold-600)] bg-[var(--dalet-gold-100)] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-              >
-                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--dalet-olive-100)] font-serif text-lg text-[var(--dalet-olive-800)]">
-                  א
-                </span>
-                <span className="min-w-0 space-y-1">
-                  <span className="block text-sm font-semibold leading-snug text-[var(--dalet-olive-950)]">
-                    Hebraico introdutório {hebraicoAberto ? '▾' : '▸'}
-                  </span>
-                  <span className="block text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-                    Seis aulas curtas com exercícios, do alfabeto à raiz do verbo, com o seu progresso guardado neste aparelho.
-                  </span>
-                </span>
-              </button>
-              {hebraicoAberto && (
-                <Suspense fallback={<p className="text-sm text-[var(--dalet-ink-muted)]">Carregando as aulas…</p>}>
-                  <HebraicoIntrodutorio onNavigateModule={onNavigateModule} />
-                </Suspense>
-              )}
-              <button
-                type="button"
-                aria-expanded={gregoAberto}
-                onClick={() => setGregoAberto((aberto) => !aberto)}
-                className="flex min-h-[96px] w-full cursor-pointer items-start gap-3 rounded-lg border border-[var(--dalet-gold-600)] bg-[var(--dalet-gold-100)] p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
-              >
-                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--dalet-olive-100)] font-serif text-lg text-[var(--dalet-olive-800)]">
-                  α
-                </span>
-                <span className="min-w-0 space-y-1">
-                  <span className="block text-sm font-semibold leading-snug text-[var(--dalet-olive-950)]">
-                    Grego introdutório {gregoAberto ? '▾' : '▸'}
-                  </span>
-                  <span className="block text-sm leading-relaxed text-[var(--dalet-ink-muted)]">
-                    Seis aulas curtas com exercícios, do alfabeto ao aspecto do verbo, com o seu progresso guardado neste aparelho.
-                  </span>
-                </span>
-              </button>
-              {gregoAberto && (
-                <Suspense fallback={<p className="text-sm text-[var(--dalet-ink-muted)]">Carregando as aulas…</p>}>
-                  <GregoIntrodutorio onNavigateModule={onNavigateModule} />
-                </Suspense>
-              )}
               <button
                 type="button"
                 aria-expanded={revistaAberta}

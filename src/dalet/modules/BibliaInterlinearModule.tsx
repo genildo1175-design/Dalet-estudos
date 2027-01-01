@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { abrirVersiculo } from '../core/destinos';
 import { parseBibleReference } from '../core/bibleReference';
 import {
@@ -27,11 +27,14 @@ import {
 
 const PORTUGUESE_UNAVAILABLE_LABEL = 'Tradução por palavra indisponível';
 
-export default function BibliaInterlinearModule({
-  onNavigateModule,
-  onSelectTool,
-  panelContext,
-}: DaletModuleProps & {
+// Morfologia e sintaxe são camadas desta bancada, não páginas
+// rivais: só baixam quando a camada é aberta.
+const AnaliseMorfologicaCamada = lazy(() => import('../morphology/MorfologiaCamada'));
+const AnaliseSintaticaCamada = lazy(() => import('../syntax/SintaxeCamada'));
+
+type CamadaInterlinear = 'palavra' | 'morfologia' | 'sintaxe';
+
+export default function BibliaInterlinearModule(props: DaletModuleProps & {
   /**
    * Workspace (Lote 2): quando aberto num painel do Ambiente de
    * Estudo, segue o versículo do contexto do painel. Fora do
@@ -39,6 +42,26 @@ export default function BibliaInterlinearModule({
    */
   panelContext?: PanelContext;
 }) {
+  const { onNavigateModule, onSelectTool, panelContext, selectedTool } = props;
+  const [camada, setCamada] = usePersistedState<CamadaInterlinear>(
+    'dalet-interlinear-camada-v1',
+    'palavra',
+    oneOf(['palavra', 'morfologia', 'sintaxe']),
+  );
+  // Quem pede morfologia/sintaxe de outra tela cai nesta bancada,
+  // na camada certa, sem abrir módulo separado.
+  useEffect(() => {
+    if (panelContext || selectedTool?.targetModuleId !== 'biblia-interlinear') return;
+    if (selectedTool.code?.startsWith('camada:morfologia')) setCamada('morfologia');
+    else if (selectedTool.code?.startsWith('camada:sintaxe')) setCamada('sintaxe');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedTool?.id]);
+  const navegarDaCamada: DaletModuleProps['onNavigateModule'] = (moduleId, destino) => {
+    if (moduleId === 'analise-morfologica') { setCamada('morfologia'); return; }
+    if (moduleId === 'analise-sintatica') { setCamada('sintaxe'); return; }
+    if (moduleId === 'biblia-interlinear') { setCamada('palavra'); return; }
+    onNavigateModule(moduleId, destino);
+  };
   const provider = useMemo(() => createInterlinearProvider(), []);
   const [bookId, setBookId] = useState(panelContext?.bookId ?? 'gen');
   const [chapter, setChapter] = useState(panelContext?.chapter ?? 1);
@@ -261,14 +284,52 @@ export default function BibliaInterlinearModule({
         <SumarioRevista
           rotulo="DALET | BÍBLIA INTERLINEAR"
           titulo="DALET | BÍBLIA INTERLINEAR"
-          chamada="Alinhamento palavra por palavra: investigue cada palavra no idioma original alinhada à tradução portuguesa, consulte números Strong e compare a ordem sintática original."
-          itens={[
-            { id: 'interlinear-referencia', rotulo: 'Referência e opções' },
-            { id: 'interlinear-comparacao', rotulo: 'Comparação sintática' },
-            { id: 'interlinear-palavras', rotulo: 'Palavra por palavra' },
-          ]}
+          chamada="Uma bancada só para o texto original: palavra por palavra, morfologia e sintaxe em camadas, com números Strong."
+          itens={
+            camada === 'palavra'
+              ? [
+                  { id: 'interlinear-referencia', rotulo: 'Referência e opções' },
+                  { id: 'interlinear-comparacao', rotulo: 'Comparação sintática' },
+                  { id: 'interlinear-palavras', rotulo: 'Palavra por palavra' },
+                ]
+              : [{ id: 'interlinear-camadas', rotulo: camada === 'morfologia' ? 'Morfologia' : 'Sintaxe' }]
+          }
         />
       ) : null}
+      {emPagina ? (
+        <div id="interlinear-camadas" className="scroll-mt-24 flex flex-wrap items-center gap-2" role="tablist" aria-label="Camadas da Bíblia Interlinear">
+          {([
+            { id: 'palavra', rotulo: 'Palavra por palavra' },
+            { id: 'morfologia', rotulo: 'Morfologia' },
+            { id: 'sintaxe', rotulo: 'Sintaxe' },
+          ] as const).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={camada === item.id}
+              onClick={() => setCamada(item.id)}
+              className={`min-h-[44px] cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)] ${
+                camada === item.id
+                  ? 'border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]'
+                  : 'border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink-muted)] hover:border-[var(--dalet-gold-600)]'
+              }`}
+            >
+              {item.rotulo}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {emPagina && camada !== 'palavra' ? (
+        <Suspense fallback={<p className="text-sm text-[var(--dalet-ink-muted)]">Carregando a camada…</p>}>
+          {camada === 'morfologia' ? (
+            <AnaliseMorfologicaCamada {...props} onNavigateModule={navegarDaCamada} />
+          ) : (
+            <AnaliseSintaticaCamada {...props} onNavigateModule={navegarDaCamada} />
+          )}
+        </Suspense>
+      ) : (
+      <>
       {/* Controle: referência, ordem e opções (na página cheia, a
           abertura é a manchete; fica só o idioma da passagem) */}
       <header
@@ -658,6 +719,8 @@ export default function BibliaInterlinearModule({
           />
         </DaletBottomSheet>
       </div>
+      </>
+      )}
     </div>
   );
 }

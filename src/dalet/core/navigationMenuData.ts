@@ -123,7 +123,7 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
         iconName: 'layers',
         targetModuleId: 'centro-estudos',
         categoryLabel: 'Centro de Estudos',
-        description: 'Os cinco departamentos das línguas bíblicas numa porta só: texto, léxico, gramática, pesquisa e aprendizagem.',
+        description: 'Os quatro departamentos das línguas bíblicas numa porta só: texto e análise, léxico, pesquisa e aprendizagem.',
       },
     ],
   },
