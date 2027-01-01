@@ -29,14 +29,12 @@ import heroAmanhecer from '../../assets/images/inicio-hero-cruz-amanhecer-v2.web
 import imgContinuar from '../../assets/images/inicio-continuar-caminho-verde-v3.webp';
 import imgDescobrir from '../../assets/images/inicio-descobrir-pergaminhos-azul-v2.webp';
 import imgStrong from '../../assets/images/inicio-strong-chave-vinho-v3.webp';
-import imgInterlinear from '../../assets/images/inicio-interlinear-colunas-roxo-v3.webp';
 import imgBiblioteca from '../../assets/images/inicio-biblioteca-prateleiras-v3.webp';
 import imgHojeBiblia from '../../assets/images/inicio-hoje-biblia-v4.webp';
 import imgHojeDescobrir from '../../assets/images/inicio-hoje-descobrir-v4.webp';
 import imgHojePesquisa from '../../assets/images/inicio-hoje-pesquisa-v4.webp';
 import imgHojeCaderno from '../../assets/images/inicio-hoje-caderno-v4.webp';
 import imgHojeOuvir from '../../assets/images/inicio-hoje-ouvir-v4.webp';
-import imgHojeMorfologia from '../../assets/images/inicio-hoje-morfologia-v4.webp';
 import imgHojeBiblioteca from '../../assets/images/inicio-hoje-biblioteca-v4.webp';
 import imgHojeAssistente from '../../assets/images/inicio-hoje-assistente-v4.webp';
 import imgOriginal01 from '../../assets/images/inicio-original-01-v4.webp';
@@ -386,7 +384,6 @@ const SHORTCUTS: Array<{
   { label: 'Pesquisa', subtitle: 'Busca avançada', moduleId: 'pesquisa-avancada', icon: Search, bg: '#9A6206', ink: '#fff', art: { src: imgHojePesquisa } },
   { label: 'Caderno', subtitle: 'Suas anotações', moduleId: 'notas-estudo', icon: NotebookPen, bg: '#2F7A32', ink: '#fff', art: { src: imgHojeCaderno } },
   { label: 'Ouvir', subtitle: 'Áudio do capítulo', moduleId: 'leitura-biblica', icon: Headphones, bg: '#8E2455', ink: '#fff', art: { src: imgHojeOuvir } },
-  { label: 'Morfologia', subtitle: 'Forma das palavras', moduleId: 'analise-morfologica', icon: Languages, bg: '#08707E', ink: '#fff', art: { src: imgHojeMorfologia } },
   { label: 'Biblioteca', subtitle: 'Prateleiras para ler', moduleId: 'biblioteca-biblica', icon: BookMarked, bg: '#3E4A2A', ink: '#fff', art: { src: imgHojeBiblioteca }, soSimples: true },
   { label: 'Assistente', subtitle: 'Pergunte sobre a Bíblia', moduleId: 'assistente-investigacao', icon: Sparkles, bg: '#0B4F9E', ink: '#fff', art: { src: imgHojeAssistente }, soSimples: true },
 ];
@@ -636,7 +633,6 @@ export default function InicioModule({
         { rotulo: 'Palavras no original', alvo: 'inicio-descobrir' },
         { rotulo: 'Devocional de hoje', alvo: 'inicio-devocional' },
         { rotulo: 'Dicionário Strong', alvo: 'inicio-strong' },
-        { rotulo: 'Bíblia Interlinear', alvo: 'inicio-interlinear' },
         { rotulo: 'Ouvir', alvo: 'inicio-ouvir' },
       ];
 
@@ -764,12 +760,12 @@ export default function InicioModule({
           </section>
         )}
 
-        {/* Estudos avançados + ferramentas: os balões vinho e roxo
+        {/* Estudos avançados: o balão vinho
             da imagem aprovada, logo depois de continuar/descobrir.
             Saíram dos atalhos para não duplicar. Só no Estudo,
             como os próprios módulos. */}
         {!simples && (
-        <section aria-label="Dicionário Strong e Bíblia Interlinear" className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <section aria-label="Dicionário Strong" className="grid grid-cols-1 gap-4">
           <button id="inicio-strong" type="button" {...propsPrecarga('dicionario-strong')} onClick={() => onNavigateModule('dicionario-strong')} className={`${CLASSE_CARTAO} scroll-mt-28`} style={{ background: 'linear-gradient(100deg,#4A1020,#7A1730 55%,#A83246)' }}>
             <CardArt art={{ src: imgStrong }} opacity={1} posicao="center 68%" veil="linear-gradient(90deg,rgba(58,8,24,0.62) 0%,rgba(90,16,38,0.28) 34%,rgba(90,16,38,0.02) 54%,rgba(90,16,38,0) 66%)" />
             <span className="relative block" style={SOMBRA_TEXTO}>
@@ -777,15 +773,6 @@ export default function InicioModule({
             <h3 className={CLASSE_TITULO_CARTAO}>Dicionário Strong</h3>
             <p className="text-[15px] leading-relaxed text-white/92 mt-2 max-w-[25rem]">Verbetes hebraicos e gregos em português, com raízes e ocorrências.</p>
             <span className={`${CLASSE_CTA} mt-4 text-[#3D0A18]`}>Abrir o dicionário</span>
-            </span>
-          </button>
-          <button id="inicio-interlinear" type="button" {...propsPrecarga('biblia-interlinear')} onClick={() => onNavigateModule('biblia-interlinear')} className={`${CLASSE_CARTAO} scroll-mt-28`} style={{ background: 'linear-gradient(100deg,#2E1454,#4B2380 55%,#6B3FA8)' }}>
-            <CardArt art={{ src: imgInterlinear }} opacity={1} posicao="center 55%" veil="linear-gradient(90deg,rgba(38,14,74,0.62) 0%,rgba(64,28,112,0.28) 34%,rgba(64,28,112,0.02) 54%,rgba(64,28,112,0) 66%)" />
-            <span className="relative block" style={SOMBRA_TEXTO}>
-            <p className={CLASSE_ETIQUETA}>Ferramentas</p>
-            <h3 className={CLASSE_TITULO_CARTAO}>Bíblia Interlinear</h3>
-            <p className="text-[15px] leading-relaxed text-white/92 mt-2 max-w-[25rem]">O texto original alinhado palavra por palavra com a tradução.</p>
-            <span className={`${CLASSE_CTA} mt-4 text-[#2E1454]`}>Abrir a interlinear</span>
             </span>
           </button>
         </section>

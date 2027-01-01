@@ -46,7 +46,6 @@ export default function ExegeseModule({ onNavigateModule }: DaletModuleProps) {
         <div className="flex flex-wrap gap-2">
         <DaletButton variant="secondary" size="sm" onClick={() => onNavigateModule('laboratorio-exegese')}>Laboratório de Exegese</DaletButton>
         <DaletButton variant="secondary" size="sm" onClick={() => onNavigateModule('laboratorio-hermeneutica')}>Laboratório de Hermenêutica</DaletButton>
-        <DaletButton variant="secondary" size="sm" onClick={() => onNavigateModule('biblia-interlinear')}>Bíblia Interlinear</DaletButton>
         </div>
       </section>
     </div>

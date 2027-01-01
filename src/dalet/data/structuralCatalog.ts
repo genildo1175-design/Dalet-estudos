@@ -34,39 +34,15 @@ export const DALET_HOME_INSTRUMENTS: DaletStudyInstrument[] = [
     contextNotes: ['Verbetes em hebraico e grego, com raízes e ocorrências.'],
   },
   {
-    id: 'inst-hebraico-biblico',
-    moduleId: 'hebraico-biblico',
-    code: 'INS-03',
-    title: 'Hebraico Bíblico',
-    discipline: 'Língua Original · AT',
-    description:
-      'Texto massorético, raízes, troncos verbais e acentuação.',
-    iconName: 'scroll',
-    keywords: ['hebraico', 'massorético', 'binyan', 'torá', 'antigo testamento', 'dalet'],
-    contextNotes: ['Texto massorético, raízes e morfologia do Antigo Testamento.'],
-  },
-  {
-    id: 'inst-grego-biblico',
-    moduleId: 'grego-biblico',
-    code: 'INS-04',
-    title: 'Grego Bíblico',
-    discipline: 'Língua Original · NT',
-    description:
-      'Estudo do grego koiné com foco em análise verbal, casos sintáticos e aparato crítico do Novo Testamento.',
-    iconName: 'lexicon',
-    keywords: ['grego', 'koiné', 'novo testamento', 'morfologia', 'sintaxe', 'logos'],
-    contextNotes: ['Grego koiné, casos e verbos do Novo Testamento.'],
-  },
-  {
     id: 'inst-biblia-interlinear',
     moduleId: 'biblia-interlinear',
     code: 'INS-05',
     title: 'Bíblia Interlinear',
     discipline: 'Comparação Textual',
     description:
-      'Texto original, transliteração e tradução, palavra por palavra.',
+      'Texto original palavra por palavra, com morfologia e sintaxe em camadas.',
     iconName: 'columns',
-    keywords: ['interlinear', 'alinhamento', 'transliteração', 'palavra', 'paralelo'],
+    keywords: ['interlinear', 'alinhamento', 'transliteração', 'palavra', 'paralelo', 'morfologia', 'sintaxe', 'hebraico', 'grego'],
     contextNotes: ['Texto original e tradução, palavra por palavra.'],
   },
   {
@@ -127,9 +103,9 @@ export const INITIAL_RECENT_STUDIES: DaletRecentStudy[] = [
   {
     id: 'rec-2',
     title: 'Estrutura literária de Salmos 1',
-    reference: 'Hebraico Bíblico · Exemplo',
+    reference: 'Bíblia Interlinear · Exemplo',
     discipline: 'Hebraico',
-    moduleId: 'hebraico-biblico',
+    moduleId: 'biblia-interlinear',
     timeLabel: 'Recente',
   },
   {
