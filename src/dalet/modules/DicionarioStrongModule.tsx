@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { AbasBancada } from '../centro/AbasBancada';
+import { usePersistedState } from '../core/usePersistedState';
 import { abrirVersiculo } from '../core/destinos';
 import { parseBibleReference } from '../core/bibleReference';
 import {
@@ -65,7 +67,7 @@ const SEARCH_MODES: { id: StrongSearchMode; label: string; placeholder: string }
   },
 ];
 
-export default function DicionarioStrongModule({
+function VerbeteStrongConteudo({
   selectedTool,
   onNavigateModule,
   onSelectTool,
@@ -399,7 +401,7 @@ export default function DicionarioStrongModule({
   };
 
   return (
-    <div className="@container mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 pb-8">
+    <div className="@container w-full space-y-5 min-w-0 pb-8">
       {/* Padrão revista Genealogias (22 dez 2026): barra de
           sumário escura, manchete DALET | página e o assunto.
           A faixa de contexto do Leitor entra depois da manchete. */}
@@ -759,6 +761,76 @@ export default function DicionarioStrongModule({
       </section>
       )}
 
+    </div>
+  );
+}
+
+const LexicoHebraicoCamada = lazy(() =>
+  import('../centro/LexicoHebraicoCamada').then((m) => ({ default: m.LexicoHebraicoConteudo })),
+);
+const LexicoGregoCamada = lazy(() =>
+  import('../centro/LexicoGregoCamada').then((m) => ({ default: m.LexicoGregoConteudo })),
+);
+
+type CamadaStrong = 'verbete' | 'lexico-hebraico' | 'lexico-grego';
+
+/**
+ * Bancada única do verbete (1 jan 2027): Dicionário Strong com os
+ * léxicos hebraico e grego como camadas preguiçosas — três páginas
+ * para o mesmo verbete viram uma só.
+ */
+export default function DicionarioStrongModule(props: DaletModuleProps) {
+  const [camada, setCamada] = usePersistedState<CamadaStrong>(
+    'dalet-strong-camada-v1',
+    'verbete',
+    oneOf(['verbete', 'lexico-hebraico', 'lexico-grego']),
+  );
+  const { selectedTool, initialDestino } = props;
+  useEffect(() => {
+    if (initialDestino?.tipo === 'strong' || initialDestino?.tipo === 'busca') {
+      setCamada('verbete');
+      return;
+    }
+    if (selectedTool?.targetModuleId !== 'dicionario-strong') return;
+    if (selectedTool.code?.startsWith('camada:lexico-hebraico')) setCamada('lexico-hebraico');
+    else if (selectedTool.code?.startsWith('camada:lexico-grego')) setCamada('lexico-grego');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedTool?.id, initialDestino, props.destinoRequestNonce]);
+  // Termo pedido para a camada do léxico (código depois dos dois-pontos).
+  const termoCamada = selectedTool?.code?.startsWith('camada:lexico-')
+    ? selectedTool.code.split(':').slice(2).join(':') || undefined
+    : undefined;
+  const propsCamada: DaletModuleProps = termoCamada
+    ? {
+        ...props,
+        selectedTool: props.selectedTool
+          ? { ...props.selectedTool, code: termoCamada }
+          : props.selectedTool,
+      }
+    : props;
+  return (
+    <div className="mx-auto w-full min-w-0 max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+      <AbasBancada
+        rotulo="Camadas do Dicionário Strong"
+        ativa={camada}
+        onTrocar={setCamada}
+        abas={[
+          { id: 'verbete', rotulo: 'Verbete Strong' },
+          { id: 'lexico-hebraico', rotulo: 'Léxico Hebraico' },
+          { id: 'lexico-grego', rotulo: 'Léxico Grego' },
+        ]}
+      />
+      {camada === 'verbete' ? (
+        <VerbeteStrongConteudo {...props} />
+      ) : (
+        <Suspense fallback={<p className="text-sm text-[var(--dalet-ink-muted)]">Carregando a camada…</p>}>
+          {camada === 'lexico-hebraico' ? (
+            <LexicoHebraicoCamada {...propsCamada} emBancada />
+          ) : (
+            <LexicoGregoCamada {...propsCamada} emBancada />
+          )}
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -42,7 +42,7 @@ export default function BibliaInterlinearModule(props: DaletModuleProps & {
    */
   panelContext?: PanelContext;
 }) {
-  const { onNavigateModule, onSelectTool, panelContext, selectedTool } = props;
+  const { onNavigateModule, onSelectTool, panelContext, selectedTool, initialDestino, destinoRequestNonce } = props;
   const [camada, setCamada] = usePersistedState<CamadaInterlinear>(
     'dalet-interlinear-camada-v1',
     'palavra',
@@ -66,6 +66,17 @@ export default function BibliaInterlinearModule(props: DaletModuleProps & {
   const [bookId, setBookId] = useState(panelContext?.bookId ?? 'gen');
   const [chapter, setChapter] = useState(panelContext?.chapter ?? 1);
   const [verse, setVerse] = useState(panelContext?.verse ?? 1);
+
+  // Versículo pedido por outra tela abre exato (defeito corrigido
+  // em 1 jan 2027: "Interlinear do versículo" caía em Gênesis 1:1).
+  useEffect(() => {
+    if (panelContext || initialDestino?.tipo !== 'versiculo') return;
+    setBookId(initialDestino.bookId);
+    setChapter(initialDestino.chapter);
+    setVerse(initialDestino.verse ?? 1);
+    setCamada('palavra');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialDestino, destinoRequestNonce]);
 
   // Painel sincronizado: o versículo do Leitor principal manda.
   const panelRevision = panelContext?.revision;

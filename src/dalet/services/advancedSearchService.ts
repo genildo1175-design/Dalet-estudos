@@ -132,14 +132,6 @@ export const SEARCH_TOOLS: SearchToolDefinition[] = [
     iconName: 'list-tree',
   },
   {
-    id: 'tema',
-    label: 'Por tema',
-    description: 'Busca por tema.',
-    placeholder: 'Digite um tema (ex.: justificação, sábado)...',
-    exampleHint: 'justificação',
-    iconName: 'compass',
-  },
-  {
     id: 'raiz-hebraica',
     label: 'Por raiz hebraica',
     description: 'Consulta ocorrências derivadas de uma raiz trilítera do hebraico bíblico.',
@@ -162,14 +154,6 @@ export const SEARCH_TOOLS: SearchToolDefinition[] = [
     placeholder: 'Código Strong (ex.: H1254, G3056)...',
     exampleHint: 'G3056',
     iconName: 'book-marked',
-  },
-  {
-    id: 'referencias-cruzadas',
-    label: 'Por referências cruzadas',
-    description: 'Localiza passagens paralelas, citações e conexões intertextuais.',
-    placeholder: 'Referência de origem (ex.: Gn 1:1)...',
-    exampleHint: 'Gn 1:1',
-    iconName: 'link',
   },
 ];
 
