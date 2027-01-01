@@ -71,7 +71,7 @@ afirmar(JSON.stringify(capsPtPember.map((c: any) => c.capitulo)) === '[1,2]', 'p
 afirmar(capsPtPember.reduce((s: number, c: any) => s + c.versiculos.length, 0) === 74, 'pember-pt 74 parágrafos');
 for (const trecho of [
   "id: 'pember'", "titulo: 'As Eras Mais Primitivas da Terra'",
-  'pember-v1.json', 'pember-pt-v1.json', 'textos-antigos-pember-v1.svg',
+  'pember-v1.json', 'pember-pt-v1.json', 'textos-antigos-pember-v2.webp',
   'Estudo clássico · interpretação do autor', 'capitulosDisponiveis: [1, 2]',
   // Selos honestos e ligação com os dados do servidor.
   'Fora do cânon', 'obra medieval, Veneza 1625', 'carregarDadosServidor',
