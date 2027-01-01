@@ -419,7 +419,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
               <button key={l.id} type="button" onClick={() => { if (l.obra) setLivroJosefo(ultimoLivroPorObra[l.obra]); setAberto(l.id); }}
                 className="min-w-0 cursor-pointer overflow-hidden rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
                 {l.capa ? (
-                  <img src={l.capa} alt="" loading="lazy" className={`aspect-[16/9] w-full ${l.id === 'pember' ? 'bg-[#1c1a14] object-contain' : 'object-cover'}`} />
+                  <img src={l.capa} alt="" loading="lazy" className={`w-full object-cover ${l.id === 'pember' ? 'aspect-[2/3]' : 'aspect-[16/9]'}`} />
                 ) : (
                   <span className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-1 bg-[var(--dalet-olive-900)] px-6 text-center">
                     <span className="font-dalet-display text-3xl font-semibold text-[var(--dalet-ivory)]">{l.titulo}</span>
@@ -551,7 +551,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
 
       <header className="mx-auto w-full min-w-0 max-w-[760px] space-y-3">
         {meta.capa ? (
-          <img src={meta.capa} alt="" className={`aspect-[16/9] w-full min-w-0 rounded-2xl ${meta.id === 'pember' ? 'bg-[#1c1a14] object-contain' : 'object-cover'}`} />
+          <img src={meta.capa} alt="" className={`w-full min-w-0 rounded-2xl object-cover ${meta.id === 'pember' ? 'aspect-[2/3]' : 'aspect-[16/9]'}`} />
         ) : (
           <div className="flex aspect-[16/9] w-full min-w-0 flex-col items-center justify-center gap-1 rounded-2xl bg-[var(--dalet-olive-900)] px-6 text-center">
             <span className="font-dalet-display text-4xl font-semibold text-[var(--dalet-ivory)]">{meta.titulo}</span>

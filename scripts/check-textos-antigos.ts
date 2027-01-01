@@ -72,6 +72,9 @@ afirmar(capsPtPember.reduce((s: number, c: any) => s + c.versiculos.length, 0) =
 for (const trecho of [
   "id: 'pember'", "titulo: 'As Eras Mais Primitivas da Terra'",
   'pember-v1.json', 'pember-pt-v1.json', 'textos-antigos-pember-v2.webp',
+  // Capa do Pember enchendo a largura toda, sem faixas laterais:
+  // proporção 2/3 da própria imagem, no cartão e na abertura.
+  "l.id === 'pember' ? 'aspect-[2/3]'", "meta.id === 'pember' ? 'aspect-[2/3]'",
   'Estudo clássico · interpretação do autor', 'capitulosDisponiveis: [1, 2, 3, 4]',
   // Selos honestos e ligação com os dados do servidor.
   'Fora do cânon', 'obra medieval, Veneza 1625', 'carregarDadosServidor',
