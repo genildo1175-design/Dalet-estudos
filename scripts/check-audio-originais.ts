@@ -51,7 +51,15 @@ const checks: Array<[string, boolean]> = [
       && (tela.match(/\{controleVelocidadeHebraico\}/g) ?? []).length === 2
       && tela.includes('Diminuir a velocidade do áudio em hebraico')
       && tela.includes('Aumentar a velocidade do áudio em hebraico')],
+  ['rolagem acompanha a marcacao do audio hebraico',
+    tela.includes('versosPainelRef') && tela.includes('versosTelaInteiraRef')
+      && tela.includes("behavior: comportamento")
+      && tela.includes('caixa.height * 0.35')],
+  ['rolar na mao pausa o acompanhamento, ouvir religa',
+    tela.includes('seguirMarcacaoRef.current = false')
+      && tela.includes('seguirMarcacaoRef.current = true')],
 ];
+
 let falhas = 0;
 for (const [nome, ok] of checks) {
   console.log(`${ok ? '✓' : '✗'} ${nome}`);

@@ -221,6 +221,20 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
     return 1;
   });
   const audioHebraicoRef = useRef<HTMLAudioElement | null>(null);
+  // Rolagem acompanhando a marcação do áudio hebraico (defeito
+  // apontado por Genildo, 1 jan 2027): a cor andava pelo texto,
+  // mas a tela ficava parada e a marcação sumia. Guardamos o
+  // elemento de cada versículo (painel e tela inteira) e os
+  // recipientes que rolam, para trazer o versículo tocando de
+  // volta à vista com rolagem suave.
+  const painelRef = useRef<HTMLElement | null>(null);
+  const telaInteiraRef = useRef<HTMLDivElement | null>(null);
+  const versosPainelRef = useRef(new Map<number, HTMLElement>());
+  const versosTelaInteiraRef = useRef(new Map<number, HTMLElement>());
+  // Se ele rolar a tela na mão durante a audição, a tela para
+  // de seguir sozinha (não puxa de volta); tocar em ouvir de
+  // novo religa o acompanhamento.
+  const seguirMarcacaoRef = useRef(true);
   const pararEmRef = useRef<number | null>(null);
   const temposRef = useRef<Promise<number[] | null> | null>(null);
   const temposAtuaisRef = useRef<number[] | null>(null);
@@ -258,6 +272,7 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
     modo: 'capitulo' | 'verso' | 'daqui',
   ) => {
     if (ouvindo === alvo && modo !== 'daqui') { pararAudioHebraico(); return; }
+    seguirMarcacaoRef.current = true;
     pararVoz();
     setErroAudioHebraico(false);
     const tempos = await carregarTemposHebraico();
@@ -393,6 +408,40 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   }, [telaInteira]);
+  // A marcação do versículo tocando fica sempre visível: quando
+  // ela sai da faixa confortável da tela, a rolagem sobe suave
+  // e a traz para cerca de um terço da altura. Vale no painel
+  // (que rola dentro de si no celular e com a página no
+  // computador) e na tela inteira do original.
+  useEffect(() => {
+    if (!versoTocando || !seguirMarcacaoRef.current) return;
+    const el = telaInteira
+      ? versosTelaInteiraRef.current.get(versoTocando)
+      : versosPainelRef.current.get(versoTocando);
+    if (!el) return;
+    const comportamento: ScrollBehavior =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const recipiente = telaInteira ? telaInteiraRef.current : painelRef.current;
+    if (recipiente && recipiente.scrollHeight > recipiente.clientHeight + 4) {
+      const caixa = recipiente.getBoundingClientRect();
+      const verso = el.getBoundingClientRect();
+      const topo = verso.top - caixa.top;
+      if (topo < caixa.height * 0.15 || verso.bottom - caixa.top > caixa.height * 0.85) {
+        recipiente.scrollTo({
+          top: recipiente.scrollTop + topo - caixa.height * 0.35,
+          behavior: comportamento,
+        });
+      }
+    } else {
+      const verso = el.getBoundingClientRect();
+      if (verso.top < window.innerHeight * 0.15 || verso.bottom > window.innerHeight * 0.85) {
+        window.scrollTo({
+          top: window.scrollY + verso.top - window.innerHeight * 0.35,
+          behavior: comportamento,
+        });
+      }
+    }
+  }, [versoTocando, telaInteira]);
   // Bolinha tocada marca naquela cor; tocar na mesma cor ou na
   // bolinha vazia (sem marcação) apaga — igual ao português.
   const marcar = (verso: number, tom: VerseHighlightTone) => {
@@ -594,7 +643,10 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
   ) : null;
 
   return (
-    <section aria-label={principal ? `Bíblia em ${ladoEfetivo}` : "Texto ao lado"} className="h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 lg:h-auto lg:overflow-visible">
+    <section ref={painelRef}
+      onWheel={() => { seguirMarcacaoRef.current = false; }}
+      onTouchMove={() => { seguirMarcacaoRef.current = false; }}
+      aria-label={principal ? `Bíblia em ${ladoEfetivo}` : "Texto ao lado"} className="h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 lg:h-auto lg:overflow-visible">
       <div className="mb-3 flex flex-wrap gap-2">
         {!ladoForcado && opcoes.map((o) => (
           <button key={o.id} type="button" aria-pressed={ladoEfetivo === o.id}
@@ -637,7 +689,8 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
       <div dir={rtl ? 'rtl' : 'ltr'} lang={ladoEfetivo === 'hebraico' ? 'he' : ladoEfetivo === 'grego' ? 'el' : ladoEfetivo === 'aramaico' ? 'syc' : 'pt-BR'}
         className={rtl ? 'text-right' : 'text-left'} style={{ fontSize: fontSizePx, lineHeight: mostrarStrong ? readerStrongAboveLineHeight(1.75, strongSizePercent) : 1.75 }}>
         {versos?.map((texto, i) => texto ? (
-          <p key={i} className={`mb-2 rounded-lg px-1 ${classeMarca(i + 1)} ${versoTocando === i + 1 ? 'bg-[#F3E9C8]' : ''} ${versoSel === i + 1 ? 'outline outline-2 outline-[#C9A227]' : selectedVerseNumber === i + 1 ? 'bg-[#F3E9C8] outline outline-1 outline-[#C9A227]' : ''}`}>
+          <p key={i} ref={(el) => { if (el) versosPainelRef.current.set(i + 1, el); else versosPainelRef.current.delete(i + 1); }}
+            className={`mb-2 rounded-lg px-1 ${classeMarca(i + 1)} ${versoTocando === i + 1 ? 'bg-[#F3E9C8]' : ''} ${versoSel === i + 1 ? 'outline outline-2 outline-[#C9A227]' : selectedVerseNumber === i + 1 ? 'bg-[#F3E9C8] outline outline-1 outline-[#C9A227]' : ''}`}>
             <button type="button" aria-label={`Versículo ${i + 1}: opções deste lado (ouvir, marcar, copiar, compartilhar)`} aria-expanded={versoSel === i + 1}
               onClick={() => setVersoSel((a) => (a === i + 1 ? null : i + 1))}
               className="mx-1 min-h-[32px] min-w-[32px] align-super text-[0.65em] font-bold text-[#9A7B2D] cursor-pointer touch-manipulation">
@@ -688,7 +741,9 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
           superior da casca cobria o cabeçalho e o botão de fechar
           (print de Genildo, 30 dez 2026). */}
       {telaInteira && versos && createPortal(
-        <div role="dialog" aria-modal="true" aria-label={`Tela inteira: ${ladoEfetivo}, ${bookName ?? bookId} ${chapter}`}
+        <div ref={telaInteiraRef} role="dialog" aria-modal="true" aria-label={`Tela inteira: ${ladoEfetivo}, ${bookName ?? bookId} ${chapter}`}
+          onWheel={() => { seguirMarcacaoRef.current = false; }}
+          onTouchMove={() => { seguirMarcacaoRef.current = false; }}
           className="fixed inset-0 z-[200] overflow-y-auto overscroll-contain bg-[var(--dalet-surface)] px-4 pb-4 sm:px-8 sm:pb-8">
           <div className="mx-auto max-w-3xl">
             <div className="sticky top-0 z-10 -mx-1 mb-4 flex flex-wrap items-center gap-2 bg-[var(--dalet-surface)] px-1 py-3 shadow-[0_1px_0_var(--dalet-border)]">
@@ -712,7 +767,7 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
             </div>
             {aviso && <p role="status" className="mb-3 text-sm">{aviso}</p>}
             {versos.map((texto, i) => texto ? (
-              <div key={i}
+              <div key={i} ref={(el) => { if (el) versosTelaInteiraRef.current.set(i + 1, el); else versosTelaInteiraRef.current.delete(i + 1); }}
                 className={`mb-4 rounded-lg px-2 py-1 ${classeMarca(i + 1)} ${versoTocando === i + 1 ? 'bg-[#F3E9C8]' : ''} ${versoSel === i + 1 ? 'outline outline-2 outline-[#C9A227]' : ''}`}>
                 <p dir={rtl ? 'rtl' : 'ltr'} lang={ladoEfetivo === 'hebraico' ? 'he' : ladoEfetivo === 'grego' ? 'el' : ladoEfetivo === 'aramaico' ? 'syc' : 'pt-BR'}
                   className={rtl ? 'text-right' : 'text-left'} style={{ fontSize: fontSizePx + 4, lineHeight: 1.8 }}>
