@@ -7,7 +7,7 @@
  */
 
 import type { BiblicalCharacterEntry } from '../core/catalogoPessoas';
-import type { BiblicalCivilizationEntry } from '../civilizations/contracts';
+import type { BiblicalCivilizationEntry } from '../data/povos/tipos';
 import type { ClassicContentItem } from '../data/classicSermonsStudies';
 import type { BibliotecaBookEntry } from '../data/bibliotecaBiblicaData';
 import type { BookIntroduction } from '../data/bookIntroductions';
@@ -51,7 +51,7 @@ export function carregarFontesBiblioteca(): Promise<BibliotecaFontes> {
     fontesCache = Promise.all([
       import('../data/classicSermonsStudies'),
       import('../core/catalogoPessoas').then(async (m) => ({ BIBLICAL_CHARACTERS: await m.carregarPersonagens() })),
-      import('../civilizations/civilizationsData'),
+      import('../data/povos/catalogoPovos'),
       import('../data/bibliotecaBiblicaData'),
       import('../data/bookIntroductions'),
       import('./sermoesSpurgeon'),

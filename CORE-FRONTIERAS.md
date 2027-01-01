@@ -30,6 +30,7 @@ depender de ferramenta, entrada nem das pastas do núcleo antigo:
 | `strongService.ts` | Dono único do Strong: verbete, busca, linhas da tabela, RPCs de léxico, cache e resultado tipado que separa falha de ausência (Lote 4) |
 | `interlinearService.ts` | Dono único do interlinear: tipos do token e consulta de versículo/capítulo pelo portal de dados, para Leitor, Exegese e módulo consultarem sem importar a ferramenta (arquitetura lote 3) |
 | `bibleReference.ts` | Reconhecimento leve de referência bíblica ("Romanos 8:1") |
+| `workspaceContrato.ts` | Contratos do Workspace multijanelas (contexto de painel, modelos, configuração), lidos também pelo cabeçalho do Leitor (arquitetura lote 5) |
 
 Regras desta pasta, cobradas pela cerca:
 
@@ -80,8 +81,13 @@ cada parte:
   `commentary-library`, `concordance`, `cross-references`, `exegesis`,
   `genealogies`, `greek-lexicon`, `hebrew-lexicon`, `hermeneutics`,
   `interlinear`, `morphology`, `notes`, `symbolism`, `syntax`, `tabernacle`,
-  `translation-comparator`, `workspace`. Várias já têm `contracts.ts` e provedor
+  `translation-comparator`. Várias já têm `contracts.ts` e provedor
   próprios — é o desenho certo, ainda não uniforme.
+- **Composição**: `centro/` (bancadas do Centro de Estudos, lote 1 da
+  arquitetura) e `workspace/` (ambiente multijanelas, lote 4). Composição
+  compõe as vistas das ferramentas como uma entrada, sem ser módulo da
+  tela e sem base nem regra próprias: pode importar ferramenta e core;
+  não importa entrada, e ferramenta nem core importam composição.
 - **Servidor** (`api/`): fronteira limpa, chave de IA só no servidor. De `src/`
   só pode importar a zona `data` (acervo compartilhado) e o catálogo dos
   66 livros do core (`core/biblicalBooks.ts`, contrato compartilhado).
@@ -95,6 +101,9 @@ cada parte:
 3. `core/` não importa as pastas do núcleo antigo (`components`, `navigation`,
    `registry`, `services`, `types`, `ui`, `interfaces`, `data`).
 4. Ferramenta não importa outra ferramenta nem entrada; fala com o core.
+   Composição (`centro/`, `workspace/`) pode importar ferramenta e core;
+   composição não importa entrada, e ferramenta nem core importam
+   composição (`core->composicao` entrou na cerca no lote 4).
 5. `api/` só importa `data` de `src/` e o catálogo `core/biblicalBooks.ts`.
 6. Supabase/REST (`/rest/v1`) no cliente só no portal de dados designado
    (`core/dataPortal.ts`); fora dele, só os arquivos da lista permitida da
@@ -155,7 +164,24 @@ Biblioteca para o acervo compartilhado (`data/mackintosh/`, mesmo desenho
 dos textos da Pregação), resolvendo as 31 arestas core→Biblioteca de uma
 vez e deixando **69/1**; o lote 3 deu ao interlinear dono único no
 core (`core/interlinearService.ts`), resolvendo as 4 arestas
-core→interlinear e a da Exegese, e deixando **64/1**.
+core→interlinear e a da Exegese, e deixando **64/1**; o lote 4
+registrou `workspace/` como composição — o hospedeiro multijanelas e os
+adaptadores em `workspace/panels/` só compõem as vistas que cada
+ferramenta já expõe, como as bancadas do `centro/` compõem as camadas —
+resolvendo por desenho as 22 arestas painel→ferramenta e deixando
+**42/1**, com as dívidas reais dessa fronteira explícitas e renomeadas
+para as regras novas sem dívida nova: 4 painéis ainda importando módulo
+de entrada inteiro (Interlinear, Nomes, Pesquisa Avançada e Strong —
+`composicao->entrada`) e o cabeçalho do Leitor importando o menu do
+Workspace (`core->composicao`). O lote 5 moveu o catálogo dos 15 povos
+e seus tipos para o acervo compartilhado (`data/povos/catalogoPovos.ts`
+e `data/povos/tipos.ts`, junto dos textos completos dos povos) e os
+contratos do Workspace para o core (`core/workspaceContrato.ts`),
+resolvendo Biblioteca→Povos (2), busca→tipos de Povos (1) e cabeçalho
+do Leitor→tipos do Workspace (1), e deixando **38/1**; lugares antigos
+reexportam, nenhum arquivo apagado. Restam ainda os agregadores busca
+universal (22 arestas) e assistente (10) e VerseScopeSheet→exegese (2),
+além das 5 acima, para os próximos lotes.
 
 A cerca falha se surgir violação nova **e** se uma exceção da baseline sumir sem
 ser removida dela — ou seja, exceção resolvida tem que sair da lista, e a lista

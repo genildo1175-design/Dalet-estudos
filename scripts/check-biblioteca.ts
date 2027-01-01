@@ -561,7 +561,7 @@ afirmar(
   }
   afirmar(artesVistas.size === 15, 'quinze povos, quinze artes distintas');
   const fontePovos = readFileSync(
-    new URL('../src/dalet/civilizations/civilizationsData.ts', import.meta.url),
+    new URL('../src/dalet/data/povos/catalogoPovos.ts', import.meta.url),
     'utf8',
   );
   for (const id of povosIds) {
@@ -881,7 +881,7 @@ afirmar(usaCapitularLeitura('“Depois destas coisas'), 'com capitular: “Depoi
 // (Povos fechado), textos montam com palavras conferindo com
 // o metadado.
 const fontePovos = readFileSync(
-  new URL('../src/dalet/civilizations/civilizationsData.ts', import.meta.url),
+  new URL('../src/dalet/data/povos/catalogoPovos.ts', import.meta.url),
   'utf8',
 );
 const idsPovos = [...fontePovos.matchAll(/^ {4}id: '([a-z]+)',$/gm)].map(

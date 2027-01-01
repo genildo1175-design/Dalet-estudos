@@ -27,7 +27,7 @@ import type { BibliotecaItem } from '../biblioteca/bibliotecaTipos';
 import type { BiblicalFeastEntry, BiblicalMonthEntry } from '../calendar/contracts';
 import type { BiblicalCharacterEntry } from '../core/catalogoPessoas';
 import type { ChronologyEventRecord } from '../chronology/contracts';
-import type { BiblicalCivilizationEntry } from '../civilizations/contracts';
+import type { BiblicalCivilizationEntry } from '../data/povos/tipos';
 import type { BiblicalBook } from '../data/biblicalBooks';
 import type { BookIntroduction } from '../data/bookIntroductions';
 import type {

@@ -35,7 +35,7 @@ import {
   MusicStatusButton,
   NarrationStatusButton,
 } from '../PlaybackStatusIcons';
-import type { WorkspaceConfig } from '../../workspace/workspaceTipos';
+import type { WorkspaceConfig } from '../../core/workspaceContrato';
 
 // Menu de layouts do Workspace preguiçoso: só no Estudo ligado;
 // o Leitor simples nunca o baixa (lote 3 do Modo Simples).

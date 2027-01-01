@@ -21,8 +21,17 @@
  *   minha-biblioteca (contrato e adaptadores somente leitura da Minha Biblioteca),
  *   concordance, cross-references, exegesis, genealogies, greek-lexicon,
  *   hebrew-lexicon, hermeneutics, interlinear, morphology, notes, symbolism,
- *   semantica, syntax, tabernacle, translation-comparator, workspace.
+ *   semantica, syntax, tabernacle, translation-comparator.
  *   Feature NÃO importa outra feature nem entrada; fala com o core.
+ * - composicao: centro/ (bancadas do Centro de Estudos) e workspace/
+ *   (ambiente multijanelas: o hospedeiro e os adaptadores de painel
+ *   compõem as vistas das ferramentas, como as bancadas compõem as
+ *   camadas — arquitetura lote 4, 1 jan 2027). Composição pode
+ *   importar ferramenta e core; NÃO importa entrada, e ferramenta
+ *   nem core importam composição. As dívidas que restam dessa
+ *   fronteira (4 painéis importando módulo de entrada e o cabeçalho
+ *   do Leitor importando menu/tipos do Workspace) seguem explícitas
+ *   na baseline, com o nome da regra nova.
  * - api/ (servidor): só importa de src/ a zona data (acervo compartilhado)
  *   e o catálogo dos 66 livros do core (core/biblicalBooks.ts, contrato
  *   compartilhado — correção da IA de 15 dez 2026: o servidor apontava
@@ -85,18 +94,22 @@ const FEATURE = new Set([
   'chronology', 'civilizations', 'linha-do-tempo', 'concordance', 'cross-references',
   'exegesis', 'genealogies', 'greek-lexicon', 'hebrew-lexicon', 'hermeneutics', 'interlinear',
   'minha-biblioteca', 'nomes',
-  'morphology', 'notes', 'symbolism', 'semantica', 'syntax', 'tabernacle', 'translation-comparator', 'workspace',
+  'morphology', 'notes', 'symbolism', 'semantica', 'syntax', 'tabernacle', 'translation-comparator',
   // Registradas no lote 1 da arquitetura (1 jan 2027): seções do
   // Laboratório de Idiomas e planos do Devocional saíram de modules/
   // (entrada não importa entrada); oração e sincronização já eram
   // ferramentas sem zona na cerca.
   'idiomas', 'devocional', 'oracao', 'sincronizacao',
 ]);
-// centro/ é composição (bancadas do Centro de Estudos): compõe
-// ferramentas como uma entrada, sem ser módulo da tela. Pode importar
-// ferramenta e core; não importa entrada, e ferramenta não importa
-// centro. Registrado no lote 1 da arquitetura (1 jan 2027).
-const COMPOSICAO = new Set(['centro']);
+// centro/ e workspace/ são composição: compõem ferramentas como uma
+// entrada, sem ser módulo da tela. Podem importar ferramenta e core;
+// não importam entrada, e ferramenta nem core importam composição.
+// centro registrado no lote 1 da arquitetura (1 jan 2027); workspace
+// no lote 4 (1 jan 2027): o ambiente multijanelas não é uma
+// ferramenta — o hospedeiro e os adaptadores em panels/ só compõem
+// as vistas que cada ferramenta já expõe (ConcordanceView,
+// GreekLexiconView, ExegesisLabView…), sem base nem regra próprias.
+const COMPOSICAO = new Set(['centro', 'workspace']);
 
 function zoneOf(path) {
   const parts = path.split('/');
@@ -171,6 +184,7 @@ function collect() {
         if (!dynamic) rule = 'core-registry->entrada-estatico';
       } else if (fromKind === 'composicao' && toKind === 'entry') rule = 'composicao->entrada';
       else if (fromKind === 'feature' && toKind === 'composicao') rule = 'feature->composicao';
+      else if (fromKind === 'core' && toKind === 'composicao') rule = 'core->composicao';
       else if (fromZone === 'core' && CORE_ANTIGO.has(toZone)) rule = 'core->core-antigo';
       else if (fromKind === 'core' && (toKind === 'feature' || toKind === 'entry')) rule = 'core->feature';
       else if (fromKind === 'feature' && toKind === 'feature' && fromZone !== toZone) rule = 'feature->feature';

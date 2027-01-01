@@ -7,7 +7,7 @@ import { SumarioRevista } from '../ui/SumarioRevista';
 import IMG_BABEL from '../../assets/images/genealogias/babel-dispersao.webp';
 import { CivilizationDossierPanel } from './CivilizationDossierPanel';
 import { CivilizationMapCanvas } from './CivilizationMapCanvas';
-import { BIBLICAL_CIVILIZATIONS } from './civilizationsData';
+import { BIBLICAL_CIVILIZATIONS } from '../data/povos/catalogoPovos';
 import {
   coberturaTextoCompletoPovos,
   minutosResumoPovo,

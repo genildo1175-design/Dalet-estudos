@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { abrirVersiculo } from '../core/destinos';
 import { CivilizationWorkspaceView } from '../civilizations/CivilizationWorkspaceView';
 import { createCivilizationProvider } from '../civilizations/civilizationProvider';
-import type { CivilizationHostBridge } from '../civilizations/contracts';
+import type { CivilizationHostBridge } from '../data/povos/tipos';
 import type { DaletModuleProps } from '../types/navigation';
 
 /**

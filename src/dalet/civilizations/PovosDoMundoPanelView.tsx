@@ -29,7 +29,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, Globe } from 'lucide-react';
 import { CivilizationDossierPanel } from './CivilizationDossierPanel';
-import { BIBLICAL_CIVILIZATIONS } from './civilizationsData';
+import { BIBLICAL_CIVILIZATIONS } from '../data/povos/catalogoPovos';
 import {
   normalizarCodigoLivro,
   povosLigadosAoContexto,

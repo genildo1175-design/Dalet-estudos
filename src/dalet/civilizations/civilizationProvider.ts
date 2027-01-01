@@ -1,5 +1,5 @@
 import { dataPortal } from '../core/dataPortal';
-import { BIBLICAL_CIVILIZATIONS } from './civilizationsData';
+import { BIBLICAL_CIVILIZATIONS } from '../data/povos/catalogoPovos';
 import type {
   CivilizationDataProvider,
   CivilizationDatasetSlice,
