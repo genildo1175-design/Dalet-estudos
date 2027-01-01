@@ -45,7 +45,7 @@ confere('hebraico serve do B2 sem a variavel dos 37', api.includes("f.startsWith
 confere('caminho hebraico valido', caminhoAudioValido('hebraico/gen-001.mp3'));
 confere('caminho hebraico invalido', !caminhoAudioValido('hebraico/gen-1.mp3.exe'));
 confere('historia 3 pelo api', (historia.match(/url: '\/api\/audio\?f=historia\//g) ?? []).length === 3);
-confere('historia sem audio externo', !historia.includes('upload.wikimedia.org'));
+confere('historia com reserva na fonte', (historia.match(/reservaUrl: 'https:\/\/upload\.wikimedia\.org/g) ?? []).length === 3);
 confere('cursos pelo api com reserva', aulas.includes('api/audio?f=cursos/professor/') && aulas.includes('fetch(cena.audio)'));
 confere('manifesto 621 itens', (manifesto.match(/\{ origem: '/g) ?? []).length === 621);
 confere('caminho historia valido', caminhoAudioValido('historia/tchaikovsky-1812-overture.ogg'));
