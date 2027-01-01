@@ -474,14 +474,14 @@ export function ConcordanceView({
     <div
       className={
         aberturaRevista
-          ? '@container mx-auto w-full max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6 min-w-0 pb-8'
+          ? '@container w-full space-y-5 min-w-0 pb-8'
           : '@container min-w-0 space-y-6'
       }
     >
       {aberturaRevista && (
         <SumarioRevista
-          rotulo="DALET | CONCORDÂNCIA BÍBLICA"
-          titulo="DALET | CONCORDÂNCIA BÍBLICA"
+          rotulo="DALET | CONCORDÂNCIA E PESQUISA"
+          titulo="DALET | CONCORDÂNCIA E PESQUISA"
           chamada="Localize ocorrências exatas, expressões, lemas em hebraico ou grego e referências por livro, capítulo e versículo."
           itens={[
             { id: 'concordancia-busca', rotulo: 'Busca na concordância' },

@@ -91,24 +91,6 @@ const MODULE_SHORTCUTS: ModuleShortcut[] = [
     imagemAlt: 'Adão, Eva e as primeiras gerações em pintura clássica',
   },
   {
-    moduleId: 'dicionario-strong',
-    kicker: 'LÉXICO',
-    title: 'Dicionário Strong',
-    description: 'Verbetes hebraicos e gregos em português.',
-    icon: BookMarked,
-    imagem: IMG_NOE_ABRAAO,
-    imagemAlt: 'De Noé a Abraão em pintura clássica',
-  },
-  {
-    moduleId: 'pesquisa-avancada',
-    kicker: 'PESQUISA',
-    title: 'Pesquisa Avançada',
-    description: 'Palavra, expressão, referência, raiz e número Strong com filtros.',
-    icon: Search,
-    imagem: IMG_CARAVANA,
-    imagemAlt: 'Caravana de Terá e Abraão em pintura clássica',
-  },
-  {
     moduleId: 'notas-estudo',
     kicker: 'SEU CADERNO',
     title: 'Anotações',
@@ -990,12 +972,9 @@ export default function BuscaDescobrirModule({
             </h3>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {shortcutsDoModo.filter((shortcut) =>
-                [
-                  'dicionario-strong',
-                  'pesquisa-avancada',
-                  'notas-estudo',
-                  'leitura-biblica',
-                ].includes(shortcut.moduleId),
+                ['notas-estudo', 'leitura-biblica'].includes(
+                  shortcut.moduleId,
+                ),
               ).map((shortcut) => (
                 <ModuleShortcutCard
                   key={shortcut.moduleId}
