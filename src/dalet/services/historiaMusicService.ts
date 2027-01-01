@@ -19,7 +19,7 @@
  *   crédito com título, autor e licença na tela, como a licença
  *   pede.
  *
- * Transmissão progressiva do Wikimedia Commons, só ao tocar:
+ * Transmissão progressiva do Backblaze B2 pelo /api/audio, só ao tocar:
  * nenhum elemento de áudio nasce antes de a cronologia abrir, e
  * preload é 'none' até o play. Ao terminar uma faixa, passa para a
  * próxima das três, voltando à primeira depois da última.
@@ -34,7 +34,7 @@ export interface HistoriaMusicTrack {
   label: string;
   title: string;
   durationLabel: string;
-  /** Endereço de transmissão (Wikimedia Commons). */
+  /** Endereço de transmissão pelo /api/audio (Backblaze B2). */
   url: string;
   /** Página da fonte, com a licença. */
   fonteUrl: string;
@@ -50,7 +50,7 @@ export const HISTORIA_MUSIC_TRACKS: HistoriaMusicTrack[] = [
     label: 'Abertura 1812 — Tchaikovsky',
     title: '1812 Overture',
     durationLabel: '16:39',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/0/04/Pyotr_Ilyich_Tchaikovsky_-_1812_overture.ogg',
+    url: '/api/audio?f=historia/tchaikovsky-1812-overture.ogg',
     fonteUrl:
       'https://commons.wikimedia.org/wiki/File:Pyotr_Ilyich_Tchaikovsky_-_1812_overture.ogg',
     credito:
@@ -62,7 +62,7 @@ export const HISTORIA_MUSIC_TRACKS: HistoriaMusicTrack[] = [
     label: 'Curse of the Scarab — Kevin MacLeod',
     title: 'Curse of the Scarab',
     durationLabel: '5:27',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/b/b2/Curse_of_the_Scarab_%28ISRC_USUAN1600014%29.mp3',
+    url: '/api/audio?f=historia/kevin-macleod-curse-of-the-scarab.mp3',
     fonteUrl:
       'https://commons.wikimedia.org/wiki/File:Curse_of_the_Scarab_(ISRC_USUAN1600014).mp3',
     credito:
@@ -74,7 +74,7 @@ export const HISTORIA_MUSIC_TRACKS: HistoriaMusicTrack[] = [
     label: 'Noble Race — Kevin MacLeod',
     title: 'Noble Race',
     durationLabel: '5:15',
-    url: 'https://upload.wikimedia.org/wikipedia/commons/8/8d/Noble_Race_%28ISRC_USUAN1100888%29.mp3',
+    url: '/api/audio?f=historia/kevin-macleod-noble-race.mp3',
     fonteUrl:
       'https://commons.wikimedia.org/wiki/File:Noble_Race_(ISRC_USUAN1100888).mp3',
     credito:

@@ -1,16 +1,17 @@
 // Áudio do Dalet servido do Backblaze B2 (bucket privado) por endereço
-// assinado de curta duração. A troca dos 37 áudios antigos só liga com
+// assinado de curta duração. A ativação geral (Rádio, Podcast,
+// Pregação, músicas da leitura, História e voz dos cursos) só liga com
 // B2_AUDIO_ATIVO=1 na Vercel, depois da migração conferida arquivo a
-// arquivo; sem a variável, sem chave ou com qualquer falta de
-// configuração, volta para o arquivo local em public/ — publicar antes
-// da hora não quebra nada, e desligar a variável é o caminho de volta.
+// arquivo e do CORS do bucket provado; sem a variável, sem chave ou
+// com qualquer falta de configuração, volta para o arquivo local em
+// public/ onde ele existe — desligar a variável é o caminho de volta.
 // O áudio hebraico (929 capítulos, 1 jan 2027) só existe no B2, então
 // a pasta hebraico serve do B2 sempre que a chave está presente, sem
-// depender de B2_AUDIO_ATIVO e sem mexer nos outros áudios. Endpoint e
-// bucket não são segredo; a chave fica só nas variáveis da Vercel.
+// depender de B2_AUDIO_ATIVO. Endpoint e bucket não são segredo; a
+// chave fica só nas variáveis da Vercel.
 import { createHash, createHmac } from 'node:crypto';
 
-const PASTAS = ['radio', 'podcast', 'pregacao', 'musicas', 'hebraico'];
+const PASTAS = ['radio', 'podcast', 'pregacao', 'musicas', 'hebraico', 'historia'];
 const VALIDADE_SEGUNDOS = 3600;
 const ENDPOINT_PADRAO = 's3.us-east-005.backblazeb2.com';
 const BUCKET_PADRAO = 'dalet-estudos-audio-genildo1175';
@@ -18,11 +19,11 @@ const BUCKET_PADRAO = 'dalet-estudos-audio-genildo1175';
 export function caminhoAudioValido(f: string): boolean {
   if (f.includes('..') || f.includes('\\') || f.startsWith('/')) return false;
   const partes = f.split('/');
-  return (
-    partes.length === 2 &&
-    PASTAS.includes(partes[0]) &&
-    /^[a-z0-9][a-z0-9-]*\.(mp3|opus|ogg|m4a)$/.test(partes[1])
-  );
+  const arquivo = partes[partes.length - 1] ?? '';
+  if (!/^[a-z0-9][a-z0-9-]*\.(mp3|opus|ogg|m4a)$/.test(arquivo)) return false;
+  if (partes.length === 2) return PASTAS.includes(partes[0]);
+  // Voz dos cursos com professor: cursos/professor/<cena>.mp3.
+  return partes.length === 3 && partes[0] === 'cursos' && partes[1] === 'professor';
 }
 
 function hmac(chave: Buffer | string, texto: string): Buffer {

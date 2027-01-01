@@ -270,15 +270,25 @@ export function AulasProfessorSection() {
     void (async () => {
       try {
         if (audio.dataset.cena !== cena.audio) {
-          // A voz da cena viaja como texto e vira áudio aqui, só ao tocar.
-          const resp = await fetch(cena.audio);
-          if (!resp.ok) throw new Error('voz');
-          const bin = atob((await resp.text()).trim());
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          // Voz da cena no Backblaze B2 pelo /api/audio, só ao tocar.
+          // Na transição, se o B2 ainda não estiver ativo, volta ao
+          // arquivo em texto que já está no servidor.
+          const nomeMp3 = cena.audio.split('/').pop()?.replace('.mp3.b64.txt', '.mp3') ?? '';
+          let bytes: Uint8Array | null = null;
+          try {
+            const respB2 = await fetch(`/api/audio?f=cursos/professor/${nomeMp3}`);
+            if (respB2.ok) bytes = new Uint8Array(await respB2.arrayBuffer());
+          } catch { /* reserva abaixo */ }
+          if (!bytes || bytes.length === 0) {
+            const resp = await fetch(cena.audio);
+            if (!resp.ok) throw new Error('voz');
+            const bin = atob((await resp.text()).trim());
+            bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          }
           if (seq !== audioSeqRef.current) return;
           if (audioBlobRef.current) URL.revokeObjectURL(audioBlobRef.current);
-          audioBlobRef.current = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+          audioBlobRef.current = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'audio/mpeg' }));
           audio.src = audioBlobRef.current;
           audio.dataset.cena = cena.audio;
         }
