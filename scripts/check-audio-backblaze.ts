@@ -26,8 +26,8 @@ const api = ler('api/audio.ts');
 confere('radio 27 pelo api', (radio.match(/audioSrc: '\/api\/audio\?f=radio\//g) ?? []).length === 27);
 confere('podcast 2 pelo api', (podcast.match(/audioSrc: '\/api\/audio\?f=podcast\//g) ?? []).length === 2);
 confere('pregacao 2 pelo api', (pregacao.match(/audioSrc: '\/api\/audio\?f=pregacao\//g) ?? []).length === 2);
-confere('musicas do leitor pelo api', leitor.includes('api/audio?f=musicas/${track.file}'));
-confere('fundo musical pelo api', fundo.includes('api/audio?f=musicas/${faixa.file}'));
+confere('musicas do leitor pelo api', leitor.includes("api/audio?f=${track.pasta ?? 'musicas'}/${track.file}"));
+confere('fundo musical pelo api', fundo.includes("api/audio?f=${faixa.pasta ?? 'musicas'}/${faixa.file}"));
 confere(
   'nenhum caminho local direto restando',
   !/audioSrc: '\/(radio|podcast|pregacao)\//.test(radio + podcast + pregacao),

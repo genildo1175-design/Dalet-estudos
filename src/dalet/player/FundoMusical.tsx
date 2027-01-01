@@ -44,7 +44,7 @@ export function FundoMusical({ tocando }: { tocando: boolean }) {
   }, []);
   return (
     <div className="mt-6 rounded-2xl border p-4">
-      <audio ref={audioRef} src={`${import.meta.env.BASE_URL}api/audio?f=musicas/${faixa.file}`} crossOrigin="anonymous" loop preload="none" />
+      <audio ref={audioRef} src={`${import.meta.env.BASE_URL}api/audio?f=${faixa.pasta ?? 'musicas'}/${faixa.file}`} crossOrigin="anonymous" loop preload="none" />
       <div className="flex flex-wrap gap-3 items-center">
         <button type="button" aria-pressed={pref.ligado} onClick={() => mudar({ ligado: !pref.ligado })} className="rounded-full border px-4 py-2 text-sm font-semibold">
           Fundo musical: {pref.ligado ? 'ligado' : 'desligado'}

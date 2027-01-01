@@ -246,8 +246,8 @@ store.set(
   JSON.stringify({ trackId: 'holst-marte', volume: 0.5, repeatOne: true, crossfade: false }),
 );
 const musica = await import('../src/dalet/services/readerMusicService');
-check('player tem as 6 faixas da leitura/fundo, com Piano emocional',
-  musica.READER_MUSIC_TRACKS.length === 6 && musica.READER_MUSIC_TRACKS.some((t) => t.id === 'piano-emocional') &&
+check('player tem as 7 faixas da leitura/fundo, com Piano emocional',
+  musica.READER_MUSIC_TRACKS.length === 7 && musica.READER_MUSIC_TRACKS.some((t) => t.id === 'piano-emocional') && musica.READER_MUSIC_TRACKS.some((t) => t.id === 'hymn-scott-buckley' && t.pasta === 'radio') &&
   musica.READER_MUSIC_TRACKS.every((t) => Boolean(t.file)));
 check('nenhuma faixa épica ou medieval rejeitada continua na lista',
   !musica.READER_MUSIC_TRACKS.some((t) =>

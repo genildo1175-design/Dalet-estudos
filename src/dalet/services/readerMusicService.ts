@@ -31,8 +31,10 @@ export interface ReaderMusicTrack {
   /** Título original exato do catálogo oficial. */
   title: string;
   durationLabel: string;
-  /** Arquivo local em public/musicas. */
+  /** Arquivo local em public/musicas (ou na pasta indicada). */
   file: string;
+  /** Pasta em public/ quando a faixa reaproveita arquivo de outra lista. */
+  pasta?: 'musicas' | 'radio';
   note?: string;
   /** Autor/fonte quando não é Kevin MacLeod. */
   credit?: string;
@@ -79,6 +81,15 @@ export const READER_MUSIC_TRACKS: ReaderMusicTrack[] = [
     durationLabel: '3:54',
     file: 'piano-emocional.mp3',
     credit: 'Sascha Ende (ende.app)',
+  },
+  {
+    id: 'hymn-scott-buckley',
+    label: 'Hino — Scott Buckley',
+    title: 'Hymn',
+    durationLabel: '2:01',
+    file: 'scott-buckley-hymn.mp3',
+    pasta: 'radio',
+    credit: 'Scott Buckley (www.scottbuckley.com.au)',
   },
   {
     id: 'morning',
@@ -419,7 +430,7 @@ function assignPlayer(
     element.removeEventListener('ended', onEnded);
   };
   element.preload = options.preload;
-  element.src = `${import.meta.env.BASE_URL}api/audio?f=musicas/${track.file}`;
+  element.src = `${import.meta.env.BASE_URL}api/audio?f=${track.pasta ?? 'musicas'}/${track.file}`;
   element.load();
   applyVolume();
 }
