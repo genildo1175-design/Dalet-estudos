@@ -34,6 +34,11 @@ const checks: Array<[string, boolean]> = [
     curso.includes('ouvirOriginal') && curso.includes('Parar áudio')],
   ['pronúncia moderna do grego declarada',
     tela.includes('pronúncia moderna do grego') && curso.includes('pronúncia moderna do grego')],
+  ['hebraico toca audio gravado do B2 com tempos por versiculo',
+    tela.includes('api/audio?f=hebraico/') && tela.includes('hebraico-tempos-v1.json')
+      && tela.includes('ouvirHebraico')],
+  ['credito da voz hebraica visivel',
+    tela.includes('tiny-voca-he, CC BY 4.0') && tela.includes('voz sintética')],
 ];
 let falhas = 0;
 for (const [nome, ok] of checks) {

@@ -26,8 +26,8 @@ const api = ler('api/audio.ts');
 confere('radio 27 pelo api', (radio.match(/audioSrc: '\/api\/audio\?f=radio\//g) ?? []).length === 27);
 confere('podcast 2 pelo api', (podcast.match(/audioSrc: '\/api\/audio\?f=podcast\//g) ?? []).length === 2);
 confere('pregacao 2 pelo api', (pregacao.match(/audioSrc: '\/api\/audio\?f=pregacao\//g) ?? []).length === 2);
-confere('musicas do leitor pelo api', leitor.includes("api/audio?f=${track.pasta ?? 'musicas'}/${track.file}"));
-confere('fundo musical pelo api', fundo.includes("api/audio?f=${faixa.pasta ?? 'musicas'}/${faixa.file}"));
+confere('musicas do leitor pelo api', leitor.includes('api/audio?f=musicas/${track.file}'));
+confere('fundo musical pelo api', fundo.includes('api/audio?f=musicas/${faixa.file}'));
 confere(
   'nenhum caminho local direto restando',
   !/audioSrc: '\/(radio|podcast|pregacao)\//.test(radio + podcast + pregacao),
@@ -38,6 +38,9 @@ confere('crossOrigin player', (player.match(/crossOrigin="anonymous"/g) ?? []).l
 confere('crossOrigin fundo', fundo.includes('crossOrigin="anonymous"'));
 confere('sw reconhece api audio', sw.includes("url.pathname !== '/api/audio'"));
 confere('troca só com variavel ligada', api.includes("process.env.B2_AUDIO_ATIVO === '1'"));
+confere('hebraico serve do B2 sem a variavel dos 37', api.includes("f.startsWith('hebraico/')"));
+confere('caminho hebraico valido', caminhoAudioValido('hebraico/gen-001.mp3'));
+confere('caminho hebraico invalido', !caminhoAudioValido('hebraico/gen-1.mp3.exe'));
 confere('volta ao local sem ligar', api.includes(': `/${f}`'));
 confere('sem segredo no codigo', !/K00[0-9A-Za-z]/.test(api));
 
@@ -63,4 +66,4 @@ if (falhas) {
   console.error(`check-audio-backblaze: ${falhas} falha(s)`);
   process.exit(1);
 }
-console.log('check-audio-backblaze: 37 áudios pelo /api/audio, volta local e assinatura conferidos.');
+console.log('check-audio-backblaze: 37 áudios + hebraico pelo /api/audio, volta local e assinatura conferidos.');

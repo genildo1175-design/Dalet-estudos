@@ -22,6 +22,9 @@ const ARQUIVOS: Record<string, { arquivo: string; credito: string; rtl: boolean 
 };
 const validar = (d: unknown): d is DadosOriginal =>
   !!d && typeof d === 'object' && 'livros' in (d as object);
+interface DadosTemposHebraico { livros: Record<string, Record<string, number[]>> }
+const validarTempos = (d: unknown): d is DadosTemposHebraico =>
+  !!d && typeof d === 'object' && 'livros' in (d as object);
 
 export default function TelaDivididaOriginal({ bookId, bookName, chapter, testament, modoSimples, traducaoAtual, fontSizePx, selectedVerseNumber, versosPortugues = [], onPalavra, strongOriginal = false, strongSizePercent = 100, traducaoOriginal = 'atual', previewTransliteration = false, previewPronunciation = false, transliterationFontFamily = 'classica', transliterationColor = 'padrao', transliterationSizePercent = 100, pronunciationFontFamily = 'classica', pronunciationColor = 'padrao', pronunciationSizePercent = 100, onAnotarVersiculo, onEstudoVersiculo, ladoForcado, principal = false }: {
   bookId: string; bookName?: string; chapter: number; testament: 'AT' | 'NT'; modoSimples: boolean;
@@ -193,8 +196,10 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
     };
   }, [balao, esconderBalao]);
   const rtl = ladoEfetivo !== 'outra' && ARQUIVOS[ladoEfetivo].rtl;
-  // Áudio do original (30 dez 2026): ouvir o capítulo ou um
-  // versículo em hebraico/grego pela voz do aparelho. Aramaico
+  // Áudio do original: hebraico com voz própria do Dalet (929
+  // capítulos gravados, 1 jan 2027, servidos do Backblaze pelo
+  // /api/audio, com tempos por versículo para ouvir um versículo
+  // ou daqui até o fim); grego pela voz do aparelho. Aramaico
   // (escrita siríaca) não tem voz nos aparelhos comuns: sem
   // botão, com aviso honesto. Sem voz do idioma, aviso na tela
   // em vez de leitura errada com voz portuguesa.
@@ -202,10 +207,99 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
     : ladoEfetivo === 'grego' ? 'el-GR' as const : null;
   const [ouvindo, setOuvindo] = useState<number | 'capitulo' | null>(null);
   const [semVoz, setSemVoz] = useState(false);
-  useEffect(() => { pararVoz(); setOuvindo(null); setSemVoz(false); },
-    [bookId, chapter, ladoEfetivo]);
-  const ouvir = async (alvo: number | 'capitulo', texto: string) => {
+  const [erroAudioHebraico, setErroAudioHebraico] = useState(false);
+  const [versoTocando, setVersoTocando] = useState<number | null>(null);
+  const audioHebraicoRef = useRef<HTMLAudioElement | null>(null);
+  const pararEmRef = useRef<number | null>(null);
+  const temposRef = useRef<Promise<number[] | null> | null>(null);
+  const temposAtuaisRef = useRef<number[] | null>(null);
+  const pararAudioHebraico = useCallback(() => {
+    audioHebraicoRef.current?.pause();
+    pararEmRef.current = null;
+    setOuvindo(null);
+    setVersoTocando(null);
+  }, []);
+  useEffect(() => {
+    pararVoz(); pararAudioHebraico();
+    setSemVoz(false); setErroAudioHebraico(false);
+    temposRef.current = null; temposAtuaisRef.current = null;
+  }, [bookId, chapter, ladoEfetivo, pararAudioHebraico]);
+  useEffect(() => () => { audioHebraicoRef.current?.pause(); }, []);
+  const carregarTemposHebraico = (): Promise<number[] | null> => {
+    if (!temposRef.current) {
+      temposRef.current = carregarDadosServidor<DadosTemposHebraico>(
+        'hebraico-tempos-v1.json', validarTempos,
+      )
+        .then((d) => d.livros[bookId]?.[String(chapter)] ?? null)
+        .catch(() => null);
+    }
+    return temposRef.current;
+  };
+  const ouvirHebraico = async (
+    alvo: number | 'capitulo',
+    modo: 'capitulo' | 'verso' | 'daqui',
+  ) => {
+    if (ouvindo === alvo && modo !== 'daqui') { pararAudioHebraico(); return; }
+    pararVoz();
+    setErroAudioHebraico(false);
+    const tempos = await carregarTemposHebraico();
+    temposAtuaisRef.current = tempos;
+    let audio = audioHebraicoRef.current;
+    if (!audio) {
+      audio = new Audio();
+      audio.preload = 'auto';
+      audioHebraicoRef.current = audio;
+      audio.addEventListener('ended', () => {
+        pararEmRef.current = null; setOuvindo(null); setVersoTocando(null);
+      });
+      audio.addEventListener('error', () => {
+        pararEmRef.current = null; setOuvindo(null); setVersoTocando(null);
+        setErroAudioHebraico(true);
+      });
+      audio.addEventListener('timeupdate', () => {
+        const a = audioHebraicoRef.current;
+        if (!a) return;
+        if (pararEmRef.current !== null && a.currentTime >= pararEmRef.current) {
+          a.pause(); pararEmRef.current = null;
+          setOuvindo(null); setVersoTocando(null);
+          return;
+        }
+        const t = temposAtuaisRef.current;
+        if (t) {
+          let v = 1;
+          for (let i = 0; i < t.length; i += 1) {
+            if (a.currentTime >= t[i]) v = i + 1;
+          }
+          setVersoTocando(v);
+        }
+      });
+    }
+    const arquivo = `${bookId}-${String(chapter).padStart(3, '0')}.mp3`;
+    const src = `${import.meta.env.BASE_URL}api/audio?f=hebraico/${arquivo}`;
+    if (!audio.src.endsWith(src)) audio.src = src;
+    const inicio = alvo === 'capitulo' ? 0 : tempos?.[alvo - 1] ?? 0;
+    pararEmRef.current =
+      modo === 'verso' && alvo !== 'capitulo'
+        ? tempos?.[alvo] ?? null
+        : null;
+    setOuvindo(alvo);
+    setVersoTocando(alvo === 'capitulo' ? 1 : alvo);
+    const tocar = () => {
+      try { audio.currentTime = inicio; } catch { /* segue do começo */ }
+      audio.play().catch(() => {
+        setOuvindo(null); setVersoTocando(null); setErroAudioHebraico(true);
+      });
+    };
+    if (audio.readyState >= 1) tocar();
+    else audio.addEventListener('loadedmetadata', tocar, { once: true });
+  };
+  const ouvir = async (
+    alvo: number | 'capitulo',
+    texto: string,
+    modo: 'capitulo' | 'verso' | 'daqui' = alvo === 'capitulo' ? 'capitulo' : 'verso',
+  ) => {
     if (!idiomaVoz) return;
+    if (ladoEfetivo === 'hebraico') { await ouvirHebraico(alvo, modo); return; }
     if (ouvindo === alvo) { pararVoz(); setOuvindo(null); return; }
     setSemVoz(false); setOuvindo(alvo);
     const r = await falarTexto(texto, idiomaVoz, {
@@ -361,7 +455,7 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
       )}
       {idiomaVoz && (
         <button type="button"
-          onClick={() => void ouvir(verso, (versos ?? []).slice(verso - 1).filter(Boolean).join(' '))}
+          onClick={() => void ouvir(verso, (versos ?? []).slice(verso - 1).filter(Boolean).join(' '), 'daqui')}
           aria-label={`Ouvir a partir do versículo ${verso} em ${ladoEfetivo}`}
           title="Ouvir daqui"
           className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-semibold text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
@@ -489,13 +583,16 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
       {semVoz && idiomaVoz && (
         <p className="mb-3 text-sm">Este aparelho não tem voz em {ladoEfetivo} instalada, então o áudio do original não sai aqui. No celular, a voz se instala nas configurações de texto para voz do Android; no PC, nas vozes do sistema/navegador.</p>
       )}
+      {erroAudioHebraico && ladoEfetivo === 'hebraico' && (
+        <p className="mb-3 text-sm">Não foi possível tocar o áudio em hebraico agora. Confira a internet e tente de novo.</p>
+      )}
       {erro && <p className="text-sm">Não foi possível carregar este texto agora. Confira a internet e tente de novo.</p>}
       {!erro && versos === null && <p className="text-sm">Carregando…</p>}
       {!erro && versos !== null && versos.length === 0 && <p className="text-sm">Este capítulo não está nesta base.</p>}
       <div dir={rtl ? 'rtl' : 'ltr'} lang={ladoEfetivo === 'hebraico' ? 'he' : ladoEfetivo === 'grego' ? 'el' : ladoEfetivo === 'aramaico' ? 'syc' : 'pt-BR'}
         className={rtl ? 'text-right' : 'text-left'} style={{ fontSize: fontSizePx, lineHeight: mostrarStrong ? readerStrongAboveLineHeight(1.75, strongSizePercent) : 1.75 }}>
         {versos?.map((texto, i) => texto ? (
-          <p key={i} className={`mb-2 rounded-lg px-1 ${classeMarca(i + 1)} ${versoSel === i + 1 ? 'outline outline-2 outline-[#C9A227]' : selectedVerseNumber === i + 1 ? 'bg-[#F3E9C8] outline outline-1 outline-[#C9A227]' : ''}`}>
+          <p key={i} className={`mb-2 rounded-lg px-1 ${classeMarca(i + 1)} ${versoTocando === i + 1 ? 'bg-[#F3E9C8]' : ''} ${versoSel === i + 1 ? 'outline outline-2 outline-[#C9A227]' : selectedVerseNumber === i + 1 ? 'bg-[#F3E9C8] outline outline-1 outline-[#C9A227]' : ''}`}>
             <button type="button" aria-label={`Versículo ${i + 1}: opções deste lado (ouvir, marcar, copiar, compartilhar)`} aria-expanded={versoSel === i + 1}
               onClick={() => setVersoSel((a) => (a === i + 1 ? null : i + 1))}
               className="mx-1 min-h-[32px] min-w-[32px] align-super text-[0.65em] font-bold text-[#9A7B2D] cursor-pointer touch-manipulation">
@@ -534,8 +631,11 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
       {ladoEfetivo === 'aramaico' && (
         <p className="mt-3 text-xs opacity-75">Áudio: a escrita siríaca do aramaico não tem voz nos aparelhos comuns, por isso este lado fica sem botão de ouvir.</p>
       )}
-      {idiomaVoz && (
-        <p className="mt-3 text-xs opacity-75">Áudio pela voz do aparelho{ladoEfetivo === 'grego' ? ', na pronúncia moderna do grego' : ''}; tocar numa palavra abre a ficha, onde também dá para ouvir a palavra.</p>
+      {ladoEfetivo === 'hebraico' && (
+        <p className="mt-3 text-xs opacity-75">Áudio em hebraico: voz sintética (tiny-voca-he, CC BY 4.0; ivrit.ai), pronúncia moderna; tocar numa palavra abre a ficha, onde também dá para ouvir a palavra.</p>
+      )}
+      {ladoEfetivo === 'grego' && (
+        <p className="mt-3 text-xs opacity-75">Áudio pela voz do aparelho, na pronúncia moderna do grego; tocar numa palavra abre a ficha, onde também dá para ouvir a palavra.</p>
       )}
       {ladoEfetivo !== 'outra' && <p className="mt-3 text-xs opacity-75">{ARQUIVOS[ladoEfetivo].credito}</p>}
 
@@ -567,7 +667,7 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
             {aviso && <p role="status" className="mb-3 text-sm">{aviso}</p>}
             {versos.map((texto, i) => texto ? (
               <div key={i}
-                className={`mb-4 rounded-lg px-2 py-1 ${classeMarca(i + 1)} ${versoSel === i + 1 ? 'outline outline-2 outline-[#C9A227]' : ''}`}>
+                className={`mb-4 rounded-lg px-2 py-1 ${classeMarca(i + 1)} ${versoTocando === i + 1 ? 'bg-[#F3E9C8]' : ''} ${versoSel === i + 1 ? 'outline outline-2 outline-[#C9A227]' : ''}`}>
                 <p dir={rtl ? 'rtl' : 'ltr'} lang={ladoEfetivo === 'hebraico' ? 'he' : ladoEfetivo === 'grego' ? 'el' : ladoEfetivo === 'aramaico' ? 'syc' : 'pt-BR'}
                   className={rtl ? 'text-right' : 'text-left'} style={{ fontSize: fontSizePx + 4, lineHeight: 1.8 }}>
                   <button type="button" aria-label={`Versículo ${i + 1}: opções deste lado`}

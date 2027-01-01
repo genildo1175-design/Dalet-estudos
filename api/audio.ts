@@ -1,13 +1,16 @@
 // Áudio do Dalet servido do Backblaze B2 (bucket privado) por endereço
-// assinado de curta duração. A troca só liga com B2_AUDIO_ATIVO=1 na
-// Vercel, depois da migração conferida arquivo a arquivo; sem a
-// variável, sem chave ou com qualquer falta de configuração, volta
-// para o arquivo local em public/ — publicar antes da hora não quebra
-// nada, e desligar a variável é o caminho de volta. Endpoint e bucket
-// não são segredo; a chave fica só nas variáveis da Vercel.
+// assinado de curta duração. A troca dos 37 áudios antigos só liga com
+// B2_AUDIO_ATIVO=1 na Vercel, depois da migração conferida arquivo a
+// arquivo; sem a variável, sem chave ou com qualquer falta de
+// configuração, volta para o arquivo local em public/ — publicar antes
+// da hora não quebra nada, e desligar a variável é o caminho de volta.
+// O áudio hebraico (929 capítulos, 1 jan 2027) só existe no B2, então
+// a pasta hebraico serve do B2 sempre que a chave está presente, sem
+// depender de B2_AUDIO_ATIVO e sem mexer nos outros áudios. Endpoint e
+// bucket não são segredo; a chave fica só nas variáveis da Vercel.
 import { createHash, createHmac } from 'node:crypto';
 
-const PASTAS = ['radio', 'podcast', 'pregacao', 'musicas'];
+const PASTAS = ['radio', 'podcast', 'pregacao', 'musicas', 'hebraico'];
 const VALIDADE_SEGUNDOS = 3600;
 const ENDPOINT_PADRAO = 's3.us-east-005.backblazeb2.com';
 const BUCKET_PADRAO = 'dalet-estudos-audio-genildo1175';
@@ -87,7 +90,8 @@ export default function handler(
   }
   const keyId = process.env.B2_KEY_ID_LEITURA?.trim();
   const appKey = process.env.B2_APP_KEY_LEITURA?.trim();
-  const ativo = process.env.B2_AUDIO_ATIVO === '1';
+  const ativo =
+    process.env.B2_AUDIO_ATIVO === '1' || f.startsWith('hebraico/');
   const destino =
     ativo && keyId && appKey
       ? enderecoAssinadoB2({
