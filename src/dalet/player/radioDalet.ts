@@ -54,11 +54,17 @@ export const FAIXAS_RADIO: FaixaRadio[] = [
   { id: 'hymn-scott-buckley', titulo: 'Hymn', artista: 'Scott Buckley · piano e orquestra', audioSrc: '/api/audio?f=radio/scott-buckley-hymn.mp3', duracaoSegundos: 121 },
   { id: 'jesus-bleibet-meine-freude-bach', titulo: 'Jesus bleibet meine Freude', artista: 'J. S. Bach · Orchestra Gli Armonici', audioSrc: '/api/audio?f=radio/bach-jesus-bleibet-meine-freude.mp3', duracaoSegundos: 202 },
   { id: 'clarion-scott-buckley', titulo: 'Clarion', artista: 'Scott Buckley · clarinete, metais e coro', audioSrc: '/api/audio?f=radio/scott-buckley-clarion.mp3', duracaoSegundos: 196 },
+  { id: 'amberlight-scott-buckley', titulo: 'Amberlight', artista: 'Scott Buckley · instrumental nostálgico', audioSrc: '/api/audio?f=radio/scott-buckley-amberlight.mp3', duracaoSegundos: 283 },
+  { id: 'light-in-dark-places-scott-buckley', titulo: 'Light in Dark Places', artista: 'Scott Buckley · cordas e coro', audioSrc: '/api/audio?f=radio/scott-buckley-light-in-dark-places.mp3', duracaoSegundos: 139 },
+  { id: 'first-snow-scott-buckley', titulo: 'First Snow', artista: 'Scott Buckley · piano, cordas e clarinete', audioSrc: '/api/audio?f=radio/scott-buckley-first-snow.mp3', duracaoSegundos: 213 },
 ];
 
 export const CREDITOS_RADIO = [
   "'O Come All Ye Faithful' e 'Hymn' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
   "'Clarion' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+  "'Amberlight' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+  "'Light in Dark Places (Original)' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+  "'First Snow' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
   "'Amazing Grace' — United States Air Force Band Strolling Strings, domínio público, via Wikimedia Commons.",
   "'Ride On, Shining Glory', 'Amazing Grace', 'Emotional Piano', 'Hymnus - A Patre unigenite', 'Hallelujah', 'Flying Angels 2025', 'Lift me up, sweet Jesus', 'Childhood', 'Wake Up', 'A solis ortus cardine', 'Peace', 'Like The Deer (instrumental)' e 'Those Left Behind' by Sascha Ende - released under CC-BY 4.0. ende.app",
   "\"Angels We Have Heard (piano)\" e \"Brandenburg Concerto No4-1 BWV1049\" Kevin MacLeod (incompetech.com) - Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/",
