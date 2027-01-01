@@ -3,6 +3,7 @@ import { SumarioRevista } from '../ui/SumarioRevista';
 import { PlayerDalet, type FaixaPlayer } from '../player/PlayerDalet';
 import { FundoMusical } from '../player/FundoMusical';
 import { abrirVersiculo } from '../core/destinos';
+import { loadReaderPosition } from '../services/readerPersistenceService';
 import type { DaletModuleProps } from '../types/navigation';
 import type { PartePregacao } from '../data/pregacao/edwardsPecadores';
 import capaEdwards from '../../assets/images/autores-biblioteca/autor-jonathan-edwards.webp';
@@ -156,6 +157,10 @@ function posicaoSalva(pregacao: Pregacao): number {
 }
 
 export default function PregacaoDaletModule({ onNavigateModule }: DaletModuleProps) {
+  // Fonte do texto igual à de As Eras Mais Primitivas da Terra
+  // (TextosAntigosView, pedido de Genildo 1 jan 2027): tamanho do
+  // Aa do Leitor, entrelinha 1,75, justificado, coluna de 760px.
+  const fontSizePx = loadReaderPosition().fontSizePx;
   const [indice, setIndice] = useState(0);
   const [partes, setPartes] = useState<PartePregacao[] | null>(null);
   const [erroTexto, setErroTexto] = useState(false);
@@ -257,7 +262,7 @@ export default function PregacaoDaletModule({ onNavigateModule }: DaletModulePro
       <section id="pregacao-texto" className="border-t border-black/10 py-8">
         <h2 className="dalet-serif text-3xl font-semibold">Texto completo</h2>
         <p className="mt-2 text-sm">Tradução por IA · não revisada</p>
-        <div className="mx-auto mt-6 max-w-3xl">
+        <div className="mx-auto mt-6 w-full min-w-0 max-w-[760px] text-[var(--dalet-ink)]" style={{ fontSize: `${fontSizePx}px`, lineHeight: 1.75 }}>
           {erroTexto ? (
             <p className="text-[15px] leading-relaxed">
               Não consegui carregar o texto agora. A narração continua disponível
@@ -270,7 +275,7 @@ export default function PregacaoDaletModule({ onNavigateModule }: DaletModulePro
               <div key={parte.titulo} className="mt-8 first:mt-0">
                 <h3 className="dalet-serif text-2xl font-semibold">{parte.titulo}</h3>
                 {parte.paragrafos.map((paragrafo, i) => (
-                  <p key={i} className="mt-4 text-[17px] leading-[1.85]">
+                  <p key={i} className="mt-4 break-words text-justify">
                     {paragrafo}
                   </p>
                 ))}
