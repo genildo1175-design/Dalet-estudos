@@ -76,6 +76,22 @@ const rotuloObraVisivel = (livro?: { obra: string; rotuloObra: string }) =>
     ? 'História dos Hebreus'
     : livro.rotuloObra;
 
+/**
+ * Capa do Pember no mesmo tamanho/modelo 16/9 dos demais cards
+ * (pedido de Genildo, 1 jan 2027, pelos prints): a capa vertical
+ * permanece inteira à esquerda, sem cortar título nem autor, e
+ * o restante do card é preenchido pela paisagem da própria
+ * imagem. Assim o card não fica gigante nem com faixas vazias.
+ */
+const CapaPemberCard = ({ arredondada = false }: { arredondada?: boolean }) => (
+  <span className={`relative block aspect-[16/9] w-full min-w-0 overflow-hidden bg-[#171208] ${arredondada ? 'rounded-2xl' : ''}`}>
+    <img src={capaPember} alt="" aria-hidden="true" loading="lazy"
+      className="absolute inset-0 h-full w-full object-cover object-[center_68%]" />
+    <img src={capaPember} alt="" loading="lazy"
+      className="absolute left-0 top-0 h-full aspect-[2/3] border-r-2 border-[var(--dalet-gold-500)] object-cover shadow-[12px_0_28px_rgba(0,0,0,0.45)]" />
+  </span>
+);
+
 interface ReferenciaAntiga { bookId: string; chapter: number; verseStart: number; verseEnd: number; rotulo: string }
 interface VersiculoAntigo { n: number; t: string; referencias?: ReferenciaAntiga[] }
 interface CapituloAntigo { capitulo: number; subtitulo?: string; versiculos: VersiculoAntigo[] }
@@ -418,8 +434,10 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
             {LIVROS.map((l) => (
               <button key={l.id} type="button" onClick={() => { if (l.obra) setLivroJosefo(ultimoLivroPorObra[l.obra]); setAberto(l.id); }}
                 className="min-w-0 cursor-pointer overflow-hidden rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]">
-                {l.capa ? (
-                  <img src={l.capa} alt="" loading="lazy" className={`w-full object-cover ${l.id === 'pember' ? 'aspect-[2/3]' : 'aspect-[16/9]'}`} />
+                {l.id === 'pember' ? (
+                  <CapaPemberCard />
+                ) : l.capa ? (
+                  <img src={l.capa} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
                 ) : (
                   <span className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-1 bg-[var(--dalet-olive-900)] px-6 text-center">
                     <span className="font-dalet-display text-3xl font-semibold text-[var(--dalet-ivory)]">{l.titulo}</span>
@@ -550,8 +568,10 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
       </section>
 
       <header className="mx-auto w-full min-w-0 max-w-[760px] space-y-3">
-        {meta.capa ? (
-          <img src={meta.capa} alt="" className={`w-full min-w-0 rounded-2xl object-cover ${meta.id === 'pember' ? 'aspect-[2/3]' : 'aspect-[16/9]'}`} />
+        {meta.id === 'pember' ? (
+          <CapaPemberCard arredondada />
+        ) : meta.capa ? (
+          <img src={meta.capa} alt="" className="aspect-[16/9] w-full min-w-0 rounded-2xl object-cover" />
         ) : (
           <div className="flex aspect-[16/9] w-full min-w-0 flex-col items-center justify-center gap-1 rounded-2xl bg-[var(--dalet-olive-900)] px-6 text-center">
             <span className="font-dalet-display text-4xl font-semibold text-[var(--dalet-ivory)]">{meta.titulo}</span>
