@@ -28,6 +28,7 @@ depender de ferramenta, entrada nem das pastas do núcleo antigo:
 | `biblicalBooks.ts` | Catálogo dos 66 livros (veio de `data/` no Lote 3) |
 | `dataPortal.ts` | Portal de dados único: Supabase REST/RPC direto com `fetch`, sem a biblioteca cliente no pacote, cabeçalhos, configuração, cache opt-in, cancelamento e erro tipado (Lote 3; biblioteca fora do cliente em 15 dez 2026) |
 | `strongService.ts` | Dono único do Strong: verbete, busca, linhas da tabela, RPCs de léxico, cache e resultado tipado que separa falha de ausência (Lote 4) |
+| `interlinearService.ts` | Dono único do interlinear: tipos do token e consulta de versículo/capítulo pelo portal de dados, para Leitor, Exegese e módulo consultarem sem importar a ferramenta (arquitetura lote 3) |
 | `bibleReference.ts` | Reconhecimento leve de referência bíblica ("Romanos 8:1") |
 
 Regras desta pasta, cobradas pela cerca:
@@ -152,7 +153,9 @@ fechou a cerca (22 violações novas resolvidas, 5 pastas registradas) e a
 deixou em **100/1**; o lote 2 moveu o acervo das Notas de Mackintosh da
 Biblioteca para o acervo compartilhado (`data/mackintosh/`, mesmo desenho
 dos textos da Pregação), resolvendo as 31 arestas core→Biblioteca de uma
-vez e deixando **69/1**.
+vez e deixando **69/1**; o lote 3 deu ao interlinear dono único no
+core (`core/interlinearService.ts`), resolvendo as 4 arestas
+core→interlinear e a da Exegese, e deixando **64/1**.
 
 A cerca falha se surgir violação nova **e** se uma exceção da baseline sumir sem
 ser removida dela — ou seja, exceção resolvida tem que sair da lista, e a lista
@@ -270,3 +273,17 @@ Resultado: cerca verde, baseline de 105 para **100 arestas** de
 exceção (5 arestas busca/Biblioteca → Personagens/Nomes resolvidas
 pelo catálogo no core) e 1 arquivo com Supabase/REST permitido
 (servidor). Os lotes seguintes encolhem as 100 restantes.
+
+## Arquitetura lote 3 — interlinear com dono único no core (1 jan 2027, LOCAL aguardando aprovação)
+
+A consulta interlinear era compartilhada por Leitor, Chave
+Exegética, ficha da palavra, Exegese e módulo Bíblia Interlinear,
+mas morava na ferramenta `interlinear/` — o núcleo importava a
+ferramenta e a Exegese importava outra ferramenta. Este lote move
+a implementação e os tipos do token para
+`core/interlinearService.ts` (mesmo desenho do dono único do
+Strong), sem mudar consulta, tela nem comportamento:
+`data/interlinearData.ts` mantém só as passagens demonstrativas e
+reexporta os tipos; `interlinear/interlinearProvider.ts` vira
+reexportação temporária. Resultado: cerca verde, baseline de 69
+para **64 arestas** de exceção.

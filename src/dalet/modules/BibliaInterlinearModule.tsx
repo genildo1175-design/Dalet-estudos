@@ -15,7 +15,7 @@ import {
 import {
   createInterlinearProvider,
   type InterlinearVerseResult,
-} from '../interlinear/interlinearProvider';
+} from '../core/interlinearService';
 import type { DaletModuleProps } from '../types/navigation';
 import type { PanelContext } from '../workspace/workspaceTipos';
 import { DaletBottomSheet, SumarioRevista } from '../ui';

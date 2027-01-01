@@ -39,7 +39,7 @@ import {
   CLASSIC_STUDIES,
   type ClassicContentItem,
 } from '../../data/classicSermonsStudies';
-import { createInterlinearProvider } from '../../interlinear/interlinearProvider';
+import { createInterlinearProvider } from '../../core/interlinearService';
 import type { InterlinearWordToken } from '../../data/interlinearData';
 import { getBiblicalTextService } from '../../services/biblicalTextService';
 import {

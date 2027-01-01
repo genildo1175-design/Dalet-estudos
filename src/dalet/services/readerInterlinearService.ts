@@ -19,7 +19,7 @@
  * Cache em memória por capítulo (últimos capítulos lidos), para
  * ligar/desligar e voltar ao capítulo sem nova consulta.
  */
-import { createInterlinearProvider } from '../interlinear/interlinearProvider';
+import { createInterlinearProvider } from '../core/interlinearService';
 import type { InterlinearWordToken } from '../data/interlinearData';
 import { firstDefinitionSense } from './discoverService';
 import { strongService } from '../core/strongService';

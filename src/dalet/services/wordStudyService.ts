@@ -4,7 +4,7 @@ import {
   type AdvancedSearchResultItem,
 } from './advancedSearchService';
 import { dataPortal } from '../core/dataPortal';
-import { createInterlinearProvider } from '../interlinear/interlinearProvider';
+import { createInterlinearProvider } from '../core/interlinearService';
 import {
   strongService,
   type StrongEntryResult,

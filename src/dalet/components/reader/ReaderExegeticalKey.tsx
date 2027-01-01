@@ -12,7 +12,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { BiblicalBook, ReaderVerse } from '../../data/biblicalBooks';
 import type { InterlinearWordToken } from '../../data/interlinearData';
-import { createInterlinearProvider } from '../../interlinear/interlinearProvider';
+import { createInterlinearProvider } from '../../core/interlinearService';
 import {
   EXEGETICAL_KEY_SEAL,
   loadExegeticalKey,

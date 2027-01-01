@@ -1,25 +1,13 @@
-export type InterlinearTestament = 'AT' | 'NT';
-export type InterlinearOrderMode = 'original' | 'portuguese';
+import type {
+  InterlinearTestament,
+  InterlinearWordToken,
+} from '../core/interlinearService';
 
-export interface InterlinearWordToken {
-  id: string;
-  originalOrder: number;
-  portugueseOrder: number;
-  portugueseText: string;
-  originalWord: string;
-  transliteration: string;
-  pronunciation: string;
-  strongCode: string;
-  lexicalMeaning: string;
-  partOfSpeech: string;
-  morphology: string;
-  rootWord: string;
-  linguisticNotes: string;
-  relatedReferences: {
-    reference: string;
-    note: string;
-  }[];
-}
+export type {
+  InterlinearOrderMode,
+  InterlinearTestament,
+  InterlinearWordToken,
+} from '../core/interlinearService';
 
 export interface InterlinearPassage {
   id: string;

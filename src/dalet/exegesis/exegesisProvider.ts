@@ -13,7 +13,7 @@ import {
 } from '../core/strongService';
 import { getBookIdLookupCandidates } from '../services/studyContextBridge';
 import { splitDefinitionIntoSenses } from '../services/wordStudyService';
-import { createInterlinearProvider } from '../interlinear/interlinearProvider';
+import { createInterlinearProvider } from '../core/interlinearService';
 import type {
   ExegesisBookOption,
   ExegesisDataProvider,
