@@ -64,18 +64,18 @@ const capsPtJasar = conferirPt('jasar', 'jasar-pt-v1.json', 'jasar-v1.json');
 afirmar(capsPtJasar.length === 91 && capsPtJasar.every((c: any, i: number) => c.capitulo === i + 1), 'jasar-pt capítulos 1–91');
 afirmar(capsPtJasar.reduce((s: number, c: any) => s + c.versiculos.length, 0) === 3910, 'jasar-pt 3910 versículos');
 
-// Pember (1 jan 2027): lotes 1–2, capítulos 1–4 em PT e EN,
+// Pember (1 jan 2027): lotes 1–3, capítulos 1–6 em PT e EN,
 // tradução nossa do original de 1889 em domínio público.
 const capsPtPember = conferirPt('pember', 'pember-pt-v1.json', 'pember-v1.json');
-afirmar(JSON.stringify(capsPtPember.map((c: any) => c.capitulo)) === '[1,2,3,4]', 'pember-pt capítulos 1–4');
-afirmar(capsPtPember.reduce((s: number, c: any) => s + c.versiculos.length, 0) === 313, 'pember-pt 313 parágrafos');
+afirmar(JSON.stringify(capsPtPember.map((c: any) => c.capitulo)) === '[1,2,3,4,5,6]', 'pember-pt capítulos 1–6');
+afirmar(capsPtPember.reduce((s: number, c: any) => s + c.versiculos.length, 0) === 417, 'pember-pt 417 parágrafos');
 for (const trecho of [
   "id: 'pember'", "titulo: 'As Eras Mais Primitivas da Terra'",
   'pember-v1.json', 'pember-pt-v1.json', 'textos-antigos-pember-v2.webp',
   // Capa do Pember enchendo a largura toda, sem faixas laterais:
   // proporção 2/3 da própria imagem, no cartão e na abertura.
   "l.id === 'pember' ? 'aspect-[2/3]'", "meta.id === 'pember' ? 'aspect-[2/3]'",
-  'Estudo clássico · interpretação do autor', 'capitulosDisponiveis: [1, 2, 3, 4]',
+  'Estudo clássico · interpretação do autor', 'capitulosDisponiveis: [1, 2, 3, 4, 5, 6]',
   // Selos honestos e ligação com os dados do servidor.
   'Fora do cânon', 'obra medieval, Veneza 1625', 'carregarDadosServidor',
   'enoque-v1.json', 'jasar-v1.json', 'enoque-pt-v1.json', 'jasar-pt-v1.json',
