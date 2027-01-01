@@ -151,6 +151,8 @@ async function carregarCompletoSpurgeon(id: string): Promise<{
       return (await import('./sermoes-completos/spurgeonRecepcaoProdigo')).default;
     case 'spurgeon-descanso-cansados':
       return (await import('./sermoes-completos/spurgeonDescansoCansados')).default;
+    case 'spurgeon-coroa-de-espinhos':
+      return (await import('./sermoes-completos/spurgeonCoroaDeEspinhos')).default;
     default:
       return null;
   }

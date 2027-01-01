@@ -15,6 +15,7 @@ import imgPovos from '../../assets/images/genealogias/babel-dispersao.webp';
 import imgLivros from '../../assets/images/inicio-hoje-biblia-v4.webp';
 import imgWesley from '../../assets/images/autores-biblioteca/autor-john-wesley.webp';
 import imgSpurgeon from '../../assets/images/autores-biblioteca/autor-charles-spurgeon.webp';
+import imgCoroaEspinhos from '../../assets/images/sermoes/coroa-espinhos-v1.webp';
 import imgMoody from '../../assets/images/autores-biblioteca/autor-d-l-moody.webp';
 import imgFinney from '../../assets/images/autores-biblioteca/autor-charles-finney.webp';
 import imgTorrey from '../../assets/images/autores-biblioteca/autor-r-a-torrey.webp';
@@ -161,6 +162,7 @@ const IMAGEM_GERADA_POR_ID: Record<string, string> = {
   'conheca-cada-livro': imgLivros,
   'autor-john-wesley': imgWesley,
   'autor-charles-spurgeon': imgSpurgeon,
+  'sermao-coroa-de-espinhos': imgCoroaEspinhos,
   'autor-d-l-moody': imgMoody,
   'autor-charles-finney': imgFinney,
   'autor-r-a-torrey': imgTorrey,

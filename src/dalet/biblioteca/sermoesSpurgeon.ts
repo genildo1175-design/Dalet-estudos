@@ -1,14 +1,16 @@
 /**
  * Piloto de sermões de C. H. Spurgeon (14 dez 2026).
  *
- * Metadados leves dos 6 sermões do piloto; o texto de cada leitura
+ * Metadados leves dos sermões; o texto de cada leitura
  * mora em arquivo próprio (./sermoes/*.ts) e só baixa ao abrir.
  * Originais em domínio público (Spurgeon, 1834–1892), consultados
  * no CCEL; leitura nossa, resumida e traduzida do original inglês,
  * com selo de não revisado. Nenhuma tradução moderna de terceiros.
- * Os 6 sermões têm texto completo traduzido integralmente por IA
- * (24 dez 2026): "Luz" reaproveita o arquivo da Pregação; os outros
- * cinco moram em ./sermoes-completos/*.ts e só baixam ao abrir.
+ * Os sermões têm texto completo traduzido integralmente por IA:
+ * "Luz" reaproveita o arquivo da Pregação; os outros moram em
+ * ./sermoes-completos/*.ts e só baixam ao abrir. "A Coroa de
+ * Espinhos" (nº 1168) entrou em 1 jan 2027 como sétimo sermão,
+ * com arte própria.
  */
 
 export interface SermaoSpurgeonMeta {
@@ -27,6 +29,8 @@ export interface SermaoSpurgeonMeta {
   fonteUrl: string;
   /** Palavras do texto completo, quando já traduzido integralmente. */
   completoPalavras?: number;
+  /** Arte própria do sermão, quando houver; senão, a do autor. */
+  arteId?: string;
 }
 
 export interface SermaoSpurgeonTexto {
@@ -137,6 +141,23 @@ export const SERMOES_SPURGEON: SermaoSpurgeonMeta[] = [
     fonteUrl: 'https://www.ccel.org/ccel/spurgeon/sermons22.lii.html',
     completoPalavras: 6691,
   },
+  {
+    id: 'spurgeon-coroa-de-espinhos',
+    tituloPt: 'A Coroa de Espinhos',
+    tituloOriginal: 'The Crown of Thorns',
+    numero: 1168,
+    pregadoEm: '12 de abril de 1874, no Metropolitan Tabernacle',
+    referencia: 'Mateus 27:29',
+    tema: 'Paixão de Cristo e humilhação do Rei',
+    resumoPt:
+      'Sobre Mateus 27:29, Spurgeon contempla Cristo coroado de espinhos: espetáculo doloroso, advertência contra coroá-Lo de novo, resistência triunfante, remédio para orgulho e ansiedade, coroação mística e estímulo ao amor e ao arrependimento.',
+    palavras: 431,
+    testamento: 'Novo Testamento',
+    supportRefs: ['Mateus 27:29', 'Isaías 53:3', 'Isaías 53:5', 'Mateus 27:54'],
+    fonteUrl: 'https://www.ccel.org/ccel/spurgeon/sermons20.xix.html',
+    completoPalavras: 6888,
+    arteId: 'sermoes:spurgeon-coroa-de-espinhos',
+  },
 ];
 
 const CARREGADORES: Record<
@@ -152,6 +173,8 @@ const CARREGADORES: Record<
   'spurgeon-recepcao-prodigo': () => import('./sermoes/spurgeon-recepcao-prodigo'),
   'spurgeon-descanso-cansados': () =>
     import('./sermoes/spurgeon-descanso-cansados'),
+  'spurgeon-coroa-de-espinhos': () =>
+    import('./sermoes/spurgeon-coroa-de-espinhos'),
 };
 
 export async function carregarTextoSermao(

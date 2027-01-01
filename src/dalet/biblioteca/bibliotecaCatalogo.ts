@@ -201,7 +201,7 @@ function montarCatalogo(fontes: BibliotecaFontes): BibliotecaItem[] {
         ? 'Resumo e texto completo em tradução por IA do original em domínio público · não revisada'
         : 'Tradução/resumo por IA · não revisado',
       minutos: Math.max(1, Math.round(sermao.palavras / 180)),
-      arteId: 'autor:Charles H. Spurgeon',
+      arteId: sermao.arteId ?? 'autor:Charles H. Spurgeon',
       variacao: variacaoDe(sermao.id),
       busca: normalizarBusca(
         `${sermao.tituloPt} ${sermao.tituloOriginal} Charles H. Spurgeon sermao sermoes de spurgeon ${sermao.tema} ${sermao.referencia} ${sermao.supportRefs.join(' ')}`,

@@ -106,17 +106,17 @@ for (const nota of NOTAS_MACKINTOSH) {
 }
 
 // Spurgeon: vizinha com o mesmo desenho preguiçoso.
-afirmar(SERMOES_SPURGEON.length === 6, 'Spurgeon tem 6 sermões');
+afirmar(SERMOES_SPURGEON.length === 7, 'Spurgeon tem 7 sermões');
 for (const sermao of SERMOES_SPURGEON) {
   const texto = await carregarTextoSermao(sermao.id);
   afirmar(Boolean(texto) && (texto?.partes.length ?? 0) >= 3, `texto monta: ${sermao.id}`);
 }
-// Spurgeon completo (24 dez 2026): os 6 sermões da prateleira têm
-// texto integral traduzido; "Luz" reaproveita a Pregação e os
-// outros cinco moram em sermoes-completos/.
+// Spurgeon completo: os 7 sermões da prateleira têm texto
+// integral traduzido; "Luz" reaproveita a Pregação e os outros
+// seis moram em sermoes-completos/.
 afirmar(
   SERMOES_SPURGEON.every((s) => (s.completoPalavras ?? 0) > 6000),
-  'os 6 sermões de Spurgeon têm texto completo',
+  'os 7 sermões de Spurgeon têm texto completo',
 );
 for (const arquivo of [
   'spurgeonSenhorMeuPastor',
@@ -124,6 +124,7 @@ for (const arquivo of [
   'spurgeonNenhumaCondenacao',
   'spurgeonRecepcaoProdigo',
   'spurgeonDescansoCansados',
+  'spurgeonCoroaDeEspinhos',
 ]) {
   const fonte = readFileSync(
     new URL(

@@ -134,6 +134,11 @@ export const BIBLIOTECA_ARTES: Record<string, BibliotecaArte> = {
     'John Wesley com a Bíblia na mão',
     20,
   ),
+  'sermao-coroa-de-espinhos': gerada(
+    'sermao-coroa-de-espinhos',
+    'A coroa de espinhos sobre pano escuro, à luz dourada',
+    50,
+  ),
   'autor-charles-spurgeon': autorGerado(
     'autor-charles-spurgeon',
     'Charles H. Spurgeon pregando no Metropolitan Tabernacle',
@@ -369,6 +374,7 @@ export const ARTE_POR_CHAVE: Record<string, string> = {
   'colecao:povos': 'povos-e-mundos',
   // Banner de autor conhecido: a arte gerada do próprio autor.
   'colecao:sermoes': 'autor-charles-spurgeon',
+  'sermoes:spurgeon-coroa-de-espinhos': 'sermao-coroa-de-espinhos',
   'colecao:mackintosh': 'autor-c-h-mackintosh',
   'livros:gen': 'livro-gen',
   'livros:exo': 'livro-exo',
