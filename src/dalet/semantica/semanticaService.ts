@@ -7,8 +7,9 @@
  *
  * Módulo isolado: só fala com o core por contrato — verbete pelo dono
  * único do Strong (`core/strongService.ts`), amostra de ocorrências
- * pelo portal de dados (`core/dataPortal.ts`, mesma RPC da
- * concordância) e tipos em `core/semanticaContrato.ts`. Não importa
+ * pelos arquivos do interlinear (`core/buscaInterlinear.ts`),
+ * referências cruzadas pelo portal de dados e tipos em
+ * `core/semanticaContrato.ts`. Não importa
  * Leitor, busca nem outra ferramenta; quem hospeda a aba compõe.
  *
  * Como o sentido nasce, sem IA e sem custo novo: procura a palavra
@@ -23,6 +24,7 @@ import {
   dataPortal,
   type DataPortal,
 } from '../core/dataPortal';
+import { ocorrenciasStrongComTexto } from '../core/buscaInterlinear';
 import {
   parseStrongCode,
   strongService,
@@ -123,14 +125,6 @@ function forcaDoSentido(entry: StrongLexicalEntry, termo: string): number {
   return forca;
 }
 
-interface LinhaAmostra {
-  book_id?: string;
-  book_name?: string;
-  chapter?: number;
-  verse?: number;
-  verse_text?: string;
-}
-
 export interface SemanticaDeps {
   strong?: StrongService;
   portal?: DataPortal;
@@ -140,42 +134,34 @@ export function createSemanticaService(deps: SemanticaDeps = {}) {
   const strong = deps.strong ?? strongService;
   const portal = deps.portal ?? dataPortal;
 
-  /** Amostra de ocorrências do código, pela mesma RPC da concordância. */
+  /**
+   * Amostra de ocorrências do código: arquivos do interlinear +
+   * texto ARC em lote, sem a tabela do Supabase.
+   */
   async function amostra(
     code: string,
     signal?: AbortSignal,
   ): Promise<OcorrenciaSentido[]> {
-    const resultado = await portal.rpc<LinhaAmostra[]>(
-      'dalet_concordance_search',
-      {
-        p_term: null,
-        p_match_mode: 'phrase',
-        p_testament: null,
-        p_book_id: null,
-        p_chapter: null,
-        p_verse: null,
-        p_original_script: null,
-        p_strong_filter: code,
-        p_sort_by: 'book_order',
-        p_limit: AMOSTRA_POR_SENTIDO,
-        p_offset: 0,
-      },
-      { signal },
-    );
-    if (resultado.status !== 'ok' || !Array.isArray(resultado.data)) {
+    try {
+      const pagina = await ocorrenciasStrongComTexto(
+        code,
+        {},
+        AMOSTRA_POR_SENTIDO,
+        0,
+        signal,
+      );
+      return pagina.items.map((item) => ({
+        bookId: item.bookId,
+        bookName: item.bookName,
+        chapter: item.chapter,
+        verse: item.verse,
+        text: item.verseText,
+      }));
+    } catch {
       // Amostra é conferência, não o sentido: se ela falhar, o cartão
       // continua com contagem e botão de ocorrências, sem inventar texto.
       return [];
     }
-    return resultado.data
-      .filter((linha) => linha.book_id && linha.chapter && linha.verse)
-      .map((linha) => ({
-        bookId: linha.book_id ?? '',
-        bookName: linha.book_name ?? '',
-        chapter: linha.chapter ?? 1,
-        verse: linha.verse ?? 1,
-        text: linha.verse_text ?? '',
-      }));
   }
 
   async function montarSentido(

@@ -10,8 +10,9 @@ import { carregarDadosServidor } from './dadosServidor';
  * e sha256 ao lado) e a Vercel entrega só o livro acionado, com
  * cache no aparelho pelo carregador de dados do core. A tabela NÃO
  * foi apagada nesta etapa: exclusão só depois de provado no ar e
- * com aprovação própria (a Pesquisa Avançada ainda usa RPCs do
- * Supabase sobre a tabela — etapa separada).
+ * com aprovação própria. A Pesquisa Avançada saiu das RPCs sobre a
+ * tabela em etapa separada (core/buscaInterlinear.ts + função do
+ * servidor sobre o índice busca-at/nt-v1.json).
  *
  * Token compacto (formato v1):
  * [ordem, original, translitIdx, pronunciaIdx, strong, lexicoIdx,

@@ -1,4 +1,5 @@
 import { dataPortal, dataResultHttpStatus } from '../core/dataPortal';
+import { ocorrenciasStrongComTexto } from '../core/buscaInterlinear';
 import { ConcordanceQueryCache } from './cache';
 import type {
   ConcordanceDataProvider,
@@ -28,7 +29,8 @@ interface RawSupabaseConcordanceRow {
 }
 
 /**
- * Provedor paginado e indexado para Supabase (RPC `dalet_concordance_search`).
+ * Provedor paginado e indexado: texto pela RPC `dalet_concordance_search`
+ * (verses) e filtro Strong pelos arquivos do interlinear.
  * Nunca carrega todos os versículos de uma só vez: utiliza paginação estrita e cache LRU.
  * Quando não há banco conectado, retorna `not_connected` sem simular resultados.
  */
@@ -65,6 +67,77 @@ export function createSupabaseConcordanceProvider(): ConcordanceDataProvider {
 
       const offset = (Math.max(1, query.page) - 1) * query.pageSize;
 
+      // Filtro Strong: ocorrências dos arquivos do interlinear +
+      // texto ARC em lote, sem a tabela do Supabase. O termo
+      // textual é ignorado neste modo, como na RPC antiga.
+      if (query.strongFilter.trim()) {
+        try {
+          const codigo = query.strongFilter.trim().toUpperCase();
+          const pagina = await ocorrenciasStrongComTexto(
+            codigo,
+            {
+              testament: query.testament === 'ALL' ? null : query.testament,
+              bookId: query.bookId === 'ALL' ? null : query.bookId,
+              chapter: query.chapter,
+              verse: query.verse,
+              originalScript:
+                query.originalScript === 'ALL' ? null : query.originalScript,
+              sortBy: query.sortBy,
+              comVizinhos: true,
+            },
+            query.pageSize,
+            offset,
+          );
+          const totalPages = Math.max(
+            1,
+            Math.ceil(pagina.totalCount / query.pageSize),
+          );
+          const response: ConcordanceQueryResponse = {
+            status: 'ready',
+            totalOccurrences: pagina.totalCount,
+            bookBreakdownCount: new Set(
+              pagina.items.map((item) => item.bookId),
+            ).size,
+            page: query.page,
+            pageSize: query.pageSize,
+            totalPages,
+            fromCache: false,
+            items: pagina.items.map((item) => ({
+              id: `${item.bookId}-${item.chapter}-${item.verse}-${item.tokenOrder}`,
+              bookId: item.bookId,
+              bookOrder: item.bookOrder,
+              bookName: item.bookName,
+              bookAbbr: item.bookAbbr,
+              testament: item.testament,
+              chapter: item.chapter,
+              verse: item.verse,
+              verseText: item.verseText,
+              previousContext: item.prevVerse,
+              nextContext: item.nextVerse,
+              strongCodes: [codigo],
+              originalWord: item.originalWord,
+              bookOccurrenceCount: item.bookOccurrenceCount,
+            })),
+            message: `${pagina.totalCount} ocorrências.`,
+          };
+          cache.set(query, response);
+          return response;
+        } catch {
+          return {
+            status: 'error',
+            totalOccurrences: 0,
+            bookBreakdownCount: 0,
+            page: query.page,
+            pageSize: query.pageSize,
+            totalPages: 0,
+            fromCache: false,
+            items: [],
+            message:
+              'Falha de conexão ao consultar a Concordância Bíblica.',
+          };
+        }
+      }
+
       try {
         const resultado = await dataPortal.rpc<RawSupabaseConcordanceRow[]>(
           'dalet_concordance_search',
@@ -77,7 +150,7 @@ export function createSupabaseConcordanceProvider(): ConcordanceDataProvider {
             p_verse: query.verse,
             p_original_script:
               query.originalScript === 'ALL' ? null : query.originalScript,
-            p_strong_filter: query.strongFilter.trim() || null,
+            p_strong_filter: null,
             p_sort_by: query.sortBy,
             p_limit: query.pageSize,
             p_offset: offset,

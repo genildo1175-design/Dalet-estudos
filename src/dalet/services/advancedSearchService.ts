@@ -1,5 +1,9 @@
 import type { BiblicalTestament } from '../core/biblicalBooks';
 import { dataPortal } from '../core/dataPortal';
+import {
+  buscarMorfologiaNoServidor,
+  ocorrenciasStrongComTexto,
+} from '../core/buscaInterlinear';
 import { parseBibleReference, splitBookPrefix } from './bibleReference';
 
 // O reconhecimento de referência mora no módulo leve bibleReference
@@ -195,7 +199,7 @@ interface ConcordanceRow {
   total_count?: number | null;
 }
 
-/** Item devolvido por dalet_morphology_search (contrato morphology). */
+/** Item devolvido pela busca de morfologia no servidor. */
 interface MorphologyItem {
   id?: string;
   reference?: string;
@@ -228,7 +232,6 @@ interface ConcordanceParams {
   chapter: number | null;
   verse: number | null;
   originalScript: string | null;
-  strongFilter: string | null;
   limit: number;
   offset: number;
 }
@@ -247,7 +250,8 @@ async function callConcordance(
       p_chapter: params.chapter,
       p_verse: params.verse,
       p_original_script: params.originalScript,
-      p_strong_filter: params.strongFilter,
+      // Filtro Strong nunca vai à RPC: mora nos arquivos do interlinear.
+      p_strong_filter: null,
       p_sort_by: 'book_order',
       p_limit: params.limit,
       p_offset: params.offset,
@@ -320,9 +324,10 @@ function emptyReadyResponse(
 
 /**
  * Ferramentas de raiz (hebraica/grega): a concordância textual não casa
- * palavra original — a RPC de morfologia resolve o termo (palavra,
- * transliteração ou lema) para ocorrências com Strong, e o texto do
- * versículo vem da tabela verses (ARC) numa única consulta em lote.
+ * palavra original — a busca no servidor (índice dos arquivos do
+ * interlinear) resolve o termo (palavra, transliteração ou lema) para
+ * ocorrências com Strong, e o texto do versículo vem da tabela
+ * verses (ARC) numa única consulta em lote.
  */
 async function searchByRoot(
   payload: AdvancedSearchQueryPayload,
@@ -333,23 +338,18 @@ async function searchByRoot(
   const limit = Math.min(Math.max(1, payload.pageSize), 100);
   const offset = (Math.max(1, payload.page) - 1) * limit;
 
-  const { data } = await dataPortal.rpcOrThrow<{
-    items?: MorphologyItem[];
-    total_count?: number;
-  }>(
-    'dalet_morphology_search',
-    {
-      p_term: query,
-      p_language: language,
-      p_pos: null,
-      p_limit: limit,
-      p_offset: offset,
-    },
-    { signal },
-  );
-  const morphItems = Array.isArray(data.items) ? data.items : [];
-  const totalCount =
-    typeof data.total_count === 'number' ? data.total_count : morphItems.length;
+  // Raiz no servidor: índice compacto dos arquivos do interlinear
+  // (api/busca-interlinear), sem a tabela do Supabase.
+  const resultado = await buscarMorfologiaNoServidor({
+    term: query,
+    language,
+    posFilter: 'ALL',
+    limit,
+    offset,
+    signal,
+  });
+  const morphItems: MorphologyItem[] = resultado.items;
+  const totalCount = resultado.totalCount;
 
   // Texto ARC dos versículos desta página, numa só consulta.
   const verseKeys = new Map<string, { book: string; chapter: number; verse: number }>();
@@ -421,15 +421,21 @@ async function searchByRoot(
 }
 
 /**
- * Pesquisa Avançada real via Supabase (RPC dalet_concordance_search e,
- * para raízes, dalet_morphology_search + verses). Não simula resultados:
+ * Pesquisa Avançada real: texto pela RPC de concordância (verses),
+ * número Strong pelos arquivos do interlinear e raízes pela busca
+ * no servidor sobre o índice. Não simula resultados:
  * sem base para um modo, retorna 0 itens com mensagem honesta.
  */
 export async function executeAdvancedSearch(
   payload: AdvancedSearchQueryPayload,
   signal?: AbortSignal,
 ): Promise<AdvancedSearchResponse> {
-  if (!dataPortal.isConfigured()) {
+  if (
+    !dataPortal.isConfigured() &&
+    payload.tool !== 'numero-strong' &&
+    payload.tool !== 'raiz-hebraica' &&
+    payload.tool !== 'raiz-grega'
+  ) {
     return {
       status: 'not_connected',
       provider: 'supabase',
@@ -541,20 +547,46 @@ export async function executeAdvancedSearch(
             `Código Strong inválido: "${query}". Use o formato H0001–H8674 ou G0001–G5624 (ex.: H1254, G3056).`,
           );
         }
-        const rows = await callConcordance({
-          ...baseParams,
-          term: '',
-          matchMode: 'phrase',
-          strongFilter: code,
-        }, signal);
-        return readyResponse(
-          payload,
-          rows,
+        // Ocorrências dos arquivos do interlinear + texto ARC em
+        // lote, sem a tabela do Supabase.
+        const pagina = await ocorrenciasStrongComTexto(
           code,
-          rows.length === 0
-            ? `Nenhuma ocorrência de ${code} no interlinear.`
-            : `${rows[0]?.total_count ?? rows.length} ocorrências de ${code} no interlinear.`,
+          {
+            testament: testament === 'AT' || testament === 'NT' ? testament : null,
+            bookId: filterBookId,
+            originalScript,
+          },
+          limit,
+          offset,
+          signal,
         );
+        return {
+          status: 'ready',
+          provider: 'supabase',
+          message:
+            pagina.totalCount === 0
+              ? `Nenhuma ocorrência de ${code} no interlinear.`
+              : `${pagina.totalCount} ocorrências de ${code} no interlinear.`,
+          payload,
+          items: pagina.items.map((item) => ({
+            id: `${item.bookId}-${item.chapter}-${item.verse}-${item.tokenOrder}`,
+            reference: `${item.bookName} ${item.chapter}:${item.verse}`,
+            bookName: item.bookName,
+            chapter: item.chapter,
+            verse: item.verse,
+            text: item.verseText,
+            highlightedTerm: item.originalWord || code,
+            originalLanguage: item.testament === 'AT' ? 'Hebraico' : 'Grego',
+            translationLabel: 'ARC',
+            strongCode: code,
+            isLayoutSpecimen: false,
+          })),
+          totalCount: pagina.totalCount,
+          totalPages:
+            pagina.totalCount === 0
+              ? 0
+              : Math.max(1, Math.ceil(pagina.totalCount / limit)),
+        };
       }
 
       case 'versiculo': {
@@ -572,7 +604,6 @@ export async function executeAdvancedSearch(
           bookId: ref.bookId,
           chapter: ref.chapter,
           verse: ref.verse,
-          strongFilter: null,
         }, signal);
         return readyResponse(
           payload,
@@ -592,7 +623,6 @@ export async function executeAdvancedSearch(
             term: '',
             matchMode: 'reference',
             bookId: split.bookId,
-            strongFilter: null,
           });
           return readyResponse(
             payload,
@@ -609,7 +639,6 @@ export async function executeAdvancedSearch(
           term,
           matchMode: filters.exactMatch ? 'exact_word' : 'phrase',
           bookId,
-          strongFilter: null,
         }, signal);
         return readyResponse(
           payload,
@@ -629,7 +658,6 @@ export async function executeAdvancedSearch(
             bookId: ref.bookId,
             chapter: ref.chapter,
             verse: ref.verse,
-            strongFilter: null,
           });
           return readyResponse(
             payload,
@@ -645,7 +673,6 @@ export async function executeAdvancedSearch(
             matchMode: filters.exactMatch ? 'exact_word' : 'phrase',
             bookId: ref.bookId,
             chapter: ref.chapter,
-            strongFilter: null,
           });
           return readyResponse(
             payload,
@@ -659,7 +686,6 @@ export async function executeAdvancedSearch(
           ...baseParams,
           term: query,
           matchMode: filters.exactMatch ? 'exact_word' : 'phrase',
-          strongFilter: null,
         }, signal);
         return readyResponse(
           payload,
@@ -680,7 +706,6 @@ export async function executeAdvancedSearch(
           ...baseParams,
           term: query,
           matchMode: 'phrase',
-          strongFilter: null,
         }, signal);
         return readyResponse(
           payload,
@@ -696,7 +721,6 @@ export async function executeAdvancedSearch(
           ...baseParams,
           term: query,
           matchMode: filters.exactMatch ? 'exact_word' : 'phrase',
-          strongFilter: null,
         }, signal);
         return readyResponse(
           payload,
@@ -744,9 +768,10 @@ export interface ConcordanceOccurrencesPage {
 }
 
 /**
- * Ocorrências de uma palavra/expressão (ARC) ou de um código Strong
- * (interlinear, texto ARC) pela RPC dalet_concordance_search, em
- * ordem bíblica, com total exato e contagem por livro. É a peça da
+ * Ocorrências de uma palavra/expressão (ARC, pela RPC de
+ * concordância) ou de um código Strong (arquivos do interlinear +
+ * texto ARC), em ordem bíblica, com total exato e contagem por
+ * livro. É a peça da
  * lupa concordância do Leitor; a Pesquisa Avançada continua sendo a
  * investigação com filtros sobre o mesmo serviço.
  */
@@ -758,19 +783,42 @@ export async function searchConcordanceOccurrences(options: {
   offset: number;
   signal?: AbortSignal;
 }): Promise<ConcordanceOccurrencesPage> {
+  if (options.strongCode) {
+    // Código Strong: arquivos do interlinear + texto ARC em lote.
+    const pagina = await ocorrenciasStrongComTexto(
+      options.strongCode,
+      {},
+      options.limit,
+      options.offset,
+      options.signal,
+    );
+    return {
+      totalCount: pagina.totalCount,
+      items: pagina.items.map((item) => ({
+        id: `${item.bookId}-${item.chapter}-${item.verse}-${item.tokenOrder}`,
+        bookId: item.bookId,
+        bookName: item.bookName,
+        chapter: item.chapter,
+        verse: item.verse,
+        text: item.verseText,
+        bookCount: item.bookOccurrenceCount,
+        originalWord: item.originalWord,
+        strongCodes: [options.strongCode!],
+      })),
+    };
+  }
   if (!dataPortal.isConfigured()) {
     throw new Error('Texto bíblico indisponível no momento.');
   }
   const rows = await callConcordance(
     {
-      term: options.strongCode ? '' : options.term,
-      matchMode: options.strongCode ? 'phrase' : options.matchMode,
+      term: options.term,
+      matchMode: options.matchMode,
       testament: null,
       bookId: null,
       chapter: null,
       verse: null,
       originalScript: null,
-      strongFilter: options.strongCode ?? null,
       limit: Math.min(Math.max(1, options.limit), 100),
       offset: Math.max(0, options.offset),
     },

@@ -76,7 +76,8 @@
     "palavras-jesus": "tsx scripts/check-palavras-jesus.ts",
     "audio-backblaze": "tsx scripts/check-audio-backblaze.ts",
     "telao": "tsx scripts/check-telao.ts",
-    "interlinear-arquivos": "tsx scripts/check-interlinear-arquivos.ts"
+    "interlinear-arquivos": "tsx scripts/check-interlinear-arquivos.ts",
+    "pesquisa-servidor": "tsx scripts/check-pesquisa-servidor.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

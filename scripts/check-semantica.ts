@@ -6,9 +6,11 @@
  * Palavras de prova do desenho (coração, espírito, palavra, senhor)
  * com verbetes no formato real da RPC: o sentido só entra se a
  * definição em português traz a palavra inteira, a contagem é a da
- * base, a amostra vem da concordância do código e falha de consulta
- * nunca vira ausência.
+ * base, a amostra vem dos arquivos de ocorrências do interlinear
+ * (lidos do disco, sem rede) e falha de consulta nunca vira ausência.
  */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { createDataPortal } from '../src/dalet/core/dataPortal';
 import { createStrongService } from '../src/dalet/core/strongService';
 import {
@@ -24,6 +26,26 @@ function check(name: string, condition: boolean) {
 }
 
 const config = { url: 'https://exemplo.supabase.co', anonKey: 'anon-teste' };
+
+// Amostra de ocorrências: arquivos reais do interlinear, do disco.
+// O texto ARC (verses) não está configurado aqui, então a amostra
+// traz livro/capítulo/versículo reais com texto vazio.
+const fetchOriginal = globalThis.fetch;
+globalThis.fetch = (async (input: string | URL | Request) => {
+  const url = String(input);
+  const dados = url.match(/\/dados\/(interlinear\/ocorrencias-[^?]+)$/);
+  if (dados) {
+    const bruto = readFileSync(
+      path.join(process.cwd(), 'public', 'dados', dados[1]),
+      'utf8',
+    );
+    return new Response(bruto, {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+  return fetchOriginal(input as never);
+}) as typeof fetch;
 
 function jsonResponse(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), {
@@ -186,24 +208,11 @@ function portalFalso(
             item('pro', 'Provérbios', 4, 23, 'Pv 4:23', 42, 'Guarda o teu coração.'),
             item('jer', 'Jeremias', 17, 9, 'Jr 17:9', 35, 'Enganoso é o coração.'),
             // A própria origem não pode voltar como relacionada.
-            item('gen', 'Gênesis', 1, 1, 'Gn 1:1', 99, 'No princípio.'),
+            item('gen', 'Gênesis', 6, 5, 'Gn 6:5', 99, 'O coração do homem.'),
             item('eze', 'Ezequiel', 36, 26, 'Ez 36:26', 28, 'Dar-vos-ei um coração novo.'),
           ],
           total_count: 4,
         });
-      }
-      if (input.includes('/rpc/dalet_concordance_search')) {
-        const codigo = String(corpo.p_strong_filter ?? '');
-        return jsonResponse(200, [
-          {
-            book_id: 'gen',
-            book_name: 'Gênesis',
-            chapter: 1,
-            verse: 1,
-            verse_text: `Versículo de amostra de ${codigo}.`,
-            total_count: 51,
-          },
-        ]);
       }
       const rpc = Object.keys(LEXICO).find((nome) =>
         input.includes(`/rpc/${nome}`),
@@ -260,10 +269,11 @@ async function main() {
     if (resultado.status === 'ok') {
       const [primeiro] = resultado.pagina.sentidos;
       check(
-        'contagem é a da base e amostra vem da concordância do código',
+        'contagem é a da base e amostra vem dos arquivos do código',
         primeiro.totalOcorrencias === 593 &&
           primeiro.amostra[0]?.bookName === 'Gênesis' &&
-          primeiro.amostra[0]?.text.includes('H3820'),
+          primeiro.amostra[0]?.chapter === 6 &&
+          primeiro.amostra[0]?.verse === 5,
       );
       check(
         'selo honesto de agrupamento sem revisão',
@@ -309,7 +319,7 @@ async function main() {
         'relacionadas ordenadas por votos, sem a própria origem',
         relacionadas.map((r) => r.reference).join(',') ===
           'Pv 4:23,Jr 17:9,Ez 36:26' &&
-          relacionadas.every((r) => r.motivoRotulo.includes('referência cruzada de Gênesis 1:1')),
+          relacionadas.every((r) => r.motivoRotulo.includes('referência cruzada de Gênesis 6:5')),
       );
       check(
         'relacionada não entra na contagem da palavra e traz crédito CC BY',

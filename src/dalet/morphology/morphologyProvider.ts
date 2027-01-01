@@ -1,4 +1,4 @@
-import { dataPortal, dataResultHttpStatus } from '../core/dataPortal';
+import { buscarMorfologiaNoServidor } from '../core/buscaInterlinear';
 import { MorphologyQueryCache } from './cache';
 import type {
   MorphologicalAnalysisRecord,
@@ -665,8 +665,8 @@ function matchesToken(
 /**
  * Provedor independente de Análise Morfológica.
  * Nunca infere categorias gramaticais sem dados tagueados:
- * utiliza RPC paginada do Supabase quando conectada ou exibe somente tokens
- * demonstrativos com classificação OSHB/WLC e Robinson/MorphGNT explícita.
+ * busca paginada na função do servidor sobre o índice dos arquivos
+ * do interlinear (sem a tabela do Supabase).
  */
 export function createMorphologyProvider(): MorphologyDataProvider {
   const cache = new MorphologyQueryCache();
@@ -674,8 +674,11 @@ export function createMorphologyProvider(): MorphologyDataProvider {
   return {
     providerName: 'Análise Morfológica Dalet (OSHB / MorphGNT)',
 
+    // Nome do contrato mantido: a busca real agora é a função do
+    // servidor sobre o índice dos arquivos, sempre disponível na
+    // mesma origem — sem depender do Supabase.
     isSupabaseConfigured() {
-      return dataPortal.isConfigured();
+      return true;
     },
 
     async getInterlinearPassages(): Promise<MorphologyPassageSpecimen[]> {
@@ -688,43 +691,18 @@ export function createMorphologyProvider(): MorphologyDataProvider {
       const cached = cache.get(query);
       if (cached) return cached;
 
-      if (dataPortal.isConfigured()) {
+      {
         const offset = (Math.max(1, query.page) - 1) * query.pageSize;
         try {
-          const resultado = await dataPortal.rpc<{
-            items?: MorphologicalAnalysisRecord[];
-            total_count?: number;
-          }>('dalet_morphology_search', {
-            p_term: query.term.trim(),
-            p_language: query.language === 'ALL' ? null : query.language,
-            p_pos: query.posFilter === 'ALL' ? null : query.posFilter,
-            p_limit: query.pageSize,
-            p_offset: offset,
+          const resultado = await buscarMorfologiaNoServidor({
+            term: query.term.trim(),
+            language: query.language,
+            posFilter: query.posFilter,
+            limit: query.pageSize,
+            offset,
           });
-
-          if (resultado.status === 'error' && resultado.error.kind !== 'http') {
-            throw resultado.error;
-          }
-          if (resultado.status !== 'ok') {
-            return {
-              status: 'error',
-              supabaseConnected: true,
-              totalCount: 0,
-              page: query.page,
-              pageSize: query.pageSize,
-              totalPages: 0,
-              fromCache: false,
-              items: [],
-              notice: `Não foi possível consultar a morfologia agora.`,
-            };
-          }
-
-          const payload = resultado.data;
-          const items = Array.isArray(payload?.items) ? payload.items : [];
-          const totalCount =
-            typeof payload?.total_count === 'number'
-              ? payload.total_count
-              : items.length;
+          const items = resultado.items as MorphologicalAnalysisRecord[];
+          const totalCount = resultado.totalCount;
           const totalPages = Math.max(1, Math.ceil(totalCount / query.pageSize));
 
           const response: MorphologySearchResponse = {
