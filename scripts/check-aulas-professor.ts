@@ -1,20 +1,21 @@
-// Prova das 64 aulas: print sem cortes, voz IA por cena, controles só
+// Prova das 96 aulas, voz única da aula 1 em todas: print sem cortes, voz IA por cena, controles só
 // com símbolos, barra de controles rolando para os lados no celular,
 // só o índice ☰ para escolher a aula (sem balões de aulas no topo),
 // retorno sobre a animação ao sair da tela inteira ou restaurar da
 // direita, sem sumário duplicado, curso único substituindo o antigo.
 import { existsSync, readFileSync, statSync } from 'node:fs';
-const dados = JSON.parse(readFileSync('public/dados/cursos/professor-64-v1.json', 'utf8'));
+const dados = JSON.parse(readFileSync('public/dados/cursos/professor-96-v2.json', 'utf8'));
 const comp = readFileSync('src/dalet/idiomas/AulasProfessorSection.tsx', 'utf8');
 const cursos = readFileSync('src/dalet/idiomas/CursosIdiomasSection.tsx', 'utf8');
 let n = 0; const ok = (c: boolean, m: string) => { n++; if (!c) throw new Error(m); };
-ok(dados.aulas.length === 64, '64 aulas');
+ok(dados.aulas.length === 96, '96 aulas');
 for (const a of dados.aulas) {
   ok(a.scenes.length === 6, `${a.num} 6 cenas`);
   const palavras = a.scenes.reduce((t: number, s: { s: string }) => t + s.s.split(/\s+/).length, 0);
   ok(palavras >= 340 && palavras <= 420, `${a.lang} ${a.num} roteiro ~3min (${palavras})`);
   for (const s of a.scenes) {
     ok(typeof s.audio === 'string' && s.audio.startsWith('/audio/cursos/professor/') && s.audio.endsWith('.mp3.b64.txt'), 'áudio da cena');
+    ok(a.num === 'Aula 1' ? !s.audio.includes('-v2.') : s.audio.includes('-v2.'), `voz da aula 1 em ${a.lang} ${a.num}`);
     const f = 'public' + s.audio;
     ok(existsSync(f) && statSync(f).size > 10000, `arquivo de voz ${s.audio}`);
   }
@@ -43,7 +44,7 @@ ok(!comp.includes('drop-shadow'), 'sem sombra pesada na animação');
 ok(comp.includes('prefers-reduced-motion'), 'movimento reduzido respeitado');
 ok(cursos.includes('AulasProfessorSection') && !cursos.includes('carregarCurso') && !cursos.includes('hebraico-1-24'), 'curso único, antigo substituído');
 ok(comp.includes('dalet-curso-anotacoes-v1'), 'anotações do curso salvas');
-ok(comp.includes('professor-64-v1.json'), 'componente lê os dados das 64 aulas');
+ok(comp.includes('professor-96-v2.json'), 'componente lê os dados das 96 aulas');
 ok(!comp.includes('className="tabs"') && !comp.includes('.dalet-prof .tab{') && !comp.includes('repeat(8,minmax(0,1fr))'), 'sem balões/cards de aulas no topo');
 ok((comp.match(/indexbtn/g) ?? []).length >= 2 && comp.includes('onClick={() => choose(i)}'), 'só o índice escolhe a aula, clique abre direto');
 ok(comp.includes('voltarParaAnimacao') && comp.includes("scrollIntoView({ block: 'start', behavior: 'auto' })"), 'retorno rola até o começo da animação/aula');
@@ -52,7 +53,7 @@ ok(comp.includes('estavaEmTelaInteira') && comp.includes('if (estavaEmTelaInteir
 ok(comp.includes('alternarDiminuir') && comp.includes('if (restaurar) voltarParaAnimacao()') && comp.includes('onClick={alternarDiminuir}'), 'restaurar da direita volta sobre a animação');
 ok(!comp.includes('onClick={() => setDocked(!docked)}'), 'diminuir/restaurar passa pela correção de retorno');
 const titulos = dados.aulas.map((a: { lang: string; num: string }) => `${a.lang} ${a.num}`);
-ok(new Set(titulos).size === 64, 'sem aula duplicada');
+ok(new Set(titulos).size === 96, 'sem aula duplicada');
 console.log(`check-aulas-professor: ${n} verificações verdes`);
 
 ok(comp.includes('className="desk"') && comp.includes('daletDesk') && comp.includes('Professor sentado à mesa de professor'), 'professor sentado à mesa de professor');
