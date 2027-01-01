@@ -184,7 +184,7 @@ console.log('uma rolagem só e margem única conferidas.');
 import { readdirSync } from 'node:fs';
 // Adaptadores de redirecionamento (limpeza 1 jan 2027) não são
 // páginas: só levam a tela antiga salva à porta única.
-const EXCECOES = new Set(['LeituraBiblicaModule.tsx','AtlasBiblicoModule.tsx','CronologiaBiblicaModule.tsx','AnaliseMorfologicaModule.tsx','AnaliseSintaticaModule.tsx','HebraicoBiblicoModule.tsx','GregoBiblicoModule.tsx']);
+const EXCECOES = new Set(['LeituraBiblicaModule.tsx','AtlasBiblicoModule.tsx','CronologiaBiblicaModule.tsx','AnaliseMorfologicaModule.tsx','AnaliseSintaticaModule.tsx','HebraicoBiblicoModule.tsx','GregoBiblicoModule.tsx','ExegeseModule.tsx','ComparadorTraducoesModule.tsx','LaboratorioHermeneuticaModule.tsx','LexicoHebraicoModule.tsx','LexicoGregoModule.tsx','PesquisaAvancadaModule.tsx']);
 const modulos = readdirSync('src/dalet/modules').filter((f) => f.endsWith('Module.tsx'));
 const foraDoPadrao = modulos.filter((f) => {
   if (EXCECOES.has(f)) return false;
