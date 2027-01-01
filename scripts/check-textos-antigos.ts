@@ -64,11 +64,13 @@ const capsPtJasar = conferirPt('jasar', 'jasar-pt-v1.json', 'jasar-v1.json');
 afirmar(capsPtJasar.length === 91 && capsPtJasar.every((c: any, i: number) => c.capitulo === i + 1), 'jasar-pt capítulos 1–91');
 afirmar(capsPtJasar.reduce((s: number, c: any) => s + c.versiculos.length, 0) === 3910, 'jasar-pt 3910 versículos');
 
-// Pember (1 jan 2027): lotes 1–8, capítulos 1–16 em PT e EN,
+// Pember (1 jan 2027): lotes 1–9, capítulos 1–16 e apêndices
+// A–C (17–19 nos dados) em PT e EN,
 // tradução nossa do original de 1889 em domínio público.
 const capsPtPember = conferirPt('pember', 'pember-pt-v1.json', 'pember-v1.json');
-afirmar(JSON.stringify(capsPtPember.map((c: any) => c.capitulo)) === '[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]', 'pember-pt capítulos 1–16');
-afirmar(capsPtPember.reduce((s: number, c: any) => s + c.versiculos.length, 0) === 1543, 'pember-pt 1543 parágrafos');
+afirmar(JSON.stringify(capsPtPember.map((c: any) => c.capitulo)) === '[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]', 'pember-pt capítulos 1–16 e apêndices A–C');
+afirmar(capsPtPember.reduce((s: number, c: any) => s + c.versiculos.length, 0) === 1578, 'pember-pt 1578 parágrafos');
+afirmar(JSON.stringify(capsPtPember.slice(16).map((c: any) => [c.capitulo, c.subtitulo, c.versiculos.length])) === JSON.stringify([[17, 'Apêndice A', 12], [18, 'Apêndice B', 21], [19, 'Apêndice C', 2]]), 'pember apêndices A–C');
 for (const trecho of [
   "id: 'pember'", "titulo: 'As Eras Mais Primitivas da Terra'",
   'pember-v1.json', 'pember-pt-v1.json', 'textos-antigos-pember-v3.svg',
@@ -78,7 +80,9 @@ for (const trecho of [
   'CapaPemberCard', "l.id === 'pember'", "meta.id === 'pember'",
   'relative block aspect-[16/9]', 'absolute inset-0 h-full w-full object-cover',
   '<CapaPemberCard arredondada />',
-  'Estudo clássico · interpretação do autor', 'capitulosDisponiveis: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]',
+  'Estudo clássico · interpretação do autor', 'capitulosDisponiveis: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]',
+  '16 capítulos e apêndices A–C', 'Capítulos 1 a 16 e apêndices A–C aqui',
+  'Toque no capítulo (1–16) ou no apêndice (A–C) para abrir',
   // Selos honestos e ligação com os dados do servidor.
   'Fora do cânon', 'obra medieval, Veneza 1625', 'carregarDadosServidor',
   'enoque-v1.json', 'jasar-v1.json', 'enoque-pt-v1.json', 'jasar-pt-v1.json',

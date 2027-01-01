@@ -178,23 +178,25 @@ const LIVROS = [
     // Pember (pedido de Genildo, 1 jan 2027): estudo clássico
     // de Gênesis 1–6, tradução nossa do original em domínio
     // público; a tradução brasileira publicada é protegida e
-    // não foi consultada. Lotes 1–8: capítulos 1 a 16.
+    // não foi consultada. Lotes 1–9: capítulos 1 a 16 e
+    // apêndices A–C (guardados como 17–19 nos dados, mas
+    // mostrados como A, B e C no seletor).
     id: 'pember',
     obra: null,
     titulo: 'As Eras Mais Primitivas da Terra',
     arquivo: 'pember-v1.json',
     arquivoPt: 'pember-pt-v1.json',
     capa: capaPember,
-    capitulos: 16,
+    capitulos: 19,
     fonteEn: 'G. H. Pember, 1889',
     resumo:
       'G. H. Pember estuda Gênesis 1–6: a criação, o intervalo, a queda e os dias de Noé, e a ligação com o espiritualismo e a teosofia do seu tempo.',
     selo: 'Estudo clássico · interpretação do autor · G. H. Pember, 1889, domínio público',
     seloLeitura: 'estudo clássico · interpretação do autor',
-    capitulosDisponiveis: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] as readonly number[] | null,
+    capitulosDisponiveis: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] as readonly number[] | null,
     marcadorSecao: true,
     chamada:
-      'G. H. Pember — estudo clássico de Gênesis 1–6, interpretação do autor, em português e inglês. Capítulos 1 a 16 aqui, texto principal completo; os apêndices ainda não estão. Fonte: Earth’s Earliest Ages, 5ª edição, 1889, domínio público.',
+      'G. H. Pember — estudo clássico de Gênesis 1–6, interpretação do autor, em português e inglês. Capítulos 1 a 16 e apêndices A–C aqui. Fonte: Earth’s Earliest Ages, 5ª edição, 1889, domínio público.',
   },
 ] as const;
 
@@ -445,7 +447,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <span className="block space-y-2 p-5">
                   <span className="block break-words font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">{l.titulo}</span>
                   <span className="block break-words text-sm leading-6 text-[var(--dalet-ink)]">{l.resumo}</span>
-                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'História dos Hebreus I a XX · 256 capítulos' : l.id === 'guerra' ? 'Guerra Judaica I a VII · 110 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
+                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'História dos Hebreus I a XX · 256 capítulos' : l.id === 'guerra' ? 'Guerra Judaica I a VII · 110 capítulos' : l.id === 'pember' ? '16 capítulos e apêndices A–C' : `${l.capitulos} capítulos`} · {l.selo}</span>
                 </span>
               </button>
             ))}
@@ -548,15 +550,15 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <button type="button" onClick={() => setSeletorAberto(null)} aria-label="Fechar capítulos"
                   className="min-h-[48px] min-w-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] text-base font-semibold text-[var(--dalet-ink)]">✕</button>
               </div>
-              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">{meta.obra ? `${rotuloLivroVisivel(JOSEFO_LIVROS.find((l) => l.numero === livroJosefo))} · ` : ''}Toque no capítulo (1–{meta.capitulos}) para abrir{meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}</p>
+              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">{meta.obra ? `${rotuloLivroVisivel(JOSEFO_LIVROS.find((l) => l.numero === livroJosefo))} · ` : ''}{meta.id === 'pember' ? 'Toque no capítulo (1–16) ou no apêndice (A–C) para abrir' : `Toque no capítulo (1–${meta.capitulos}) para abrir${meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}`}</p>
               <nav aria-label="Capítulos" className="mt-3 grid max-h-[42dvh] min-h-0 grid-cols-5 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:max-h-[50dvh] sm:grid-cols-6">
                 {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
-                  <button key={n} type="button" aria-label={meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(n) ? `Capítulo ${n}, ainda não disponível` : `Capítulo ${n}`}
+                  <button key={n} type="button" aria-label={meta.id === 'pember' && n > 16 ? `Apêndice ${String.fromCharCode(64 + n - 16)}` : meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(n) ? `Capítulo ${n}, ainda não disponível` : `Capítulo ${n}`}
                     disabled={Boolean(meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(n))}
                     onClick={() => { setSeletorAberto(null); irCapitulo(n); }}
                     aria-current={n === capitulo ? 'page' : undefined}
                     className={`h-12 cursor-pointer rounded-md font-dalet-mono text-base font-medium disabled:cursor-default disabled:opacity-35 ${n === capitulo ? 'border border-[var(--dalet-olive-900)] bg-[var(--dalet-olive-900)] text-[var(--dalet-ivory)]' : 'border border-[var(--dalet-border)] bg-[var(--dalet-surface)] text-[var(--dalet-ink)]'}`}>
-                    {n}
+                    {meta.id === 'pember' && n > 16 ? String.fromCharCode(64 + n - 16) : n}
                   </button>
                 ))}
               </nav>
@@ -576,7 +578,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
             <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · {rotuloObraVisivel(JOSEFO_LIVROS.find((l) => l.numero === livroJosefo))}, {rotuloLivroVisivel(JOSEFO_LIVROS.find((l) => l.numero === livroJosefo)) || 'História dos Hebreus I'}</span>
           </div>
         )}
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.obra ? `${rotuloLivroVisivel(JOSEFO_LIVROS.find((l) => l.numero === livroJosefo))} · ` : ''}{meta.capitulos} capítulos</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dalet-gold-700)]">Textos antigos · {meta.obra ? `${rotuloLivroVisivel(JOSEFO_LIVROS.find((l) => l.numero === livroJosefo))} · ` : ''}{meta.id === 'pember' ? '16 capítulos e apêndices A–C' : `${meta.capitulos} capítulos`}</p>
         <h2 className="font-dalet-display break-words text-4xl font-semibold leading-tight text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
         <p className="break-words text-base leading-relaxed text-[var(--dalet-ink-muted)]">{meta.chamada}</p>
       </header>
@@ -584,7 +586,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
         {/* Sem título de capítulo repetido no texto: o capítulo
             aparece só no botão Capítulo, como Genildo pediu. */}
         <article ref={inicioCapituloRef} id="textos-antigos-inicio-capitulo" tabIndex={-1}
-          aria-label={`${meta.titulo}, capítulo ${capitulo}`}
+          aria-label={`${meta.titulo}, ${meta.id === 'pember' && capitulo > 16 ? `apêndice ${String.fromCharCode(64 + capitulo - 16)}` : `capítulo ${capitulo}`}`}
           className="dalet-biblioteca-imprimivel mx-auto w-full min-w-0 max-w-[760px] space-y-4 bg-[var(--dalet-ivory)] px-1 py-2 text-[var(--dalet-ink)] outline-none sm:px-2"
           style={{ fontSize: `${fontSizePx}px`, lineHeight: 1.75 }}>
           {cap?.subtitulo && (
