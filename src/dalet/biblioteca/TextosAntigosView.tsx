@@ -164,7 +164,7 @@ const LIVROS = [
     // Pember (pedido de Genildo, 1 jan 2027): estudo clássico
     // de Gênesis 1–6, tradução nossa do original em domínio
     // público; a tradução brasileira publicada é protegida e
-    // não foi consultada. Lotes 1–3: capítulos 1 a 6.
+    // não foi consultada. Lotes 1–4: capítulos 1 a 8.
     id: 'pember',
     obra: null,
     titulo: 'As Eras Mais Primitivas da Terra',
@@ -177,10 +177,10 @@ const LIVROS = [
       'G. H. Pember estuda Gênesis 1–6: a criação, o intervalo, a queda e os dias de Noé, e a ligação com o espiritualismo e a teosofia do seu tempo.',
     selo: 'Estudo clássico · interpretação do autor · G. H. Pember, 1889, domínio público',
     seloLeitura: 'estudo clássico · interpretação do autor',
-    capitulosDisponiveis: [1, 2, 3, 4, 5, 6] as readonly number[] | null,
+    capitulosDisponiveis: [1, 2, 3, 4, 5, 6, 7, 8] as readonly number[] | null,
     marcadorSecao: true,
     chamada:
-      'G. H. Pember — estudo clássico de Gênesis 1–6, interpretação do autor, em português e inglês. Capítulos 1 a 6 aqui; os demais ainda não estão. Fonte: Earth’s Earliest Ages, 5ª edição, 1889, domínio público.',
+      'G. H. Pember — estudo clássico de Gênesis 1–6, interpretação do autor, em português e inglês. Capítulos 1 a 8 aqui; os demais ainda não estão. Fonte: Earth’s Earliest Ages, 5ª edição, 1889, domínio público.',
   },
 ] as const;
 
