@@ -8,7 +8,7 @@
  * imagens da aplicação. Tema ainda sem imagem própria mostra
  * só o gradiente da casa, até a imagem dele entrar em lote
  * aprovado — nunca uma imagem estranha ao padrão.
- * A escolha do dia é determinística (dia do ano), igual para todos.
+ * A escolha do dia segue o dia do mês (01 = primeiro tema), igual para todos.
  */
 import imgPerdao from '../../assets/images/palavra-hoje/palavra-perdao-prodigo-v1.webp';
 import imgCansaco from '../../assets/images/palavra-hoje/palavra-cansaco-v1.webp';
@@ -90,7 +90,7 @@ export const DAILY_WORDS: DailyWordEntry[] = [
 ];
 
 export function dailyWordFor(date: Date): DailyWordEntry {
-  const start = new Date(date.getFullYear(), 0, 0);
-  const day = Math.floor((date.getTime() - start.getTime()) / 86400000);
-  return DAILY_WORDS[day % DAILY_WORDS.length];
+  // Dia do mês = tema do dia (01 = primeiro tema ... 31 = último);
+  // mês curto usa até o último dia e o mês seguinte renova.
+  return DAILY_WORDS[Math.min(date.getDate(), DAILY_WORDS.length) - 1];
 }

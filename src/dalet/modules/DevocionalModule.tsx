@@ -22,6 +22,23 @@ import imgDia11 from '../../assets/images/devocional/dev-dia11-luto-v1.webp';
 import imgDia12 from '../../assets/images/devocional/dev-dia12-esperanca-v1.webp';
 import imgDia13 from '../../assets/images/devocional/dev-dia13-sabedoria-v1.webp';
 import imgDia14 from '../../assets/images/devocional/dev-dia14-coragem-v1.webp';
+import imgDia15 from '../../assets/images/devocional/dev-dia15-amor-v1.webp';
+import imgDia16 from '../../assets/images/devocional/dev-dia16-paz-v1.webp';
+import imgDia17 from '../../assets/images/devocional/dev-dia17-alegria-v1.webp';
+import imgDia18 from '../../assets/images/devocional/dev-dia18-humildade-v1.webp';
+import imgDia19 from '../../assets/images/devocional/dev-dia19-obediencia-v1.webp';
+import imgDia20 from '../../assets/images/devocional/dev-dia20-perseveranca-v1.webp';
+import imgDia21 from '../../assets/images/devocional/dev-dia21-santidade-v1.webp';
+import imgDia22 from '../../assets/images/devocional/dev-dia22-generosidade-v1.webp';
+import imgDia23 from '../../assets/images/devocional/dev-dia23-paciencia-v1.webp';
+import imgDia24 from '../../assets/images/devocional/dev-dia24-consolo-v1.webp';
+import imgDia25 from '../../assets/images/devocional/dev-dia25-direcao-v1.webp';
+import imgDia26 from '../../assets/images/devocional/dev-dia26-vitoria-v1.webp';
+import imgDia27 from '../../assets/images/devocional/dev-dia27-oracao-v1.webp';
+import imgDia28 from '../../assets/images/devocional/dev-dia28-justica-v1.webp';
+import imgDia29 from '../../assets/images/devocional/dev-dia29-recomeco-v1.webp';
+import imgDia30 from '../../assets/images/devocional/dev-dia30-eternidade-v1.webp';
+import imgDia31 from '../../assets/images/devocional/dev-dia31-vida-nova-v1.webp';
 
 /**
  * DALET | DEVOCIONAL — preparado localmente em 26 dez 2026,
@@ -501,6 +518,550 @@ const DIAS: Dia[] = [
     alt: 'Josué diante do rio Jordão ao amanhecer, rosto inteiro, povo ao fundo',
     legenda: 'Representação artística — diante do Jordão, forte e corajoso (Josué 1:9).',
   },
+{
+    id: 'dev-dia-15', numero: 15, tema: 'Amor', titulo: 'O amor que permanece',
+    chave: { rotulo: '1 Coríntios 13:13', livro: '1co', nome: '1 Coríntios', capitulo: 13, versiculo: 13 },
+    leitura: [
+      { rotulo: '1 Coríntios 13:4-8', livro: '1co', nome: '1 Coríntios', capitulo: 13, versiculo: 4 },
+      { rotulo: 'João 15:12-13', livro: 'joa', nome: 'João', capitulo: 15, versiculo: 12 },
+      { rotulo: '1 João 4:19-21', livro: '1jo', nome: '1 João', capitulo: 4, versiculo: 19 },
+    ],
+    reflexao: [
+      'Paulo não descreve o amor como sentimento que aparece e some, mas como caminho que se anda: o amor é paciente, é benigno, não busca os seus interesses, tudo sofre, tudo crê, tudo espera, tudo suporta. Repare que a lista é feita de verbos e atitudes, não de emoções. Amar, na Bíblia, é decisão diária de buscar o bem do outro, mesmo quando o sentimento está cansado.',
+      'Jesus deu a medida desse amor: «ninguém tem maior amor do que este, de dar alguém a sua vida pelos seus amigos». Nem sempre amar pede a vida inteira de uma vez; quase sempre pede pedaços dela — tempo, atenção, perdão, presença. Quem ama como Cristo entrega o que tem, sem fazer conta do retorno.',
+      'João lembra a ordem certa: «nós o amamos porque ele nos amou primeiro». O amor cristão não nasce do esforço de parecer bom; nasce de ter sido amado por Deus e transborda para o irmão que se vê. Fé e esperança são grandes, mas o amor é o maior, porque é o que permanece quando tudo o mais passar — é a própria natureza de Deus em nós. Hoje, ame alguém de forma concreta, sem esperar ser notado.',
+    ],
+    oracao: 'Senhor, obrigado porque tu me amaste primeiro. Ensina-me a amar com paciência e verdade, entregando tempo, atenção e perdão a quem está perto de mim. Que o teu amor permaneça em mim e transborde. Amém.',
+    aplicacao: [
+      'Faça hoje um bem concreto por alguém sem esperar retorno nem reconhecimento.',
+      'Exerça paciência com a pessoa que mais testa os seus limites, em vez de responder no impulso.',
+      'Diga a alguém da sua casa, em palavras claras, que você o ama.',
+    ],
+    estudo: {
+      original: '«Amor» em 1 Coríntios 13 é agápē (ἀγάπη), amor que se entrega pelo bem do outro, diferente de philía, a afeição entre amigos, e de éros, o desejo. «Paciente» é makrothyméō, ânimo longo: demorar a irar-se, como Deus é tardio em irar-se conosco.',
+      contexto: '1 Coríntios 13 está entre os capítulos 12 e 14, que tratam dos dons espirituais numa igreja orgulhosa dos próprios dons. Paulo mostra que dom sem amor é barulho: o capítulo do amor não é pausa romântica, é correção de uma comunidade dividida.',
+      perguntas: [
+        'Seu amor tem sido sentimento que oscila ou decisão que permanece?',
+        'Quem perto de você precisa receber um pedaço do seu tempo hoje?',
+        'Você ama a partir de ter sido amado por Deus, ou para tentar merecer amor?',
+      ],
+    },
+    imagem: imgDia15,
+    alt: 'Mãos abertas entregando pão a vizinhos à porta de casa de pedra, rostos inteiros em luz dourada',
+    legenda: 'Representação artística — o amor que se entrega em gestos concretos (João 15:13).',
+  },
+  {
+    id: 'dev-dia-16', numero: 16, tema: 'Paz', titulo: 'A paz que Jesus deixa',
+    chave: { rotulo: 'João 14:27', livro: 'joa', nome: 'João', capitulo: 14, versiculo: 27 },
+    leitura: [
+      { rotulo: 'João 14:27', livro: 'joa', nome: 'João', capitulo: 14, versiculo: 27 },
+      { rotulo: 'Isaías 26:3-4', livro: 'isa', nome: 'Isaías', capitulo: 26, versiculo: 3 },
+      { rotulo: 'Romanos 5:1', livro: 'rom', nome: 'Romanos', capitulo: 5, versiculo: 1 },
+    ],
+    reflexao: [
+      'Na noite em que seria preso, Jesus deixou uma herança aos discípulos: «deixo-vos a paz, a minha paz vos dou». Não é a paz que o mundo dá, que depende de tudo estar resolvido e some na primeira notícia ruim. É a paz dele, dada de dentro da tempestade, por quem sabia exatamente o que viria nas horas seguintes.',
+      'Isaías revela o segredo dessa paz: Deus conserva em paz aquele cuja mente está firme nele, porque confia. Paz não é mente vazia; é mente apoiada. Quem firma o pensamento em Deus não deixa de ver o problema, mas deixa de ser governado por ele. Confiar é o alicerce; a paz é a casa que se levanta sobre ele.',
+      'Paulo mostra a raiz mais profunda: justificados pela fé, temos paz com Deus. Antes de ser sensação no coração, paz é reconciliação — a guerra entre nós e Deus terminou na cruz. Quem fez as pazes com Deus pode atravessar dias difíceis sem guerra por dentro. Hoje, receba a paz como herança, não como prêmio: ela já foi deixada para você.',
+    ],
+    oracao: 'Senhor Jesus, eu recebo a paz que tu me deixaste. Firma a minha mente em ti, guarda o meu coração do medo e lembra-me que já tenho paz com Deus pela fé. Amém.',
+    aplicacao: [
+      'Quando o medo apertar hoje, repita em voz alta: «a minha paz vos dou».',
+      'Firme a mente em Deus relendo Isaías 26:3 antes de reler as notícias.',
+      'Faça as pazes com alguém, se houver uma guerra aberta que depende de você.',
+    ],
+    estudo: {
+      original: '«Paz» em João 14:27 é eirḗnē (εἰρήνη), tradução do hebraico šālôm (שָׁלוֹם), que é mais que ausência de guerra: é inteireza, bem-estar completo, vida no lugar certo. «Não se turbe» é tarássō, agitar como água mexida: Jesus manda o coração não se deixar agitar.',
+      contexto: 'João 14 faz parte do discurso de despedida, na última noite antes da cruz. Jesus promete o Espírito Santo e deixa a paz a discípulos que, em poucas horas, veriam o Mestre preso. A paz é dada antes da prova, para sustentar durante a prova.',
+      perguntas: [
+        'Sua paz depende das circunstâncias ou da promessa de Jesus?',
+        'Onde a sua mente precisa ficar firme em Deus hoje?',
+        'Há alguma guerra aberta que você pode encerrar fazendo as pazes?',
+      ],
+    },
+    imagem: imgDia16,
+    alt: 'Lago sereno ao amanhecer com oliveiras na margem e luz dourada sobre águas calmas',
+    legenda: 'Representação artística — a paz que Jesus deixa, firme como águas calmas (João 14:27).',
+  },
+  {
+    id: 'dev-dia-17', numero: 17, tema: 'Alegria', titulo: 'Plenitude de alegria na presença dele',
+    chave: { rotulo: 'Salmo 16:11', livro: 'sal', nome: 'Salmos', capitulo: 16, versiculo: 11 },
+    leitura: [
+      { rotulo: 'Salmo 16:8-11', livro: 'sal', nome: 'Salmos', capitulo: 16, versiculo: 8 },
+      { rotulo: 'Neemias 8:10', livro: 'nee', nome: 'Neemias', capitulo: 8, versiculo: 10 },
+      { rotulo: 'Lucas 2:10-11', livro: 'luc', nome: 'Lucas', capitulo: 2, versiculo: 10 },
+    ],
+    reflexao: [
+      'Davi localiza a alegria com precisão: «na tua presença há plenitude de alegria». Não é na ausência de problemas, nem na chegada do que se espera, mas na presença de Deus. Alegria bíblica não é euforia que precisa de motivo novo a cada dia; é o fruto de estar perto de quem não muda.',
+      'Quando o povo ouviu a Lei lida depois do exílio, chorou ao perceber o quanto tinha se afastado. Neemias não mandou fingir: mandou comer, beber, repartir com quem não tinha nada — «porque a alegria do Senhor é a vossa força». Repare: a alegria virou força e virou generosidade. Alegria de Deus não se guarda; reparte-se à mesa.',
+      'O anjo anunciou aos pastores «grande alegria» não por causa de uma melhora nas circunstâncias deles, mas porque nasceu o Salvador. A maior alegria do evangelho tem nome e rosto. Hoje, mesmo que o dia seja comum ou difícil, volte à presença: cante, agradeça, reparta algo com alguém. A alegria que vem de Deus sustenta por dentro e transborda por fora.',
+    ],
+    oracao: 'Senhor, na tua presença há plenitude de alegria. Enche o meu coração hoje, faze da tua alegria a minha força e ensina-me a repartir com quem não tem. Amém.',
+    aplicacao: [
+      'Cante ou ouça hoje um louvor de alegria, de propósito, não por acaso.',
+      'Reparta comida, tempo ou ajuda com alguém que não pode retribuir.',
+      'Agradeça a Deus em voz alta pelo Salvador, pelo nome do que ele fez por você.',
+    ],
+    estudo: {
+      original: '«Alegria» no Salmo 16:11 é śimḥâ (שִׂמְחָה), alegria que se expressa, que aparece no rosto e na festa. No Novo Testamento, chará (χαρά) vem da mesma raiz de cháris, graça: alegria é o eco da graça recebida.',
+      contexto: 'Neemias 8 descreve a leitura pública da Lei diante do povo que voltara do exílio. O choro da convicção veio primeiro; a festa da alegria veio depois, por ordem dos líderes, com porções enviadas aos pobres. Arrependimento verdadeiro termina em mesa farta e partilha.',
+      perguntas: [
+        'Sua alegria depende do cenário ou da presença de Deus?',
+        'Com quem você pode repartir hoje a alegria que recebeu?',
+        'Você tem tratado a alegria do Senhor como força ou como enfeite?',
+      ],
+    },
+    imagem: imgDia17,
+    alt: 'Família repartindo pão e frutas à mesa em festa simples, rostos inteiros sorrindo em luz dourada',
+    legenda: 'Representação artística — a alegria do Senhor repartida à mesa (Neemias 8:10).',
+  },
+  {
+    id: 'dev-dia-18', numero: 18, tema: 'Humildade', titulo: 'Humilhai-vos debaixo da mão de Deus',
+    chave: { rotulo: '1 Pedro 5:6', livro: '1pe', nome: '1 Pedro', capitulo: 5, versiculo: 6 },
+    leitura: [
+      { rotulo: '1 Pedro 5:5-6', livro: '1pe', nome: '1 Pedro', capitulo: 5, versiculo: 5 },
+      { rotulo: 'Provérbios 22:4', livro: 'pro', nome: 'Provérbios', capitulo: 22, versiculo: 4 },
+      { rotulo: 'Filipenses 2:5-8', livro: 'fil', nome: 'Filipenses', capitulo: 2, versiculo: 5 },
+    ],
+    reflexao: [
+      'Pedro escreve a igrejas sob pressão e manda vestir a humildade como roupa de trabalho: «revesti-vos de humildade uns para com os outros, porque Deus resiste aos soberbos, mas dá graça aos humildes». Humildade não é pensar mal de si mesmo; é parar de pensar em si o tempo todo, e deixar Deus ser Deus.',
+      'O maior exemplo é Cristo: sendo Deus, esvaziou-se, tomou forma de servo e humilhou-se até a morte de cruz. Quem segue esse Mestre não precisa vencer todas as discussões nem aparecer em todas as fotos. A humildade de Jesus não o diminuiu: foi o caminho pelo qual Deus o exaltou soberanamente.',
+      'Provérbios liga humildade e temor do Senhor a riquezas, honra e vida — não como fórmula de prosperidade, mas como ordem da criação: quem se curva diante de Deus não precisa se curvar diante de ninguém mais. E Pedro promete: humilhai-vos debaixo da mão poderosa de Deus, para que ele vos exalte no tempo devido. O tempo da exaltação é dele; a parte nossa é a entrega de hoje.',
+    ],
+    oracao: 'Senhor, eu me humilho debaixo da tua mão poderosa. Tira de mim o orgulho que resiste à tua graça e reveste-me da humildade de Cristo, servo de todos. Exalta-me só no teu tempo. Amém.',
+    aplicacao: [
+      'Sirva hoje alguém sem ser visto e sem contar depois.',
+      'Ouça uma correção sem se defender de imediato; pese-a diante de Deus.',
+      'Reconheça em oração uma área em que o orgulho tem governado você.',
+    ],
+    estudo: {
+      original: '«Humilhai-vos» é tapeinóō (ταπεινόω), baixar-se, fazer-se pequeno. «Revesti-vos» em 1 Pedro 5:5 é enkomboómai, amarrar o avental do servo: humildade é roupa de quem serve. No hebraico, ʿānāw é o humilde que Deus ouve e defende.',
+      contexto: '1 Pedro 5 fala a presbíteros e jovens de igrejas perseguidas: a humildade mútua guarda a comunidade quando a pressão de fora aperta. Filipenses 2 traz o hino de Cristo servo como modelo para uma igreja tentada pela vanglória.',
+      perguntas: [
+        'Onde o orgulho tem resistido à graça de Deus na sua vida?',
+        'Você consegue servir sem ser notado?',
+        'Sua exaltação está nas mãos de Deus ou nas suas próprias manobras?',
+      ],
+    },
+    imagem: imgDia18,
+    alt: 'Servo antigo amarrando avental e lavando os pés de viajante, rostos inteiros em luz suave',
+    legenda: 'Representação artística — revestidos de humildade, como servos (1 Pedro 5:5).',
+  },
+  {
+    id: 'dev-dia-19', numero: 19, tema: 'Obediência', titulo: 'Obedecer é melhor do que sacrificar',
+    chave: { rotulo: '1 Samuel 15:22', livro: '1sa', nome: '1 Samuel', capitulo: 15, versiculo: 22 },
+    leitura: [
+      { rotulo: '1 Samuel 15:22-23', livro: '1sa', nome: '1 Samuel', capitulo: 15, versiculo: 22 },
+      { rotulo: 'João 14:15', livro: 'joa', nome: 'João', capitulo: 14, versiculo: 15 },
+      { rotulo: 'Deuteronômio 28:1-2', livro: 'deu', nome: 'Deuteronômio', capitulo: 28, versiculo: 1 },
+    ],
+    reflexao: [
+      'Saul desobedeceu a Deus e tentou compensar com sacrifícios bonitos. Samuel desfez a troca: «eis que o obedecer é melhor do que o sacrificar». Deus não aceita religião como pagamento por desobediência conhecida. Ele quer o coração que ouve e faz, não a encenação que impressiona os outros.',
+      'Jesus ligou amor e obediência sem separar os dois: «se me amais, guardareis os meus mandamentos». Obedecer não é o preço para ser amado; é a prova de que o amor é real. Quem ama não pergunta quanto pode desobedecer sem perder Deus; pergunta como agradar a quem o salvou.',
+      'Deuteronômio promete que as bênçãos alcançam quem ouve diligentemente a voz do Senhor. Obediência não é fardo de escravo, é caminho de filho: cada mandamento de Deus guarda um bem que às vezes só aparece depois. Hoje, faça a coisa certa que você já sabe que deve fazer — sem adiar, sem negociar, sem enfeitar.',
+    ],
+    oracao: 'Senhor, eu quero obedecer de coração, não só parecer religioso. Dá-me ouvidos que ouvem e pés que fazem a tua vontade hoje, por amor a ti. Amém.',
+    aplicacao: [
+      'Cumpra hoje uma ordem clara de Deus que você vem adiando.',
+      'Antes de decidir, pergunte: isto agrada ao Senhor ou só me convém?',
+      'Confesse onde você trocou obediência por aparência religiosa.',
+    ],
+    estudo: {
+      original: '«Obedecer» em 1 Samuel 15:22 é šāmaʿ (שָׁמַע), ouvir — na Bíblia, ouvir de verdade e obedecer são o mesmo ato. No grego, hypakoḗ (ὑπακοή) é ouvir debaixo, escuta submissa: quem obedece primeiro escuta.',
+      contexto: 'Saul poupou o rei Agague e o melhor do gado contra a ordem expressa de Deus, e culpou o povo. Samuel anuncia que a rebelião é como o pecado de feitiçaria: trocar a voz de Deus pela própria vontade é idolatria disfarçada.',
+      perguntas: [
+        'Que ordem clara de Deus você tem adiado ou negociado?',
+        'Sua religião tem sido obediência ou compensação?',
+        'Seu amor por Jesus aparece nos mandamentos que você guarda?',
+      ],
+    },
+    imagem: imgDia19,
+    alt: 'Jovem pastor ouvindo atentamente ancião à porta da tenda, rostos inteiros ao entardecer',
+    legenda: 'Representação artística — ouvir e obedecer, melhor do que sacrificar (1 Samuel 15:22).',
+  },
+  {
+    id: 'dev-dia-20', numero: 20, tema: 'Perseverança', titulo: 'Corramos com perseverança',
+    chave: { rotulo: 'Hebreus 12:1', livro: 'heb', nome: 'Hebreus', capitulo: 12, versiculo: 1 },
+    leitura: [
+      { rotulo: 'Hebreus 12:1-3', livro: 'heb', nome: 'Hebreus', capitulo: 12, versiculo: 1 },
+      { rotulo: 'Tiago 1:12', livro: 'tia', nome: 'Tiago', capitulo: 1, versiculo: 12 },
+      { rotulo: 'Romanos 5:3-5', livro: 'rom', nome: 'Romanos', capitulo: 5, versiculo: 3 },
+    ],
+    reflexao: [
+      'A vida cristã é descrita como corrida longa, não como arrancada curta: «corramos com perseverança a carreira que nos está proposta». Perseverar não é nunca cansar; é não abandonar a pista. E o segredo está nos olhos: olhando firmemente para Jesus, autor e consumador da fé, que suportou a cruz sem desistir no meio.',
+      'Tiago chama de bem-aventurado o homem que suporta a provação, porque, aprovado, receberá a coroa da vida. Deus não desperdiça a prova: ela examina, purifica e aprova. O que hoje parece só peso, amanhã será testemunho de que a fé era verdadeira.',
+      'Paulo mostra a corrente completa: a tribulação produz perseverança, a perseverança produz experiência, e a experiência produz esperança que não decepciona. Nada se perde na mão de Deus. Hoje, não decida desistir no dia do cansaço: descanse, ore, olhe para Jesus e dê o próximo passo. Quem persevera até o fim verá a coroa.',
+    ],
+    oracao: 'Senhor Jesus, fixa os meus olhos em ti. Dá-me perseverança para não abandonar a carreira, força na provação e esperança que não decepciona. Eu continuo, porque tu continuaste por mim. Amém.',
+    aplicacao: [
+      'Não tome hoje nenhuma decisão de desistir; descanse e ore primeiro.',
+      'Releia Hebreus 12:1-3 e nomeie o peso que você precisa deixar de lado.',
+      'Encoraje alguém que está a ponto de desistir, com presença e palavra.',
+    ],
+    estudo: {
+      original: '«Perseverança» é hypomonḗ (ὑπομονή), permanecer debaixo do peso sem fugir: resistência ativa, não resignação. «Carreira» é agṓn, a luta dos jogos antigos, de onde vem «agonia»: correr bem custa esforço real.',
+      contexto: 'Hebreus 12 vem logo depois da galeria da fé do capítulo 11: os que creram antes são a nuvem de testemunhas ao redor da pista. Os leitores estavam cansados e tentados a voltar atrás; o remédio é olhar para Jesus, não para o próprio desempenho.',
+      perguntas: [
+        'Que peso você precisa deixar de lado para correr leve?',
+        'Seus olhos estão em Jesus ou no tamanho da provação?',
+        'Quem precisa do seu encorajamento para não desistir hoje?',
+      ],
+    },
+    imagem: imgDia20,
+    alt: 'Corredor antigo em caminho de pedra rumo à luz do amanhecer, rosto inteiro e passo firme',
+    legenda: 'Representação artística — a carreira corrida com perseverança, olhos em Jesus (Hebreus 12:1).',
+  },
+{
+    id: 'dev-dia-21', numero: 21, tema: 'Santidade', titulo: 'Sede santos, porque eu sou santo',
+    chave: { rotulo: '1 Pedro 1:16', livro: '1pe', nome: '1 Pedro', capitulo: 1, versiculo: 16 },
+    leitura: [
+      { rotulo: '1 Pedro 1:13-16', livro: '1pe', nome: '1 Pedro', capitulo: 1, versiculo: 13 },
+      { rotulo: 'Hebreus 12:14', livro: 'heb', nome: 'Hebreus', capitulo: 12, versiculo: 14 },
+      { rotulo: '2 Coríntios 7:1', livro: '2co', nome: '2 Coríntios', capitulo: 7, versiculo: 1 },
+    ],
+    reflexao: [
+      'A ordem «sede santos, porque eu sou santo» não nasce de uma lista de proibições, mas do caráter de Deus. Santidade, na Bíblia, é antes de tudo separação para Deus: pertencer a ele de um jeito que aparece nas escolhas, nas palavras e nos desejos. Pedro escreve a cristãos espalhados e pressionados pela cultura ao redor; a resposta não é se esconder do mundo, é viver nele com outra marca.',
+      'Pedro liga a santidade à esperança: «cingi os lombos do vosso entendimento» e não vos conformeis com os desejos de antes, quando vivíeis na ignorância. Quem foi alcançado pela graça não volta a negociar com o que o escravizava. Santidade não é perfeccionismo nem medo de errar; é direção de vida — cair, levantar, confessar e seguir, sem fazer as pazes com o pecado.',
+      'Hebreus manda seguir «a paz com todos e a santificação, sem a qual ninguém verá o Senhor». Repare no par: paz com as pessoas e santidade diante de Deus andam juntas; uma sem a outra vira ou dureza religiosa ou concessão sem limite. Paulo completa: purifiquemo-nos «de toda imundície da carne e do espírito, aperfeiçoando a santificação no temor de Deus». Hoje, entregue a Deus a área que você vem tratando como exceção — é exatamente ali que a santidade quer chegar.',
+    ],
+    oracao: 'Senhor santo, eu te pertenço. Purifica os meus pensamentos, palavras e desejos, e livra-me de fazer as pazes com o pecado. Que a minha vida mostre, com paz e verdade, a quem eu sirvo. Amém.',
+    aplicacao: [
+      'Nomeie diante de Deus a área «de exceção» que você vem poupando e entregue-a em oração.',
+      'Corte hoje um acesso concreto à tentação: um conteúdo, um caminho, uma conversa.',
+      'Faça um ato de paz com alguém, sem abrir mão da verdade.',
+    ],
+    estudo: {
+      original: '«Santo» é hágios (ἅγιος), separado, consagrado; no hebraico, qādôš (קָדוֹשׁ), o mesmo termo de Levítico 11:44, citado por Pedro. «Santificação» é hagiasmós, processo contínuo: Deus declara santo e vai tornando santo.',
+      contexto: '1 Pedro foi escrita a igrejas da Ásia Menor sob pressão e difamação. A santidade ali não é fuga da sociedade: é testemunho visível de gente que vive diferente sem deixar de fazer o bem a quem a persegue.',
+      perguntas: [
+        'Que área da sua vida você trata como exceção à santidade?',
+        'Sua busca de santidade tem produzido paz com as pessoas ou só dureza?',
+        'Que passo concreto de separação para Deus você dará hoje?',
+      ],
+    },
+    imagem: imgDia21,
+    alt: 'Vaso de barro com água limpa e ramo de oliveira em luz dourada sobre pedra',
+    legenda: 'Representação artística — sede santos, porque eu sou santo (1 Pedro 1:16).',
+  },
+  {
+    id: 'dev-dia-22', numero: 22, tema: 'Generosidade', titulo: 'Deus ama ao que dá com alegria',
+    chave: { rotulo: '2 Coríntios 9:7', livro: '2co', nome: '2 Coríntios', capitulo: 9, versiculo: 7 },
+    leitura: [
+      { rotulo: '2 Coríntios 9:6-11', livro: '2co', nome: '2 Coríntios', capitulo: 9, versiculo: 6 },
+      { rotulo: 'Provérbios 11:25', livro: 'pro', nome: 'Provérbios', capitulo: 11, versiculo: 25 },
+      { rotulo: 'Provérbios 19:17', livro: 'pro', nome: 'Provérbios', capitulo: 19, versiculo: 17 },
+    ],
+    reflexao: [
+      'Paulo não mede generosidade pelo tamanho da oferta, mas pelo coração de quem dá: «não com tristeza, nem por necessidade; porque Deus ama ao que dá com alegria». Dar por pressão gera ressentimento; dar com alegria gera liberdade. A generosidade cristã começa antes do bolso: começa na convicção de que tudo o que temos veio de Deus e continua sendo dele.',
+      'A imagem é agrícola: quem semeia pouco, colhe pouco; quem semeia com fartura, colhe com fartura. Semente guardada na mão não vira pão nem plantação — só envelhece. Provérbios diz o mesmo com outra figura: «a alma generosa prosperará, e aquele que atende também será atendido». Generosidade não empobrece; ela abre o circuito pelo qual Deus faz a provisão circular.',
+      'E há uma promessa escondida em Provérbios 19:17: quem se compadece do pobre «empresta ao Senhor», e ele paga o benefício. Deus se coloca como fiador do necessitado — nenhum gesto de bondade se perde. Generosidade também é tempo, atenção, perdão e presença, não só dinheiro. Hoje, semeie alguma coisa concreta na vida de alguém, com alegria e sem anunciar.',
+    ],
+    oracao: 'Senhor, tudo o que tenho veio de ti. Livra-me da mão fechada e do coração calculista; ensina-me a dar com alegria, a semear com fartura e a confiar que tu cuidas de mim. Amém.',
+    aplicacao: [
+      'Separe hoje uma oferta concreta para alguém necessitado, sem esperar sobrar.',
+      'Doe também tempo: uma visita, uma ligação, uma ajuda prática.',
+      'Dê em segredo, sem contar a ninguém, e agradeça a Deus pela alegria de dar.',
+    ],
+    estudo: {
+      original: '«Com alegria» é hilarós (ἱλαρός), alegre, de onde vem «hilário»: Deus ama o doador de rosto aberto. «Generosa» em Provérbios 11:25 traduz bênção que transborda; no hebraico, a alma que abençoa é a que se torna fonte para os outros.',
+      contexto: '2 Coríntios 8–9 trata da coleta para os cristãos pobres de Jerusalém. Paulo cita as igrejas da Macedônia, que deram além das posses no meio da pobreza: generosidade, ali, não esperou a riqueza chegar.',
+      perguntas: [
+        'Você dá com alegria, com tristeza ou só por obrigação?',
+        'Que semente está envelhecendo guardada na sua mão?',
+        'Quem é o necessitado a quem Deus quer alcançar através de você hoje?',
+      ],
+    },
+    imagem: imgDia22,
+    alt: 'Mãos abertas oferecendo pão e moedas de bronze em luz dourada, rosto inteiro',
+    legenda: 'Representação artística — Deus ama ao que dá com alegria (2 Coríntios 9:7).',
+  },
+  {
+    id: 'dev-dia-23', numero: 23, tema: 'Paciência', titulo: 'Espera no Senhor, tem bom ânimo',
+    chave: { rotulo: 'Salmo 27:14', livro: 'sal', nome: 'Salmos', capitulo: 27, versiculo: 14 },
+    leitura: [
+      { rotulo: 'Salmo 40:1-3', livro: 'sal', nome: 'Salmos', capitulo: 40, versiculo: 1 },
+      { rotulo: 'Tiago 5:7-8', livro: 'tia', nome: 'Tiago', capitulo: 5, versiculo: 7 },
+      { rotulo: 'Romanos 12:12', livro: 'rom', nome: 'Romanos', capitulo: 12, versiculo: 12 },
+    ],
+    reflexao: [
+      '«Esperei com paciência no Senhor, e ele se inclinou para mim e ouviu o meu clamor.» Davi não diz que esperou pouco; diz que esperou com paciência — e que Deus se inclinou. A espera bíblica não é passividade: é confiança ativa de quem sabe que o relógio de Deus não atrasa, embora quase nunca coincida com o nosso. O resultado da espera de Davi foi pés firmes sobre a rocha e um cântico novo na boca.',
+      'Tiago usa a figura do lavrador: ele espera o fruto precioso da terra, aguardando as chuvas, sem poder apressar nenhuma das duas. Há coisas na vida que só o tempo com Deus amadurece — caráter, reconciliação, resposta de oração. Arrancar a planta para conferir a raiz não acelera a colheita; mata a planta. Paciência é fé com calendário.',
+      'Paulo resume a postura: «alegres na esperança, pacientes na tribulação, perseverantes na oração». Repare que a paciência mora entre a esperança e a oração: quem espera em Deus não cruza os braços, dobra os joelhos. E o Salmo 27 fecha com ordem repetida, como quem prega para si mesmo: «espera no Senhor, anima-te, e ele fortalecerá o teu coração; espera, pois, no Senhor». Hoje, descanse o prazo nas mãos de Deus e continue orando.',
+    ],
+    oracao: 'Senhor, eu espero em ti com paciência. Fortalece o meu coração na demora, guarda-me da pressa que estraga e da desistência que mata a colheita. Inclina-te para mim e ouve o meu clamor. Amém.',
+    aplicacao: [
+      'Entregue a Deus, pelo nome, o prazo que você vem tentando controlar.',
+      'Continue hoje a oração que você pensou em abandonar por demora.',
+      'Não tome nenhuma decisão irreversível no impulso da impaciência.',
+    ],
+    estudo: {
+      original: '«Paciência» no Novo Testamento é makrothymía (μακροθυμία), ânimo longo, e hypomonḗ, permanecer debaixo do peso sem fugir. No Salmo 40:1, «esperei com paciência» reforça o verbo qāwāh: esperar amarrado a Deus como corda à âncora.',
+      contexto: 'Tiago 5 fala a cristãos explorados por ricos, tentados a resolver tudo na força. A paciência ali não é conformismo com a injustiça: é confiança de que o Juiz está às portas e de que a colheita vem.',
+      perguntas: [
+        'Que colheita você tem tentado apressar arrancando a planta?',
+        'Sua espera tem sido acompanhada de oração ou só de reclamação?',
+        'Que prazo você precisa descansar nas mãos de Deus hoje?',
+      ],
+    },
+    imagem: imgDia23,
+    alt: 'Lavrador antigo olhando campo verde ao amanhecer, rosto inteiro em luz dourada',
+    legenda: 'Representação artística — o lavrador que espera o fruto da terra (Tiago 5:7).',
+  },
+  {
+    id: 'dev-dia-24', numero: 24, tema: 'Consolo', titulo: 'O Deus de toda consolação',
+    chave: { rotulo: '2 Coríntios 1:3-4', livro: '2co', nome: '2 Coríntios', capitulo: 1, versiculo: 3 },
+    leitura: [
+      { rotulo: '2 Coríntios 1:3-7', livro: '2co', nome: '2 Coríntios', capitulo: 1, versiculo: 3 },
+      { rotulo: 'Isaías 40:1-2', livro: 'isa', nome: 'Isaías', capitulo: 40, versiculo: 1 },
+      { rotulo: 'Salmo 94:19', livro: 'sal', nome: 'Salmos', capitulo: 94, versiculo: 19 },
+    ],
+    reflexao: [
+      'Paulo chama Deus de «Pai das misericórdias e Deus de toda consolação». Não é consolo parcial nem de ocasião: é toda consolação, para toda tribulação. E o consolo de Deus tem destino: ele nos consola «para que também possamos consolar os que estiverem em alguma tribulação». Dor consolada por Deus vira instrumento; dor guardada sem consolo vira amargura.',
+      'Isaías 40 começa com a ordem repetida de Deus ao profeta: «consolai, consolai o meu povo». O povo estava no exílio, achando que a história tinha acabado; Deus manda falar ao coração de Jerusalém que o tempo de servidão terminou. Consolo bíblico não é frase bonita para encerrar o assunto: é palavra de Deus que reabre o futuro de quem só enxergava o fim.',
+      'O salmista confessa: «na multidão dos meus pensamentos dentro de mim, as tuas consolações recrearam a minha alma». Quando a mente vira multidão de vozes preocupadas, o consolo de Deus entra como voz maior. Jesus chamou o Espírito Santo de Consolador, aquele que fica ao lado. Hoje, receba esse consolo sem pressa — e depois procure alguém a quem passá-lo adiante, com presença antes de palavras.',
+    ],
+    oracao: 'Pai das misericórdias, consola o meu coração na tribulação. Fala ao meu interior como falaste a Jerusalém e faz de mim, depois, consolo para quem sofre ao meu lado. Amém.',
+    aplicacao: [
+      'Apresente a Deus a dor que você vem escondendo e receba o consolo dele em oração.',
+      'Releia Isaías 40:1-2 em voz alta, como palavra falada ao seu coração.',
+      'Console hoje alguém: presença, escuta e uma ajuda prática, sem sermão.',
+    ],
+    estudo: {
+      original: '«Consolação» é paráklēsis (παράκλησις), chamar para perto, encorajar; da mesma raiz de Parákletos, o Consolador. Em Isaías 40:1, «consolai» é naḥămû, do verbo nāḥam: consolar com mudança real de situação, não só com palavras.',
+      contexto: '2 Coríntios abre com Paulo contando tribulação tão grande que desesperou da própria vida. O consolo que ele oferece à igreja não é teoria: é o que ele mesmo recebeu quando achou que não sobreviveria.',
+      perguntas: [
+        'Que dor você tem guardado sem levar ao Deus de toda consolação?',
+        'O consolo que você já recebeu tem chegado a outras pessoas?',
+        'Quem precisa ouvir hoje, através de você: «consolai o meu povo»?',
+      ],
+    },
+    imagem: imgDia24,
+    alt: 'Mulher consolando outra com as mãos nos ombros, rostos inteiros em luz dourada',
+    legenda: 'Representação artística — consolados por Deus para consolar outros (2 Coríntios 1:4).',
+  },
+  {
+    id: 'dev-dia-25', numero: 25, tema: 'Direção', titulo: 'Instruir-te-ei e ensinar-te-ei o caminho',
+    chave: { rotulo: 'Salmo 32:8', livro: 'sal', nome: 'Salmos', capitulo: 32, versiculo: 8 },
+    leitura: [
+      { rotulo: 'Salmo 32:8-9', livro: 'sal', nome: 'Salmos', capitulo: 32, versiculo: 8 },
+      { rotulo: 'Provérbios 16:9', livro: 'pro', nome: 'Provérbios', capitulo: 16, versiculo: 9 },
+      { rotulo: 'Isaías 30:21', livro: 'isa', nome: 'Isaías', capitulo: 30, versiculo: 21 },
+    ],
+    reflexao: [
+      'Depois de confessar o pecado e receber perdão, Davi ouve a promessa: «instruir-te-ei e ensinar-te-ei o caminho que deves seguir; guiar-te-ei com os meus olhos». Direção de Deus não é prêmio para quem nunca errou: é cuidado de Pai para quem voltou. Quem anda perdoado anda guiado — os olhos de Deus sobre nós não são vigilância fria, são acompanhamento de quem conhece a estrada.',
+      'Provérbios equilibra planejamento e soberania: «o coração do homem traça o seu caminho, mas o Senhor lhe dirige os passos». Planejar não é falta de fé; é responsabilidade. Mas o plano é nosso, a direção final é dele — e Deus frequentemente dirige por desvios que só fazem sentido depois. Quem entende isso planeja com diligência e segura o plano com mão aberta.',
+      'Isaías promete uma voz atrás de nós dizendo: «este é o caminho, andai por ele», quando nos desviarmos para a direita ou para a esquerda. Deus não grita de longe; fala perto, a tempo de corrigir o passo. Direção vem pela Palavra, pela oração, por conselho sábio e por portas que se abrem ou se fecham. Hoje, antes de decidir, pergunte, ouça e só então ande — sem exigir o mapa inteiro para dar o primeiro passo.',
+    ],
+    oracao: 'Senhor, instrui-me e ensina-me o caminho que devo seguir. Guia-me com os teus olhos, corrige os meus desvios e dá-me ouvidos atentos à tua voz atrás de mim. Amém.',
+    aplicacao: [
+      'Apresente a Deus a decisão pendente e peça direção com prazo de oração, sem pressa.',
+      'Confira se o caminho desejado combina com a Palavra já revelada.',
+      'Ouça um conselho sábio antes de fechar a decisão.',
+    ],
+    estudo: {
+      original: '«Caminho» é dérek (דֶּרֶךְ), estrada e modo de vida ao mesmo tempo. «Guiar-te-ei com os meus olhos» usa ʿāṣâ ʿayin, aconselhar com o olhar posto sobre: direção pessoal e contínua, não só um sinal no começo.',
+      contexto: 'O Salmo 32 é o salmo do perdão depois do silêncio culpado de Davi. A promessa de direção vem logo após a confissão: Deus guia quem para de esconder, e o versículo seguinte avisa para não sermos como o cavalo que só obedece com freio.',
+      perguntas: [
+        'Você tem pedido direção ou só aprovação para o caminho já escolhido?',
+        'Que desvio recente pode ter sido a mão de Deus dirigindo os passos?',
+        'Sua decisão combina com a Palavra que Deus já revelou?',
+      ],
+    },
+    imagem: imgDia25,
+    alt: 'Vereda de pedra entre oliveiras com luz dourada no fim e peregrino de cajado',
+    legenda: 'Representação artística — este é o caminho, andai por ele (Isaías 30:21).',
+  },
+  {
+    id: 'dev-dia-26', numero: 26, tema: 'Vitória', titulo: 'Graças a Deus, que nos dá a vitória',
+    chave: { rotulo: '1 Coríntios 15:57', livro: '1co', nome: '1 Coríntios', capitulo: 15, versiculo: 57 },
+    leitura: [
+      { rotulo: '1 Coríntios 15:54-58', livro: '1co', nome: '1 Coríntios', capitulo: 15, versiculo: 54 },
+      { rotulo: 'Romanos 8:37', livro: 'rom', nome: 'Romanos', capitulo: 8, versiculo: 37 },
+      { rotulo: '1 João 5:4', livro: '1jo', nome: '1 João', capitulo: 5, versiculo: 4 },
+    ],
+    reflexao: [
+      'A maior vitória da Bíblia não foi conquistada num campo de batalha, mas num túmulo vazio: «graças a Deus, que nos dá a vitória por nosso Senhor Jesus Cristo». Repare no verbo: Deus dá a vitória; nós a recebemos. A morte foi tragada, o aguilhão foi quebrado — e quem crê em Cristo já vive do lado vencedor da história, mesmo quando o dia parece derrota.',
+      'Paulo vai além: «em todas estas coisas somos mais do que vencedores, por aquele que nos amou». Mais do que vencedores não é quem nunca sofre; é quem, no meio da tribulação, da angústia e da perseguição, descobre que nada disso consegue separá-lo do amor de Deus. A vitória cristã não é ausência de luta: é certeza de desfecho no meio dela.',
+      'João completa: «esta é a vitória que vence o mundo: a nossa fé». Fé não é força mental para fabricar resultados; é confiança que se apoia na vitória já conquistada por Cristo. Por isso Paulo termina mandando ser «firmes e constantes, sempre abundantes na obra do Senhor, sabendo que o vosso trabalho não é vão». Hoje, levante a cabeça: lute a partir da vitória, não em busca dela.',
+    ],
+    oracao: 'Senhor, graças a ti, que me dás a vitória por Jesus Cristo. Firma o meu coração na ressurreição, faz-me mais do que vencedor nas lutas de hoje e guarda a minha fé firme e constante. Amém.',
+    aplicacao: [
+      'Agradeça a Deus, em voz alta, pela vitória de Cristo sobre a morte.',
+      'Enfrente hoje uma luta lembrando que o desfecho já foi decidido na cruz.',
+      'Continue firme numa obra do Senhor que parecia não dar fruto.',
+    ],
+    estudo: {
+      original: '«Vitória» é níkē (νίκη), de onde vem o nome da deusa grega da vitória — Paulo transfere o título para Deus. Em Romanos 8:37, «mais do que vencedores» é hypernikômen: vencer sobrando, vencer além da medida.',
+      contexto: '1 Coríntios 15 é o grande capítulo da ressurreição, escrito a uma igreja onde alguns negavam a ressurreição dos mortos. A vitória celebrada não é otimismo: é consequência do túmulo vazio e garantia do futuro dos que creem.',
+      perguntas: [
+        'Você luta em busca da vitória ou a partir da vitória de Cristo?',
+        'Que luta atual parece derrota, mas não pode separar você do amor de Deus?',
+        'Que obra do Senhor você precisa continuar sem desanimar?',
+      ],
+    },
+    imagem: imgDia26,
+    alt: 'Túmulo de pedra aberto com luz dourada saindo e pano dobrado à entrada',
+    legenda: 'Representação artística — a vitória dada por Deus em Cristo (1 Coríntios 15:57).',
+  },
+{
+    id: 'dev-dia-27', numero: 27, tema: 'Oração', titulo: 'Orar sempre e não desfalecer',
+    chave: { rotulo: 'Lucas 18:1', livro: 'luc', nome: 'Lucas', capitulo: 18, versiculo: 1 },
+    leitura: [
+      { rotulo: 'Lucas 18:1-8', livro: 'luc', nome: 'Lucas', capitulo: 18, versiculo: 1 },
+      { rotulo: 'Salmo 141:1-2', livro: 'sal', nome: 'Salmos', capitulo: 141, versiculo: 1 },
+      { rotulo: 'Tiago 5:16-18', livro: 'tia', nome: 'Tiago', capitulo: 5, versiculo: 16 },
+    ],
+    reflexao: [
+      'Jesus contou a parábola da viúva insistente com o propósito declarado antes da história começar: mostrar que importa orar sempre e nunca desfalecer. A viúva não tinha dinheiro, influência nem defensor; tinha apenas uma causa justa e a recusa de desistir. A oração perseverante não é tentativa de vencer Deus pelo cansaço: é a fé que continua batendo porque sabe diante de quem está.',
+      'Repare no contraste que Jesus constrói: se até um juiz injusto, que não temia a Deus nem respeitava homem algum, acabou fazendo justiça por causa da insistência, quanto mais o Pai, que é justo e ama os seus eleitos, ouvirá os que clamam a ele dia e noite. A demora de Deus nunca é indiferença. Quem ora sem desfalecer aprende, no caminho, que a resposta pode tardar aos nossos olhos sem jamais faltar.',
+      'Davi pedia que a sua oração subisse como incenso diante de Deus, e Tiago lembra que Elias, homem sujeito às mesmas paixões que nós, orou e o céu respondeu. Oração não é privilégio de gente perfeita: é o lugar onde gente comum, com medo, cansaço e esperança misturados, fala com o Pai. Hoje, volte àquela oração que você quase abandonou e apresente-a de novo, sem pressa e sem vergonha.',
+    ],
+    oracao: 'Senhor, ensina-me a orar sempre e a não desfalecer. Recebe a minha oração como incenso diante de ti, fortalece a minha fé na espera e faz justiça naquilo que só tu podes resolver. Amém.',
+    aplicacao: [
+      'Retome hoje, em oração, um pedido antigo que você deixou de apresentar a Deus.',
+      'Separe um horário fixo de oração e guarde-o como compromisso, mesmo que curto.',
+      'Interceda pelo nome por uma pessoa que não pode retribuir o favor.',
+    ],
+    estudo: {
+      original: '«Desfalecer» em Lucas 18:1 é enkakeîn (ἐγκακεῖν), perder o ânimo, afrouxar as mãos. «Oração» é proseuchḗ, palavra de devoção dirigida a Deus; em Tiago 5:16, «súplica» é déēsis, pedido nascido de uma necessidade concreta. A oração que muito pode é a do justo, não a do perfeito.',
+      contexto: 'A parábola da viúva vem depois do ensino de Jesus sobre os dias do Filho do Homem, em Lucas 17: a perseverança na oração é a postura de quem espera a vindicação de Deus num mundo injusto. A viúva era, na lei, uma das pessoas que Israel tinha ordem expressa de proteger.',
+      perguntas: [
+        'Que oração você abandonou por cansaço, e não por resposta de Deus?',
+        'Você ora como quem fala com um juiz relutante ou com um Pai justo?',
+        'Quem precisa hoje da sua intercessão perseverante?',
+      ],
+    },
+    imagem: imgDia27,
+    alt: 'Viúva idosa orando de joelhos com lamparina acesa, rosto inteiro em luz dourada',
+    legenda: 'Representação artística — a oração perseverante que não desfalece (Lucas 18:1).',
+  },
+  {
+    id: 'dev-dia-28', numero: 28, tema: 'Justiça', titulo: 'Praticar a justiça e amar a misericórdia',
+    chave: { rotulo: 'Miqueias 6:8', livro: 'miq', nome: 'Miqueias', capitulo: 6, versiculo: 8 },
+    leitura: [
+      { rotulo: 'Miqueias 6:6-8', livro: 'miq', nome: 'Miqueias', capitulo: 6, versiculo: 6 },
+      { rotulo: 'Isaías 1:16-17', livro: 'isa', nome: 'Isaías', capitulo: 1, versiculo: 16 },
+      { rotulo: 'Amós 5:21-24', livro: 'amo', nome: 'Amós', capitulo: 5, versiculo: 21 },
+    ],
+    reflexao: [
+      'Miqueias resume numa só frase o que Deus pede: praticar a justiça, amar a misericórdia e andar humildemente com Deus. Repare que não é sentir pena de longe nem falar bonito sobre o bem: é praticar. A justiça bíblica aparece no peso honesto, no salário pago sem atraso, na palavra cumprida e na defesa de quem não tem voz para se defender.',
+      'Isaías e Amós denunciam o mesmo escândalo: culto cheio e mãos vazias de justiça. Deus rejeita festa, cântico e oferta quando o órfão é esquecido e a viúva é explorada — e pede que o juízo corra como as águas e a justiça como ribeiro perene. Adoração que não desce para a rua, para a casa e para o trabalho ainda não entendeu o caráter do Deus que diz adorar.',
+      'Mas a justiça de Deus nunca anda sozinha: ela ama a misericórdia e caminha com humildade. Quem pratica justiça sem misericórdia vira acusador frio; quem fala de misericórdia sem justiça deixa o mal intocado. Hoje, examine as suas relações mais próximas — família, trabalho, dinheiro, palavra dada — e corrija, com humildade, o ponto onde você sabe que não tem sido justo.',
+    ],
+    oracao: 'Senhor, tu me mostraste o que é bom. Dá-me coragem para praticar a justiça, coração para amar a misericórdia e humildade para andar contigo em cada decisão de hoje. Amém.',
+    aplicacao: [
+      'Corrija hoje uma injustiça concreta ao seu alcance: uma dívida, uma palavra, um salário, um perdão.',
+      'Defenda ou ajude uma pessoa vulnerável que você conhece pelo nome.',
+      'Examine um gasto ou negócio seu à luz da honestidade, sem desculpas.',
+    ],
+    estudo: {
+      original: '«Justiça» em Miqueias 6:8 é mišpāṭ (מִשְׁפָּט), o direito posto em prática, decisão justa que restaura a ordem. «Misericórdia» é ḥesed, amor leal de aliança. Em Amós 5:24, «justiça» é ṣĕdāqâ, retidão que se traduz em relações certas com Deus e com o próximo.',
+      contexto: 'Miqueias 6 é um processo de aliança: Deus chama o povo a juízo e relembra a saída do Egito antes de declarar o que pede. Amós pregou num tempo de prosperidade e culto movimentado no reino do norte, denunciando que a riqueza era construída sobre a exploração dos pobres.',
+      perguntas: [
+        'Onde a sua fé tem culto, mas ainda não tem prática de justiça?',
+        'Quem, perto de você, sofre uma injustiça que você pode ajudar a corrigir?',
+        'Sua busca por justiça tem andado junto com misericórdia e humildade?',
+      ],
+    },
+    imagem: imgDia28,
+    alt: 'Balança antiga de bronze sobre mesa de pedra com mãos partilhando pão em luz dourada',
+    legenda: 'Representação artística — praticar a justiça e amar a misericórdia (Miqueias 6:8).',
+  },
+  {
+    id: 'dev-dia-29', numero: 29, tema: 'Recomeço', titulo: 'Eis que faço uma coisa nova',
+    chave: { rotulo: 'Isaías 43:19', livro: 'isa', nome: 'Isaías', capitulo: 43, versiculo: 19 },
+    leitura: [
+      { rotulo: 'Isaías 43:18-19', livro: 'isa', nome: 'Isaías', capitulo: 43, versiculo: 18 },
+      { rotulo: 'Ezequiel 36:26-27', livro: 'eze', nome: 'Ezequiel', capitulo: 36, versiculo: 26 },
+      { rotulo: 'João 21:15-19', livro: 'joa', nome: 'João', capitulo: 21, versiculo: 15 },
+    ],
+    reflexao: [
+      'Deus falou a um povo exilado, que só sabia olhar para trás, uma palavra que atravessa os séculos: «não vos lembreis das coisas passadas; eis que faço uma coisa nova». Não é ordem de apagar a memória nem de fingir que nada aconteceu; é ordem de não deixar o passado ser o teto do futuro. Quem vive preso ao que foi — ao erro, à perda, ao tempo bom que não volta — não enxerga o caminho que Deus já está abrindo no deserto.',
+      'Repare onde a coisa nova nasce: no deserto e no ermo, justamente no lugar sem saída e sem água. Deus não espera o cenário melhorar para começar; ele faz caminho e rios onde não havia nada. E por Ezequiel promete o recomeço por dentro: coração novo, espírito novo, coração de carne no lugar do coração de pedra. Recomeço verdadeiro não é só mudar de lugar: é receber um coração capaz de viver o novo.',
+      'Pedro negou Jesus três vezes e achou que a sua história tinha acabado naquela noite. Depois da ressurreição, Jesus o procurou na praia, perguntou três vezes «tu me amas?» e o chamou de novo: «segue-me». O recomeço de Deus não humilha nem expõe; restaura e devolve missão. Hoje, aceite a coisa nova: confesse o passado, receba o coração novo e dê o primeiro passo do caminho que se abre.',
+    ],
+    oracao: 'Senhor, eu deixo diante de ti o que passou e recebo a coisa nova que tu fazes. Dá-me coração novo, abre caminho no meu deserto e ensina-me a seguir-te outra vez. Amém.',
+    aplicacao: [
+      'Nomeie o passado que tem prendido você e entregue-o a Deus em oração, sem voltar a ele hoje.',
+      'Dê um passo concreto de recomeço: uma conversa, um pedido de perdão, um projeto retomado.',
+      'Anote no Caderno um sinal, por menor que seja, do caminho novo que Deus está abrindo.',
+    ],
+    estudo: {
+      original: '«Nova» em Isaías 43:19 é ḥādāš (חָדָשׁ), novo em qualidade, coisa que ainda não existia. «Caminho» é derek, estrada aberta para andar. Em Ezequiel 36:26, «coração de carne» contrasta com o coração de pedra: Deus troca a insensibilidade por vida que responde.',
+      contexto: 'Isaías 43 consola Judá no exílio babilônico e anuncia um novo êxodo, maior que o primeiro: nem a maior libertação do passado limita o que Deus fará. João 21 acontece depois da ressurreição, à beira do mar da Galileia, onde Pedro tinha sido chamado pela primeira vez.',
+      perguntas: [
+        'Que coisa passada você tem usado como teto para o seu futuro?',
+        'Onde está o seu deserto, e que caminho Deus pode estar abrindo nele?',
+        'Você aceita ser restaurado e chamado de novo, como Pedro?',
+      ],
+    },
+    imagem: imgDia29,
+    alt: 'Broto verde nascendo em terra seca do deserto ao amanhecer, com ribeiro ao fundo',
+    legenda: 'Representação artística — caminho no deserto e rios no ermo (Isaías 43:19).',
+  },
+  {
+    id: 'dev-dia-30', numero: 30, tema: 'Eternidade', titulo: 'Ele pôs a eternidade no coração',
+    chave: { rotulo: 'Eclesiastes 3:11', livro: 'ecl', nome: 'Eclesiastes', capitulo: 3, versiculo: 11 },
+    leitura: [
+      { rotulo: 'Eclesiastes 3:11', livro: 'ecl', nome: 'Eclesiastes', capitulo: 3, versiculo: 11 },
+      { rotulo: 'Salmo 90:1-2', livro: 'sal', nome: 'Salmos', capitulo: 90, versiculo: 1 },
+      { rotulo: 'Apocalipse 21:1-4', livro: 'apo', nome: 'Apocalipse', capitulo: 21, versiculo: 1 },
+    ],
+    reflexao: [
+      'O Pregador de Eclesiastes percebeu o que todo coração humano confirma: Deus pôs a eternidade dentro de nós. É por isso que nenhuma conquista, por maior que seja, encerra a nossa fome; fomos feitos para mais do que os anos que cabem numa vida. O anseio por algo que não acabe não é defeito nem ilusão: é a assinatura do Criador na criatura.',
+      'Moisés, no Salmo 90, contrasta a brevidade humana com o Deus que é de eternidade a eternidade e foi refúgio de geração em geração. Quem conhece o Deus eterno aprende a contar os dias com sabedoria: nem despreza o tempo curto que tem, nem vive como se este tempo fosse tudo. A eternidade não anula o hoje; dá peso e sentido a cada dia.',
+      'E o fim da Bíblia mostra para onde esse anseio aponta: novo céu e nova terra, Deus habitando com os homens, toda lágrima enxugada, sem morte, sem pranto, sem dor. A eternidade cristã não é fuga do mundo, é o mundo curado. Hoje, viva o dia comum com os olhos no destino: trabalhe, ame e perdoe como quem sabe que a história termina em casa, com Deus.',
+    ],
+    oracao: 'Senhor, tu és de eternidade a eternidade e puseste a eternidade no meu coração. Ensina-me a contar os meus dias com sabedoria e a viver hoje à luz do novo céu e da nova terra. Amém.',
+    aplicacao: [
+      'Reflita: o que você tem buscado como se fosse eterno, sendo passageiro?',
+      'Faça hoje um investimento eterno: ensine, perdoe, reconcilie-se ou sirva alguém.',
+      'Leia Apocalipse 21:1-4 em voz alta e agradeça pelo destino que Deus preparou.',
+    ],
+    estudo: {
+      original: '«Eternidade» em Eclesiastes 3:11 é ʿôlām (עוֹלָם), o tempo sem fim, além do alcance da vista. No Salmo 90:2, Deus é ʾēl ʿôlām, Deus eterno. Em Apocalipse 21, «novo» é kainós, novo em qualidade: não é o mundo jogado fora, é o mundo renovado.',
+      contexto: 'Eclesiastes examina a vida «debaixo do sol» e conclui que o sentido não se fecha dentro do tempo. O Salmo 90 é oração de Moisés, que viu uma geração inteira morrer no deserto. Apocalipse 21 é a visão final de João, depois do juízo: a cidade que desce, e Deus com o seu povo.',
+      perguntas: [
+        'Que anseio do seu coração nenhuma conquista deste mundo conseguiu saciar?',
+        'Você tem vivido como se este tempo fosse tudo, ou à luz da eternidade?',
+        'Que decisão de hoje mudaria se você olhasse para o novo céu e a nova terra?',
+      ],
+    },
+    imagem: imgDia30,
+    alt: 'Cidade luminosa ao longe sobre horizonte dourado ao amanhecer, com rio claro',
+    legenda: 'Representação artística — novo céu e nova terra, Deus com os homens (Apocalipse 21:1-3).',
+  },
+  {
+    id: 'dev-dia-31', numero: 31, tema: 'Vida nova', titulo: 'Eis que tudo se fez novo',
+    chave: { rotulo: '2 Coríntios 5:17', livro: '2co', nome: '2 Coríntios', capitulo: 5, versiculo: 17 },
+    leitura: [
+      { rotulo: '2 Coríntios 5:17-21', livro: '2co', nome: '2 Coríntios', capitulo: 5, versiculo: 17 },
+      { rotulo: 'Romanos 6:3-4', livro: 'rom', nome: 'Romanos', capitulo: 6, versiculo: 3 },
+      { rotulo: 'Gálatas 2:20', livro: 'gal', nome: 'Gálatas', capitulo: 2, versiculo: 20 },
+    ],
+    reflexao: [
+      '«Se alguém está em Cristo, nova criatura é: as coisas velhas já passaram; eis que tudo se fez novo.» Paulo não fala de melhorar a vida antiga com esforço e boas intenções, mas de uma criação nova, obra do mesmo Deus que disse «haja luz». Vida nova não é a velha reformada: é outra vida, nascida da reconciliação que Deus fez em Cristo, sem imputar aos homens os seus pecados.',
+      'Romanos 6 mostra o caminho dessa vida: sepultados com Cristo na morte, ressuscitados para andar em novidade de vida. Andar é verbo de todo dia: a vida nova se prova nas escolhas comuns — na palavra que não fere, no dinheiro honesto, no perdão rápido, na pureza guardada. Quem morreu para o pecado não precisa continuar obedecendo às ordens dele.',
+      'E Gálatas 2:20 revela o segredo por dentro: «já não sou eu quem vive, mas Cristo vive em mim». A vida nova não é você tentando ser outra pessoa; é Cristo vivendo em você, pela fé no Filho de Deus, que o amou e se entregou por você. Hoje, viva a partir dessa verdade: deixe o velho no túmulo, receba a reconciliação e seja, onde estiver, embaixador dessa vida nova.',
+    ],
+    oracao: 'Senhor, obrigado pela vida nova em Cristo. As coisas velhas passaram: ensina-me a andar em novidade de vida, com Cristo vivendo em mim, hoje e todos os dias. Amém.',
+    aplicacao: [
+      'Identifique um hábito da vida velha e declare-o morto; substitua-o hoje por uma prática nova.',
+      'Reconcilie-se com alguém, como embaixador da reconciliação de Cristo.',
+      'Repita Gálatas 2:20 em voz alta ao acordar, durante esta semana.',
+    ],
+    estudo: {
+      original: '«Nova criatura» em 2 Coríntios 5:17 é kainḕ ktísis (καινὴ κτίσις), nova criação — linguagem de Gênesis aplicada à pessoa em Cristo. Em Romanos 6:4, «novidade» é kainótēs, qualidade nova de vida. «Reconciliação» é katallagḗ, troca de inimizade por paz, iniciativa de Deus.',
+      contexto: '2 Coríntios 5 é a defesa do ministério de Paulo e o coração do evangelho da reconciliação: Deus estava em Cristo reconciliando consigo o mundo. Romanos 6 responde ao abuso da graça — quem morreu para o pecado não vive mais nele. Gálatas 2 defende a justificação pela fé contra a confiança na lei.',
+      perguntas: [
+        'Que coisa velha você ainda carrega como se não tivesse passado?',
+        'Sua vida diária mostra novidade de vida ou só boas intenções?',
+        'O que muda hoje se Cristo vive em você, e não só ao seu lado?',
+      ],
+    },
+    imagem: imgDia31,
+    alt: 'Homem de braços abertos diante do nascer do sol sobre campo verde, rosto inteiro em luz dourada',
+    legenda: 'Representação artística — nova criatura em Cristo, tudo se fez novo (2 Coríntios 5:17).',
+  },
 ];
 
 
@@ -530,7 +1091,8 @@ const PLANOS: { nome: string; descricao: string; dias: number[] }[] = [
   { nome: 'Quando a ansiedade aperta', descricao: 'Trocar o círculo da preocupação pela paz.', dias: [3, 2, 7] },
   { nome: 'Recomeço e coração limpo', descricao: 'Para quem precisa começar de novo.', dias: [5, 1, 6] },
   { nome: 'Força para continuar', descricao: 'Para quem está cansado de esperar.', dias: [2, 4, 7] },
-  { nome: 'Duas semanas com Deus', descricao: 'Os catorze dias, um de cada vez.', dias: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] },
+  { nome: 'Duas semanas com Deus', descricao: 'Os primeiros catorze dias, um de cada vez.', dias: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] },
+  { nome: 'Mês inteiro com Deus', descricao: 'Os 31 dias, um para cada dia do mês.', dias: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31] },
   { nome: 'Fé e coragem', descricao: 'Para atravessar o Jordão sem ver o fim.', dias: [8, 14, 2] },
   { nome: 'Família e trabalho', descricao: 'A casa e as mãos consagradas.', dias: [9, 10, 13] },
   { nome: 'Luto e esperança', descricao: 'Lágrimas com futuro.', dias: [11, 12, 7] },
@@ -559,11 +1121,15 @@ function lerProgresso(): Progresso {
     return { feitos: {}, planos: {} };
   }
 }
-function diaDeHoje(): number {
-  const agora = new Date();
-  const inicio = new Date(agora.getFullYear(), 0, 0);
-  const diaDoAno = Math.floor((agora.getTime() - inicio.getTime()) / 86400000);
-  return (diaDoAno % DIAS.length) + 1;
+function diaDeHoje(agora = new Date()): number {
+  // Dia do mês = dia do devocional (01 = Dia 1 ... 31 = Dia 31).
+  // Mês curto usa até o último dia dele; no mês seguinte renova no Dia 1.
+  return Math.min(agora.getDate(), DIAS.length);
+}
+function feitoNesteMes(dataIso: string | undefined, agora = new Date()): boolean {
+  if (!dataIso) return false;
+  const [ano, mes] = dataIso.split('-').map(Number);
+  return ano === agora.getFullYear() && mes === agora.getMonth() + 1;
 }
 type Previa = { estado: 'carregando' } | { estado: 'pronta'; versiculos: { numero: number; texto: string }[] } | { estado: 'erro' };
 const cachePrevia = new Map<string, Promise<{ numero: number; texto: string }[]>>();
@@ -717,8 +1283,8 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool, initi
   const alternarFeito = (dia: Dia) => {
     setProgresso((atual) => {
       const feitos = { ...atual.feitos };
-      if (feitos[dia.id]) delete feitos[dia.id];
-      else feitos[dia.id] = new Date().toISOString().slice(0, 10);
+      if (feitoNesteMes(feitos[dia.id])) delete feitos[dia.id];
+      else const h = new Date(); feitos[dia.id] = `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, '0')}-${String(h.getDate()).padStart(2, '0')}`;
       const novo = { feitos, planos: atual.planos };
       try { window.localStorage.setItem(CHAVE_PROGRESSO, JSON.stringify(novo)); } catch { /* vale em memória */ }
       return novo;
@@ -735,7 +1301,7 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool, initi
       return novo;
     });
   };
-  const totalFeitos = DIAS.filter((d) => progresso.feitos[d.id]).length;
+  const totalFeitos = DIAS.filter((d) => feitoNesteMes(progresso.feitos[d.id])).length;
   return <div className="space-y-5 p-4 sm:p-5">
     <NavegacaoEditorialRevista rotulo="DEVOCIONAL" sumarioId="devocional-sumario" secoes={SECOES} moduleId="devocional" capturarEstado={() => ({})} />
     <header className="space-y-1 border-b border-[var(--dalet-border)] pb-3 text-center">
@@ -748,10 +1314,10 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool, initi
       <Figura src={imgCapa} alt="Amanhecer com Bíblia aberta e lamparina" legenda="Representação artística — a manhã e a Palavra aberta (Salmo 5:3)." />
       <VersiculoChave dia={diaHoje} abrir={abrir} />
       <p>{diaHoje.reflexao[0]}</p>
-      <p className="text-center"><a href={`#${diaHoje.id}`} className="font-semibold text-[var(--dalet-gold-700)] underline decoration-dotted underline-offset-2">Fazer o de hoje ↓</a>{progresso.feitos[diaHoje.id] ? <span className="text-[var(--dalet-ink-muted)]"> · já feito ✓</span> : null}</p>
+      <p className="text-center"><a href={`#${diaHoje.id}`} className="font-semibold text-[var(--dalet-gold-700)] underline decoration-dotted underline-offset-2">Fazer o de hoje ↓</a>{feitoNesteMes(progresso.feitos[diaHoje.id]) ? <span className="text-[var(--dalet-ink-muted)]"> · já feito ✓</span> : null}</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {DIAS.map((d) => <a key={d.id} href={`#${d.id}`} className="rounded-xl border border-[var(--dalet-border)] bg-white/40 p-4 text-center no-underline">
-          <p className="text-xs font-semibold tracking-[0.14em] text-[var(--dalet-gold-700)]">DIA {d.numero}{d.numero === hoje ? ' · HOJE' : ''}{progresso.feitos[d.id] ? ' · ✓' : ''}</p>
+          <p className="text-xs font-semibold tracking-[0.14em] text-[var(--dalet-gold-700)]">DIA {d.numero}{d.numero === hoje ? ' · HOJE' : ''}{feitoNesteMes(progresso.feitos[d.id]) ? ' · ✓' : ''}</p>
           <p className="pt-1 font-dalet-display text-base text-[var(--dalet-olive-950)]">{d.tema}</p>
           <p className="pt-1 text-[13px] leading-relaxed text-[var(--dalet-ink-muted)]">{d.titulo}</p>
         </a>)}
@@ -803,7 +1369,7 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool, initi
         {PLANOS.map((plano) => <div key={plano.nome} className="rounded-xl border border-[var(--dalet-border)] bg-white/40 p-4">
           <p className="text-center font-dalet-display text-base text-[var(--dalet-olive-950)]">{plano.nome}</p>
           <p className="pt-1 text-center text-[13px] leading-relaxed text-[var(--dalet-ink-muted)]">{plano.descricao}</p>
-          <p className="pt-2 text-center text-sm leading-loose">{plano.dias.map((numero, i) => { const d = DIAS[numero - 1]; return <span key={numero}>{i > 0 ? ' → ' : ''}<a href={`#${d.id}`} className="font-semibold text-[var(--dalet-gold-700)] underline decoration-dotted underline-offset-2">Dia {numero} · {d.tema}{progresso.feitos[d.id] ? ' ✓' : ''}</a></span>; })}</p>
+          <p className="pt-2 text-center text-sm leading-loose">{plano.dias.map((numero, i) => { const d = DIAS[numero - 1]; return <span key={numero}>{i > 0 ? ' → ' : ''}<a href={`#${d.id}`} className="font-semibold text-[var(--dalet-gold-700)] underline decoration-dotted underline-offset-2">Dia {numero} · {d.tema}{feitoNesteMes(progresso.feitos[d.id]) ? ' ✓' : ''}</a></span>; })}</p>
         </div>)}
       </div>
     </Secao>
@@ -827,9 +1393,9 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool, initi
     </Secao>; }) : PLANOS_LONGOS_META.map((pl) => <Secao key={pl.id} id={pl.id} etiqueta="PLANO LONGO · 30 DIAS" titulo={pl.nome}><p className="text-center text-sm text-[var(--dalet-ink-muted)]">Carregando…</p></Secao>)}
 
     <Secao id="dev-progresso" etiqueta="MEU PROGRESSO" titulo="Seu progresso, neste aparelho">
-      <p className="text-center">{totalFeitos === 0 ? 'Nenhum dia marcado. Comece pelo de hoje, na capa.' : totalFeitos === DIAS.length ? 'Jornada completa: catorze dias feitos. Recomece ou escolha um plano.' : `${totalFeitos} de ${DIAS.length} dias feitos. Continue.`}</p>
+      <p className="text-center">{totalFeitos === 0 ? 'Nenhum dia marcado. Comece pelo de hoje, na capa.' : totalFeitos === DIAS.length ? 'Mês completo: todos os dias feitos. No mês que vem, renova do Dia 1.' : `${totalFeitos} de ${DIAS.length} dias feitos. Continue.`}</p>
       <div className="flex flex-wrap justify-center gap-2">
-        {DIAS.map((d) => <a key={d.id} href={`#${d.id}`} className="rounded-full border border-[var(--dalet-border)] bg-white/40 px-4 py-1.5 text-sm font-semibold text-[var(--dalet-olive-950)] no-underline">Dia {d.numero} · {d.tema}{progresso.feitos[d.id] ? ' ✓' : ''}</a>)}
+        {DIAS.map((d) => <a key={d.id} href={`#${d.id}`} className="rounded-full border border-[var(--dalet-border)] bg-white/40 px-4 py-1.5 text-sm font-semibold text-[var(--dalet-olive-950)] no-underline">Dia {d.numero} · {d.tema}{feitoNesteMes(progresso.feitos[d.id]) ? ' ✓' : ''}</a>)}
       </div>
       <p>Progresso salvo só neste aparelho, igual ao fechar e reabrir, só mudando quando você marcar ou desmarcar. Guarde o que Deus falou no Caderno, tipo «devocional».</p>
     </Secao>
