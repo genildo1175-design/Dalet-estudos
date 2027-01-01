@@ -64,7 +64,7 @@ const TERMOS = [
 ];
 
 const FORA = [
-  'src/dalet/biblioteca/mackintosh/',
+  'src/dalet/data/mackintosh/',
   'src/dalet/biblioteca/classicos/',
   'src/dalet/biblioteca/sermoes/',
   'src/dalet/biblioteca/sermoes-completos/',

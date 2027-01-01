@@ -2,7 +2,10 @@
  * Notas de C. H. Mackintosh sobre Gênesis (15 dez 2026).
  *
  * Metadados leves das leituras; o texto de cada capítulo mora em
- * arquivo próprio (./mackintosh/*.ts) e só baixa ao abrir.
+ * arquivo próprio no acervo compartilhado
+ * (../data/mackintosh/*.ts) e só baixa ao abrir. O acervo mora
+ * em data/ porque o mesmo texto alimenta esta prateleira e o
+ * bloco de comentaristas (lote 2 da arquitetura, 1 jan 2027).
  * Original em domínio público: C. H. Mackintosh (1820–1896),
  * "Notes on the Book of Genesis", primeira edição americana
  * (Filadélfia, 1863), texto via Project Gutenberg nº 37915.
@@ -29,6 +32,10 @@
  * na abertura e no fecho de cada leitura, sem esconder.
  */
 
+import type { NotaMackintoshTexto } from '../data/mackintosh/tipos';
+
+export type { NotaMackintoshTexto };
+
 export interface NotaMackintoshMeta {
   id: string;
   tituloPt: string;
@@ -43,17 +50,6 @@ export interface NotaMackintoshMeta {
   textoCompleto: boolean;
   supportRefs: string[];
   fonteUrl: string;
-}
-
-export interface NotaMackintoshTexto {
-  abertura: string;
-  partes: Array<{
-    titulo: string;
-    paragrafos: string[];
-    citacao?: string;
-    referencias?: string[];
-  }>;
-  conclusao: string;
 }
 
 const FONTE_URL = 'https://www.gutenberg.org/ebooks/37915';
@@ -455,36 +451,36 @@ const CARREGADORES: Record<
   string,
   () => Promise<{ default: NotaMackintoshTexto }>
 > = {
-  'mackintosh-genesis-1': () => import('./mackintosh/mackintosh-genesis-1'),
-  'mackintosh-genesis-2': () => import('./mackintosh/mackintosh-genesis-2'),
-  'mackintosh-genesis-3': () => import('./mackintosh/mackintosh-genesis-3'),
-  'mackintosh-genesis-4-5': () => import('./mackintosh/mackintosh-genesis-4-5'),
-  'mackintosh-genesis-6-9': () => import('./mackintosh/mackintosh-genesis-6-9'),
-  'mackintosh-genesis-10': () => import('./mackintosh/mackintosh-genesis-10'),
-  'mackintosh-genesis-11': () => import('./mackintosh/mackintosh-genesis-11'),
-  'mackintosh-genesis-12': () => import('./mackintosh/mackintosh-genesis-12'),
-  'mackintosh-genesis-13': () => import('./mackintosh/mackintosh-genesis-13'),
-  'mackintosh-genesis-14': () => import('./mackintosh/mackintosh-genesis-14'),
-  'mackintosh-genesis-15': () => import('./mackintosh/mackintosh-genesis-15'),
-  'mackintosh-genesis-16': () => import('./mackintosh/mackintosh-genesis-16'),
-  'mackintosh-genesis-17': () => import('./mackintosh/mackintosh-genesis-17'),
-  'mackintosh-genesis-18': () => import('./mackintosh/mackintosh-genesis-18'),
-  'mackintosh-genesis-19': () => import('./mackintosh/mackintosh-genesis-19'),
-  'mackintosh-genesis-20': () => import('./mackintosh/mackintosh-genesis-20'),
-  'mackintosh-genesis-21': () => import('./mackintosh/mackintosh-genesis-21'),
-  'mackintosh-genesis-22': () => import('./mackintosh/mackintosh-genesis-22'),
-  'mackintosh-genesis-23': () => import('./mackintosh/mackintosh-genesis-23'),
-  'mackintosh-genesis-24': () => import('./mackintosh/mackintosh-genesis-24'),
-  'mackintosh-genesis-25': () => import('./mackintosh/mackintosh-genesis-25'),
-  'mackintosh-genesis-26': () => import('./mackintosh/mackintosh-genesis-26'),
-  'mackintosh-genesis-27': () => import('./mackintosh/mackintosh-genesis-27'),
-  'mackintosh-genesis-28': () => import('./mackintosh/mackintosh-genesis-28'),
-  'mackintosh-genesis-29-31': () => import('./mackintosh/mackintosh-genesis-29-31'),
-  'mackintosh-genesis-32-34': () => import('./mackintosh/mackintosh-genesis-32-34'),
-  'mackintosh-genesis-35': () => import('./mackintosh/mackintosh-genesis-35'),
-  'mackintosh-genesis-36-38': () => import('./mackintosh/mackintosh-genesis-36-38'),
-  'mackintosh-genesis-39-45': () => import('./mackintosh/mackintosh-genesis-39-45'),
-  'mackintosh-genesis-46-50': () => import('./mackintosh/mackintosh-genesis-46-50'),
+  'mackintosh-genesis-1': () => import('../data/mackintosh/mackintosh-genesis-1'),
+  'mackintosh-genesis-2': () => import('../data/mackintosh/mackintosh-genesis-2'),
+  'mackintosh-genesis-3': () => import('../data/mackintosh/mackintosh-genesis-3'),
+  'mackintosh-genesis-4-5': () => import('../data/mackintosh/mackintosh-genesis-4-5'),
+  'mackintosh-genesis-6-9': () => import('../data/mackintosh/mackintosh-genesis-6-9'),
+  'mackintosh-genesis-10': () => import('../data/mackintosh/mackintosh-genesis-10'),
+  'mackintosh-genesis-11': () => import('../data/mackintosh/mackintosh-genesis-11'),
+  'mackintosh-genesis-12': () => import('../data/mackintosh/mackintosh-genesis-12'),
+  'mackintosh-genesis-13': () => import('../data/mackintosh/mackintosh-genesis-13'),
+  'mackintosh-genesis-14': () => import('../data/mackintosh/mackintosh-genesis-14'),
+  'mackintosh-genesis-15': () => import('../data/mackintosh/mackintosh-genesis-15'),
+  'mackintosh-genesis-16': () => import('../data/mackintosh/mackintosh-genesis-16'),
+  'mackintosh-genesis-17': () => import('../data/mackintosh/mackintosh-genesis-17'),
+  'mackintosh-genesis-18': () => import('../data/mackintosh/mackintosh-genesis-18'),
+  'mackintosh-genesis-19': () => import('../data/mackintosh/mackintosh-genesis-19'),
+  'mackintosh-genesis-20': () => import('../data/mackintosh/mackintosh-genesis-20'),
+  'mackintosh-genesis-21': () => import('../data/mackintosh/mackintosh-genesis-21'),
+  'mackintosh-genesis-22': () => import('../data/mackintosh/mackintosh-genesis-22'),
+  'mackintosh-genesis-23': () => import('../data/mackintosh/mackintosh-genesis-23'),
+  'mackintosh-genesis-24': () => import('../data/mackintosh/mackintosh-genesis-24'),
+  'mackintosh-genesis-25': () => import('../data/mackintosh/mackintosh-genesis-25'),
+  'mackintosh-genesis-26': () => import('../data/mackintosh/mackintosh-genesis-26'),
+  'mackintosh-genesis-27': () => import('../data/mackintosh/mackintosh-genesis-27'),
+  'mackintosh-genesis-28': () => import('../data/mackintosh/mackintosh-genesis-28'),
+  'mackintosh-genesis-29-31': () => import('../data/mackintosh/mackintosh-genesis-29-31'),
+  'mackintosh-genesis-32-34': () => import('../data/mackintosh/mackintosh-genesis-32-34'),
+  'mackintosh-genesis-35': () => import('../data/mackintosh/mackintosh-genesis-35'),
+  'mackintosh-genesis-36-38': () => import('../data/mackintosh/mackintosh-genesis-36-38'),
+  'mackintosh-genesis-39-45': () => import('../data/mackintosh/mackintosh-genesis-39-45'),
+  'mackintosh-genesis-46-50': () => import('../data/mackintosh/mackintosh-genesis-46-50'),
 };
 
 export async function carregarTextoMackintosh(

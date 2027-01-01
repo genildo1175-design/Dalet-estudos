@@ -146,6 +146,14 @@ encolheu a lista permitida para **78/1**: o arquivo do servidor que só
 continha a biblioteca saiu da lista de REST, e a cerca passou a proibir a
 biblioteca em qualquer arquivo de `src/`.
 
+Nos lotes da arquitetura de 1 jan 2027 a baseline voltou a encolher: ela
+tinha crescido para 105 arestas com módulos novos fora das zonas; o lote 1
+fechou a cerca (22 violações novas resolvidas, 5 pastas registradas) e a
+deixou em **100/1**; o lote 2 moveu o acervo das Notas de Mackintosh da
+Biblioteca para o acervo compartilhado (`data/mackintosh/`, mesmo desenho
+dos textos da Pregação), resolvendo as 31 arestas core→Biblioteca de uma
+vez e deixando **69/1**.
+
 A cerca falha se surgir violação nova **e** se uma exceção da baseline sumir sem
 ser removida dela — ou seja, exceção resolvida tem que sair da lista, e a lista
 só pode diminuir. `npm run fronteiras:baseline` regrava a baseline somente se o

@@ -5,8 +5,9 @@
  * bíblico").
  *
  * FONTE ÚNICA: as seções abaixo são DERIVADAS dos mesmos arquivos
- * da prateleira "Notas de Mackintosh" da Biblioteca
- * (src/dalet/biblioteca/mackintosh/*.ts) — nenhum texto é copiado
+ * do acervo compartilhado das Notas de Mackintosh
+ * (src/dalet/data/mackintosh/*.ts), o mesmo que a prateleira da
+ * Biblioteca lê — nenhum texto é copiado
  * para um segundo lugar. Quando um lote novo completar um capítulo
  * na prateleira (texto completo substituindo o resumo), a seção do
  * comentarista acompanha automaticamente, porque lê o mesmo arquivo.
@@ -43,37 +44,37 @@
  * import sem extensão.
  */
 import type { ClassicCommentarySection } from './classicCommentary.ts';
-import type { NotaMackintoshTexto } from '../biblioteca/notasMackintosh.ts';
-import genesis1 from '../biblioteca/mackintosh/mackintosh-genesis-1.ts';
-import genesis2 from '../biblioteca/mackintosh/mackintosh-genesis-2.ts';
-import genesis3 from '../biblioteca/mackintosh/mackintosh-genesis-3.ts';
-import genesis45 from '../biblioteca/mackintosh/mackintosh-genesis-4-5.ts';
-import genesis69 from '../biblioteca/mackintosh/mackintosh-genesis-6-9.ts';
-import genesis10 from '../biblioteca/mackintosh/mackintosh-genesis-10.ts';
-import genesis11 from '../biblioteca/mackintosh/mackintosh-genesis-11.ts';
-import genesis12 from '../biblioteca/mackintosh/mackintosh-genesis-12.ts';
-import genesis13 from '../biblioteca/mackintosh/mackintosh-genesis-13.ts';
-import genesis14 from '../biblioteca/mackintosh/mackintosh-genesis-14.ts';
-import genesis15 from '../biblioteca/mackintosh/mackintosh-genesis-15.ts';
-import genesis16 from '../biblioteca/mackintosh/mackintosh-genesis-16.ts';
-import genesis17 from '../biblioteca/mackintosh/mackintosh-genesis-17.ts';
-import genesis18 from '../biblioteca/mackintosh/mackintosh-genesis-18.ts';
-import genesis19 from '../biblioteca/mackintosh/mackintosh-genesis-19.ts';
-import genesis20 from '../biblioteca/mackintosh/mackintosh-genesis-20.ts';
-import genesis21 from '../biblioteca/mackintosh/mackintosh-genesis-21.ts';
-import genesis22 from '../biblioteca/mackintosh/mackintosh-genesis-22.ts';
-import genesis23 from '../biblioteca/mackintosh/mackintosh-genesis-23.ts';
-import genesis24 from '../biblioteca/mackintosh/mackintosh-genesis-24.ts';
-import genesis25 from '../biblioteca/mackintosh/mackintosh-genesis-25.ts';
-import genesis26 from '../biblioteca/mackintosh/mackintosh-genesis-26.ts';
-import genesis27 from '../biblioteca/mackintosh/mackintosh-genesis-27.ts';
-import genesis28 from '../biblioteca/mackintosh/mackintosh-genesis-28.ts';
-import genesis2931 from '../biblioteca/mackintosh/mackintosh-genesis-29-31.ts';
-import genesis3234 from '../biblioteca/mackintosh/mackintosh-genesis-32-34.ts';
-import genesis35 from '../biblioteca/mackintosh/mackintosh-genesis-35.ts';
-import genesis3638 from '../biblioteca/mackintosh/mackintosh-genesis-36-38.ts';
-import genesis3945 from '../biblioteca/mackintosh/mackintosh-genesis-39-45.ts';
-import genesis4650 from '../biblioteca/mackintosh/mackintosh-genesis-46-50.ts';
+import type { NotaMackintoshTexto } from './mackintosh/tipos.ts';
+import genesis1 from './mackintosh/mackintosh-genesis-1.ts';
+import genesis2 from './mackintosh/mackintosh-genesis-2.ts';
+import genesis3 from './mackintosh/mackintosh-genesis-3.ts';
+import genesis45 from './mackintosh/mackintosh-genesis-4-5.ts';
+import genesis69 from './mackintosh/mackintosh-genesis-6-9.ts';
+import genesis10 from './mackintosh/mackintosh-genesis-10.ts';
+import genesis11 from './mackintosh/mackintosh-genesis-11.ts';
+import genesis12 from './mackintosh/mackintosh-genesis-12.ts';
+import genesis13 from './mackintosh/mackintosh-genesis-13.ts';
+import genesis14 from './mackintosh/mackintosh-genesis-14.ts';
+import genesis15 from './mackintosh/mackintosh-genesis-15.ts';
+import genesis16 from './mackintosh/mackintosh-genesis-16.ts';
+import genesis17 from './mackintosh/mackintosh-genesis-17.ts';
+import genesis18 from './mackintosh/mackintosh-genesis-18.ts';
+import genesis19 from './mackintosh/mackintosh-genesis-19.ts';
+import genesis20 from './mackintosh/mackintosh-genesis-20.ts';
+import genesis21 from './mackintosh/mackintosh-genesis-21.ts';
+import genesis22 from './mackintosh/mackintosh-genesis-22.ts';
+import genesis23 from './mackintosh/mackintosh-genesis-23.ts';
+import genesis24 from './mackintosh/mackintosh-genesis-24.ts';
+import genesis25 from './mackintosh/mackintosh-genesis-25.ts';
+import genesis26 from './mackintosh/mackintosh-genesis-26.ts';
+import genesis27 from './mackintosh/mackintosh-genesis-27.ts';
+import genesis28 from './mackintosh/mackintosh-genesis-28.ts';
+import genesis2931 from './mackintosh/mackintosh-genesis-29-31.ts';
+import genesis3234 from './mackintosh/mackintosh-genesis-32-34.ts';
+import genesis35 from './mackintosh/mackintosh-genesis-35.ts';
+import genesis3638 from './mackintosh/mackintosh-genesis-36-38.ts';
+import genesis3945 from './mackintosh/mackintosh-genesis-39-45.ts';
+import genesis4650 from './mackintosh/mackintosh-genesis-46-50.ts';
 
 /** Faixa editorial de uma parte: [capítulo, versículo inicial, versículo final]. */
 type Faixa = readonly [chapter: number, verseStart: number, verseEnd: number];
