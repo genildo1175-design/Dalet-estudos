@@ -34,6 +34,23 @@ const checks: Array<[string, boolean]> = [
     curso.includes('ouvirOriginal') && curso.includes('Parar áudio')],
   ['pronúncia moderna do grego declarada',
     tela.includes('pronúncia moderna do grego') && curso.includes('pronúncia moderna do grego')],
+  ['hebraico toca audio gravado do B2 com tempos por versiculo',
+    tela.includes('api/audio?f=hebraico/') && tela.includes('hebraico-tempos-v1.json')
+      && tela.includes('ouvirHebraico')],
+  ['credito da voz hebraica visivel',
+    tela.includes('tiny-voca-he, CC BY 4.0') && tela.includes('voz sintética')],
+  ['velocidade do hebraico sem mudar o tom',
+    tela.includes('audio.playbackRate = velocidadeHebraico')
+      && tela.includes('audio.preservesPitch = true')
+      && tela.includes('a.playbackRate = velocidadeHebraico')],
+  ['velocidade do hebraico persiste no aparelho',
+    tela.includes("localStorage.getItem('dalet-audio-hebraico-velocidade-v1')")
+      && tela.includes("localStorage.setItem('dalet-audio-hebraico-velocidade-v1'")],
+  ['controle de velocidade 0,60x a 1,60x na barra e na tela inteira',
+    tela.includes('Math.max(0.6') && tela.includes('Math.min(1.6')
+      && (tela.match(/\{controleVelocidadeHebraico\}/g) ?? []).length === 2
+      && tela.includes('Diminuir a velocidade do áudio em hebraico')
+      && tela.includes('Aumentar a velocidade do áudio em hebraico')],
 ];
 let falhas = 0;
 for (const [nome, ok] of checks) {

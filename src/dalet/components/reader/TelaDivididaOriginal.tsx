@@ -209,6 +209,17 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
   const [semVoz, setSemVoz] = useState(false);
   const [erroAudioHebraico, setErroAudioHebraico] = useState(false);
   const [versoTocando, setVersoTocando] = useState<number | null>(null);
+  // Velocidade do áudio gravado em hebraico (pedido de Genildo,
+  // 1 jan 2027): lento/rápido sem mudar o tom da voz, como nas
+  // aulas com professor, e a escolha continua como ele deixou
+  // ao fechar e reabrir (regra de persistência do Dalet).
+  const [velocidadeHebraico, setVelocidadeHebraico] = useState<number>(() => {
+    try {
+      const v = Number(localStorage.getItem('dalet-audio-hebraico-velocidade-v1'));
+      if (Number.isFinite(v) && v >= 0.6 && v <= 1.6) return Math.round(v * 10) / 10;
+    } catch { /* aparelho sem armazenamento */ }
+    return 1;
+  });
   const audioHebraicoRef = useRef<HTMLAudioElement | null>(null);
   const pararEmRef = useRef<number | null>(null);
   const temposRef = useRef<Promise<number[] | null> | null>(null);
@@ -225,6 +236,13 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
     temposRef.current = null; temposAtuaisRef.current = null;
   }, [bookId, chapter, ladoEfetivo, pararAudioHebraico]);
   useEffect(() => () => { audioHebraicoRef.current?.pause(); }, []);
+  // Mudou a velocidade: guarda no aparelho e aplica na hora no
+  // áudio que já está tocando, sem reiniciar nem mudar o tom.
+  useEffect(() => {
+    try { localStorage.setItem('dalet-audio-hebraico-velocidade-v1', String(velocidadeHebraico)); } catch { /* segue sem guardar */ }
+    const a = audioHebraicoRef.current;
+    if (a) { a.playbackRate = velocidadeHebraico; a.preservesPitch = true; }
+  }, [velocidadeHebraico]);
   const carregarTemposHebraico = (): Promise<number[] | null> => {
     if (!temposRef.current) {
       temposRef.current = carregarDadosServidor<DadosTemposHebraico>(
@@ -286,6 +304,8 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
     setVersoTocando(alvo === 'capitulo' ? 1 : alvo);
     const tocar = () => {
       try { audio.currentTime = inicio; } catch { /* segue do começo */ }
+      audio.playbackRate = velocidadeHebraico;
+      audio.preservesPitch = true;
       audio.play().catch(() => {
         setOuvindo(null); setVersoTocando(null); setErroAudioHebraico(true);
       });
@@ -549,6 +569,30 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
     );
   };
 
+  // Controle de velocidade do hebraico na MESMA barra do botão
+  // de ouvir (nada de faixa nova comendo o texto); o mesmo
+  // controle aparece na tela inteira do original.
+  const controleVelocidadeHebraico = ladoEfetivo === 'hebraico' && versos?.some(Boolean) ? (
+    <span dir="ltr" className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-[var(--dalet-border)] px-2 text-sm font-semibold">
+      <span className="px-1 text-xs opacity-75">Velocidade</span>
+      <button type="button" aria-label="Diminuir a velocidade do áudio em hebraico" title="Mais lento"
+        disabled={velocidadeHebraico <= 0.6}
+        onClick={() => setVelocidadeHebraico((v) => Math.max(0.6, Math.round((v - 0.1) * 10) / 10))}
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-base cursor-pointer touch-manipulation disabled:opacity-40">
+        −
+      </button>
+      <span aria-live="polite" className="min-w-[3.2em] text-center tabular-nums">
+        {velocidadeHebraico.toFixed(2).replace('.', ',')}×
+      </span>
+      <button type="button" aria-label="Aumentar a velocidade do áudio em hebraico" title="Mais rápido"
+        disabled={velocidadeHebraico >= 1.6}
+        onClick={() => setVelocidadeHebraico((v) => Math.min(1.6, Math.round((v + 0.1) * 10) / 10))}
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-base cursor-pointer touch-manipulation disabled:opacity-40">
+        ＋
+      </button>
+    </span>
+  ) : null;
+
   return (
     <section aria-label={principal ? `Bíblia em ${ladoEfetivo}` : "Texto ao lado"} className="h-full min-h-0 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 lg:h-auto lg:overflow-visible">
       <div className="mb-3 flex flex-wrap gap-2">
@@ -566,6 +610,7 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
             {ouvindo === 'capitulo' ? '■ Parar' : `🔊 Ouvir capítulo em ${ladoEfetivo}`}
           </button>
         )}
+        {controleVelocidadeHebraico}
       </div>
       {!principal && (
       <div className="mb-3 flex flex-wrap gap-2">
@@ -654,6 +699,7 @@ export default function TelaDivididaOriginal({ bookId, bookName, chapter, testam
                   {ouvindo === 'capitulo' ? '■ Parar' : `🔊 Ouvir capítulo em ${ladoEfetivo}`}
                 </button>
               )}
+              {controleVelocidadeHebraico}
               <button type="button" aria-pressed={traducaoEmbaixo}
                 onClick={() => setTraducaoEmbaixo((a) => !a)}
                 className="min-h-[44px] rounded-full border border-[var(--dalet-border)] px-4 text-sm font-semibold cursor-pointer touch-manipulation">
