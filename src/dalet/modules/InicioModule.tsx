@@ -381,7 +381,7 @@ const SHORTCUTS: Array<{
 }> = [
   { label: 'Bíblia', subtitle: 'Leitor com áudio', moduleId: 'leitura-biblica', icon: BookOpen, bg: '#176B3A', ink: '#fff', art: { src: imgHojeBiblia } },
   { label: 'Descobrir', subtitle: 'Buscar e explorar', moduleId: 'descobrir', icon: Compass, bg: '#0B4F9E', ink: '#fff', art: { src: imgHojeDescobrir } },
-  { label: 'Pesquisa', subtitle: 'Busca avançada', moduleId: 'pesquisa-avancada', icon: Search, bg: '#9A6206', ink: '#fff', art: { src: imgHojePesquisa } },
+  { label: 'Centro', subtitle: 'Estudos e idiomas', moduleId: 'centro-estudos', icon: Search, bg: '#9A6206', ink: '#fff', art: { src: imgHojePesquisa } },
   { label: 'Caderno', subtitle: 'Suas anotações', moduleId: 'notas-estudo', icon: NotebookPen, bg: '#2F7A32', ink: '#fff', art: { src: imgHojeCaderno } },
   { label: 'Ouvir', subtitle: 'Áudio do capítulo', moduleId: 'leitura-biblica', icon: Headphones, bg: '#8E2455', ink: '#fff', art: { src: imgHojeOuvir } },
   { label: 'Biblioteca', subtitle: 'Prateleiras para ler', moduleId: 'biblioteca-biblica', icon: BookMarked, bg: '#3E4A2A', ink: '#fff', art: { src: imgHojeBiblioteca }, soSimples: true },
@@ -765,14 +765,14 @@ export default function InicioModule({
             Saíram dos atalhos para não duplicar. Só no Estudo,
             como os próprios módulos. */}
         {!simples && (
-        <section aria-label="Dicionário Strong" className="grid grid-cols-1 gap-4">
-          <button id="inicio-strong" type="button" {...propsPrecarga('dicionario-strong')} onClick={() => onNavigateModule('dicionario-strong')} className={`${CLASSE_CARTAO} scroll-mt-28`} style={{ background: 'linear-gradient(100deg,#4A1020,#7A1730 55%,#A83246)' }}>
+        <section aria-label="Centro de Estudos" className="grid grid-cols-1 gap-4">
+          <button id="inicio-centro" type="button" {...propsPrecarga('centro-estudos')} onClick={() => onNavigateModule('centro-estudos')} className={`${CLASSE_CARTAO} scroll-mt-28`} style={{ background: 'linear-gradient(100deg,#4A1020,#7A1730 55%,#A83246)' }}>
             <CardArt art={{ src: imgStrong }} opacity={1} posicao="center 68%" veil="linear-gradient(90deg,rgba(58,8,24,0.62) 0%,rgba(90,16,38,0.28) 34%,rgba(90,16,38,0.02) 54%,rgba(90,16,38,0) 66%)" />
             <span className="relative block" style={SOMBRA_TEXTO}>
             <p className={CLASSE_ETIQUETA}>Estudos avançados</p>
-            <h3 className={CLASSE_TITULO_CARTAO}>Dicionário Strong</h3>
-            <p className="text-[15px] leading-relaxed text-white/92 mt-2 max-w-[25rem]">Verbetes hebraicos e gregos em português, com raízes e ocorrências.</p>
-            <span className={`${CLASSE_CTA} mt-4 text-[#3D0A18]`}>Abrir o dicionário</span>
+            <h3 className={CLASSE_TITULO_CARTAO}>Centro de Estudos</h3>
+            <p className="text-[15px] leading-relaxed text-white/92 mt-2 max-w-[25rem]">Interlinear, Strong, concordância, exegese e cursos — cada assunto numa porta só.</p>
+            <span className={`${CLASSE_CTA} mt-4 text-[#3D0A18]`}>Abrir o Centro</span>
             </span>
           </button>
         </section>

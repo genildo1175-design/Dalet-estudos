@@ -79,16 +79,11 @@ ok((modulo.match(/numero: '0[1-4]'/g) ?? []).length === 4, 'quatro departamentos
 
 const destinos = [
   'biblia-interlinear',
-  'leitura-biblica',
-  'comparador-traducoes',
   'dicionario-strong',
   'concordancia-biblica',
   'dicionario-nomes',
   'laboratorio-exegese',
-  'pesquisa-avancada',
   'referencias-cruzadas',
-  'laboratorio-hermeneutica',
-  'exegese',
   'laboratorio-idiomas',
 ];
 for (const destino of destinos) {
@@ -97,7 +92,7 @@ for (const destino of destinos) {
 }
 // Limpeza 1 jan 2027 (ordem de Genildo): assunto duplicado não
 // volta como cartão no Centro.
-for (const duplicado of ['lexico-hebraico', 'lexico-grego', 'analise-morfologica', 'analise-sintatica', 'hebraico-biblico', 'grego-biblico']) {
+for (const duplicado of ['lexico-hebraico', 'lexico-grego', 'analise-morfologica', 'analise-sintatica', 'hebraico-biblico', 'grego-biblico', 'leitura-biblica', 'comparador-traducoes', 'pesquisa-avancada', 'laboratorio-hermeneutica', 'exegese']) {
   ok(!modulo.includes(`modulo: '${duplicado}'`), `sem cartão duplicado no Centro: ${duplicado}`);
 }
 ok((modulo.match(/modulo: 'biblia-interlinear'/g) ?? []).length === 1, 'Interlinear com uma porta só no Centro');
@@ -237,13 +232,52 @@ const descobrir = ler('src/dalet/modules/BuscaDescobrirModule.tsx');
 ok(!descobrir.includes("moduleId: 'biblia-interlinear'"), 'sem cartão solto do Interlinear em Descobrir');
 ok(!descobrir.includes("moduleId: 'analise-morfologica'"), 'sem cartão solto de morfologia em Descobrir');
 const todas = ler('src/dalet/modules/BibliotecaModulosModule.tsx');
-ok(todas.includes("'analise-morfologica'") && todas.includes("'hebraico-biblico'"), 'Todas as ferramentas sem entradas duplicadas de idiomas');
+ok(todas.includes("'analise-morfologica'") && todas.includes("'hebraico-biblico'") && todas.includes("'exegese'") && todas.includes("'comparador-traducoes'"), 'Todas as ferramentas sem entradas duplicadas do Centro');
 const buscaIndice = ler('src/dalet/busca/buscaIndiceEstatico.ts');
 ok(buscaIndice.includes("'analise-sintatica'") && buscaIndice.includes("'grego-biblico'"), 'busca sem destino duplicado de idiomas');
 const hebraicoModulo = ler('src/dalet/modules/HebraicoBiblicoModule.tsx');
 const gregoModulo = ler('src/dalet/modules/GregoBiblicoModule.tsx');
 ok(hebraicoModulo.includes("onNavigateModule('laboratorio-idiomas')"), 'tela antiga de hebraico cai na porta única');
 ok(gregoModulo.includes("onNavigateModule('laboratorio-idiomas')"), 'tela antiga de grego cai na porta única');
+
+
+// Item 3 (1 jan 2027, ordem de Genildo): Centro com 7 bancadas,
+// uma por função; camadas preguiçosas e adaptadores das telas
+// antigas; defeitos da auditoria corrigidos.
+ok((modulo.match(/modulo: '/g) ?? []).length === 7, 'Centro com 7 bancadas, uma por função');
+for (const bancada of ['Exegese e Hermenêutica', 'Concordância e Pesquisa']) {
+  ok(modulo.includes(bancada), `bancada presente: ${bancada}`);
+}
+const labExegese = ler('src/dalet/modules/LaboratorioExegeseModule.tsx');
+ok(labExegese.includes("rotulo: 'Investigação'") && labExegese.includes("rotulo: 'Método'") && labExegese.includes("rotulo: 'Interpretação'"), 'bancada exegese com três camadas');
+ok(labExegese.includes("lazy(() =>") && labExegese.includes('MetodoExegeseConteudo') && labExegese.includes('InterpretacaoConteudo'), 'camadas de exegese preguiçosas');
+const exegeseModulo = ler('src/dalet/modules/ExegeseModule.tsx');
+ok(exegeseModulo.includes("code: 'camada:metodo'") && exegeseModulo.includes("onNavigateModule('laboratorio-exegese')"), 'tela antiga de Exegese cai na camada Método');
+const hermeneuticaModulo = ler('src/dalet/modules/LaboratorioHermeneuticaModule.tsx');
+ok(hermeneuticaModulo.includes("code: 'camada:interpretacao'"), 'tela antiga de Hermenêutica cai na camada Interpretação');
+const strongModulo = ler('src/dalet/modules/DicionarioStrongModule.tsx');
+ok(strongModulo.includes("rotulo: 'Verbete Strong'") && strongModulo.includes("rotulo: 'Léxico Hebraico'") && strongModulo.includes("rotulo: 'Léxico Grego'"), 'Strong com léxicos como camadas');
+const lexicoHeb = ler('src/dalet/modules/LexicoHebraicoModule.tsx');
+const lexicoGre = ler('src/dalet/modules/LexicoGregoModule.tsx');
+ok(lexicoHeb.includes("camada:lexico-hebraico") && lexicoGre.includes("camada:lexico-grego"), 'telas antigas dos léxicos caem no Strong');
+const concordanciaModulo = ler('src/dalet/modules/ConcordanciaBiblicaModule.tsx');
+ok(concordanciaModulo.includes("rotulo: 'Ocorrências'") && concordanciaModulo.includes("rotulo: 'Pesquisa avançada'"), 'concordância e pesquisa na mesma bancada');
+ok(concordanciaModulo.includes('initialTerm={') && concordanciaModulo.includes('initialStrongFilter={'), 'termo pedido abre já buscado na concordância');
+const pesquisaModulo = ler('src/dalet/modules/PesquisaAvancadaModule.tsx');
+const pesquisaCamada = ler('src/dalet/centro/PesquisaCamada.tsx');
+ok(pesquisaModulo.includes("code: 'camada:pesquisa'") && pesquisaModulo.includes("onNavigateModule("), 'tela antiga de Pesquisa cai na bancada preservando o termo');
+ok(!pesquisaCamada.includes('Ocorrências relacionadas') && !pesquisaCamada.includes('Tradução / Edição'), 'filtros mortos fora da pesquisa');
+const servicoBusca = ler('src/dalet/services/advancedSearchService.ts');
+ok(!servicoBusca.includes("id: 'tema'") && !servicoBusca.includes("id: 'referencias-cruzadas'"), 'modos tema e cruzadas fora da pesquisa');
+const comparadorModulo = ler('src/dalet/modules/ComparadorTraducoesModule.tsx');
+ok(comparadorModulo.includes("onNavigateModule('leitura-biblica')"), 'comparador aposentado cai no Leitor');
+ok(interlinear.includes("initialDestino?.tipo !== 'versiculo'") && interlinear.includes('setBookId(initialDestino.bookId)'), 'interlinear abre no versículo exato pedido');
+ok(!inicio.includes('id="inicio-strong"') && inicio.includes('id="inicio-centro"'), 'inicial sem cartão solto do Strong, com porta do Centro');
+ok(!inicio.includes("moduleId: 'pesquisa-avancada'"), 'inicial sem atalho solto de Pesquisa');
+ok(!descobrir.includes("moduleId: 'dicionario-strong',\n    kicker") && !descobrir.includes("moduleId: 'pesquisa-avancada',\n    kicker"), 'Descobrir sem cartões soltos de Strong e Pesquisa');
+ok(!menuDados.includes("id: 'nav-nomes'"), 'Nomes mora no Centro, sem porta no menu História');
+const latim = ler('src/dalet/modules/LatimCruzSection.tsx');
+ok(!latim.includes('aba Grego Acadêmico'), 'sem ponteiro morto no Latim');
 
 if (falhas > 0) {
   console.error(`check-centro-estudos: ${falhas} falha(s)`);
