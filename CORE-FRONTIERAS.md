@@ -226,3 +226,39 @@ de referências cruzadas nem o serviço dela), contrato ampliado em
 `core/semanticaContrato.ts` (`PassagemRelacionada`), painel
 preguiçoso. Sem IA e sem ligação temática inventada: só destino real
 da base, fora da contagem da palavra. Baseline inalterada: 78/1.
+
+## Arquitetura lote 1 — cerca fechada (1 jan 2027, LOCAL aguardando aprovação)
+
+Auditoria de 1 jan 2027 achou a cerca vermelha com 22 violações novas
+e 5 pastas sem zona. Este lote fecha a cerca sem mudar tela nem
+comportamento:
+
+- **Pré-carga do destino** saiu de `ui/` para `core/precargaModulo.ts`,
+  junto do registro: a cerca permite `import()` preguiçoso das
+  entradas só ali e no `modulesRegistry.ts`; import estático continua
+  proibido nos dois.
+- **Seções não são entradas**: as seções do Laboratório de Idiomas
+  (cursos com professor, aramaico, latim, história da escrita,
+  enciclopédia de idiomas) saíram de `modules/` para a ferramenta
+  `idiomas/`; os planos guiados do Devocional foram para a
+  ferramenta `devocional/`. Entrada compõe ferramenta; entrada não
+  importa entrada.
+- **Catálogo de pessoas no core** (`core/catalogoPessoas.ts`): tipos e
+  carregadores de Personagens e do Dicionário de Nomes têm dono
+  único; busca ("quem foi X?") e Biblioteca pedem ao core, sem
+  ferramenta importar ferramenta. Lugares antigos reexportam.
+- **Sincronização pelo portal**: Auth e tabelas da conta passam por
+  `dataPortal.authConta/restConta`; nenhum arquivo fora do portal
+  monta URL do Supabase.
+- **Pastas registradas na cerca**: `idiomas`, `devocional`, `oracao`
+  e `sincronizacao` como ferramentas; `centro` como composição
+  (bancadas compõem ferramentas, não importam entrada, ferramenta
+  não importa centro); `player` na zona core (rádio/miniplayer é
+  infraestrutura compartilhada da casca e do Leitor); textos da
+  Pregação (Edwards/Spurgeon) foram para `data/pregacao/`, acervo
+  compartilhado lido pela Pregação e pelos Clássicos da fé.
+
+Resultado: cerca verde, baseline de 105 para **100 arestas** de
+exceção (5 arestas busca/Biblioteca → Personagens/Nomes resolvidas
+pelo catálogo no core) e 1 arquivo com Supabase/REST permitido
+(servidor). Os lotes seguintes encolhem as 100 restantes.

@@ -6,7 +6,7 @@
  * ao abrir a aba Ler — a aba Livros da Bíblia não paga esse peso.
  */
 
-import type { BiblicalCharacterEntry } from '../characters/contracts';
+import type { BiblicalCharacterEntry } from '../core/catalogoPessoas';
 import type { BiblicalCivilizationEntry } from '../civilizations/contracts';
 import type { ClassicContentItem } from '../data/classicSermonsStudies';
 import type { BibliotecaBookEntry } from '../data/bibliotecaBiblicaData';
@@ -50,7 +50,7 @@ export function carregarFontesBiblioteca(): Promise<BibliotecaFontes> {
   if (!fontesCache) {
     fontesCache = Promise.all([
       import('../data/classicSermonsStudies'),
-      import('../characters/characterData').then(async (m) => ({ BIBLICAL_CHARACTERS: await m.carregarPersonagens() })),
+      import('../core/catalogoPessoas').then(async (m) => ({ BIBLICAL_CHARACTERS: await m.carregarPersonagens() })),
       import('../civilizations/civilizationsData'),
       import('../data/bibliotecaBiblicaData'),
       import('../data/bookIntroductions'),

@@ -363,6 +363,50 @@ export function createDataPortal(deps: DataPortalDeps = {}) {
     return requestOrThrow<T>(`${tableName}?${search.toString()}`, options);
   }
 
+  /**
+   * Chamada autenticada da conta (sincronização, lote 1 da
+   * arquitetura, 1 jan 2027): Auth e tabelas com a sessão do
+   * usuário, devolvendo a resposta crua para quem chama tratar
+   * status e mensagens como já fazia. O caminho do REST/Auth mora
+   * só aqui, no portal designado; fora dele ninguém monta URL do
+   * Supabase. Sem configuração, lança a mensagem que a
+   * sincronização já mostrava.
+   */
+  async function chamarConta(
+    prefixo: 'auth/v1' | 'rest/v1',
+    caminho: string,
+    init: RequestInit,
+    accessToken?: string | null,
+  ): Promise<Response> {
+    const config = readConfig();
+    if (!config) throw new Error('Base não configurada neste aparelho.');
+    return fetchFn(`${config.url}/${prefixo}/${caminho.replace(/^\/+/, '')}`, {
+      ...init,
+      headers: {
+        apikey: config.anonKey,
+        'Content-Type': 'application/json',
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        ...((init.headers as Record<string, string> | undefined) ?? {}),
+      },
+    });
+  }
+
+  function authConta(
+    caminho: string,
+    init: RequestInit,
+    accessToken?: string | null,
+  ): Promise<Response> {
+    return chamarConta('auth/v1', caminho, init, accessToken);
+  }
+
+  function restConta(
+    tabelaEQuery: string,
+    init: RequestInit,
+    accessToken?: string | null,
+  ): Promise<Response> {
+    return chamarConta('rest/v1', tabelaEQuery, init, accessToken);
+  }
+
   function clearCache(): void {
     cache.clear();
     inFlight.clear();
@@ -377,6 +421,8 @@ export function createDataPortal(deps: DataPortalDeps = {}) {
     rpcOrThrow,
     table,
     tableOrThrow,
+    authConta,
+    restConta,
     clearCache,
   };
 }

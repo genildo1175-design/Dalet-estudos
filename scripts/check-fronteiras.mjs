@@ -65,7 +65,11 @@ import { coletarGrafoServidor } from './check-servidor.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE_PATH = join(ROOT, 'scripts', 'fronteiras-baseline.json');
 
-const CORE = new Set(['core', 'components', 'navigation', 'registry', 'services', 'types', 'ui', 'interfaces', 'data']);
+// player/ é infraestrutura compartilhada do núcleo (rádio que persiste
+// ao navegar, miniplayer, fundo musical): casca, Leitor e serviços
+// falam com ele; registrado na zona core no lote 1 da arquitetura
+// (1 jan 2027), quando as pastas sem zona entraram na cerca.
+const CORE = new Set(['core', 'components', 'navigation', 'registry', 'services', 'types', 'ui', 'interfaces', 'data', 'player']);
 // Pastas do núcleo antigo que core/ não pode importar (data/ é a ponte
 // temporária até o lote do portal de dados).
 const CORE_ANTIGO = new Set(['components', 'navigation', 'registry', 'services', 'types', 'ui', 'interfaces', 'data']);
@@ -82,7 +86,17 @@ const FEATURE = new Set([
   'exegesis', 'genealogies', 'greek-lexicon', 'hebrew-lexicon', 'hermeneutics', 'interlinear',
   'minha-biblioteca', 'nomes',
   'morphology', 'notes', 'symbolism', 'semantica', 'syntax', 'tabernacle', 'translation-comparator', 'workspace',
+  // Registradas no lote 1 da arquitetura (1 jan 2027): seções do
+  // Laboratório de Idiomas e planos do Devocional saíram de modules/
+  // (entrada não importa entrada); oração e sincronização já eram
+  // ferramentas sem zona na cerca.
+  'idiomas', 'devocional', 'oracao', 'sincronizacao',
 ]);
+// centro/ é composição (bancadas do Centro de Estudos): compõe
+// ferramentas como uma entrada, sem ser módulo da tela. Pode importar
+// ferramenta e core; não importa entrada, e ferramenta não importa
+// centro. Registrado no lote 1 da arquitetura (1 jan 2027).
+const COMPOSICAO = new Set(['centro']);
 
 function zoneOf(path) {
   const parts = path.split('/');
@@ -93,6 +107,7 @@ function zoneOf(path) {
 function kindOf(zone) {
   if (CORE.has(zone)) return 'core';
   if (FEATURE.has(zone)) return 'feature';
+  if (COMPOSICAO.has(zone)) return 'composicao';
   if (zone === 'modules') return 'entry';
   return zone;
 }
@@ -146,9 +161,17 @@ function collect() {
       const dynamic = prefix.startsWith('import(');
       let rule = null;
       if (fromKind === 'entry' && toKind === 'entry' && file !== target) rule = 'entrada->entrada';
-      else if (file === 'src/dalet/core/modulesRegistry.ts' && toKind === 'entry') {
+      else if (
+        (file === 'src/dalet/core/modulesRegistry.ts' ||
+          file === 'src/dalet/core/precargaModulo.ts') &&
+        toKind === 'entry'
+      ) {
+        // Raiz de composição e pré-carga do destino: só import()
+        // preguiçoso do mesmo chunk do registro; estático é proibido.
         if (!dynamic) rule = 'core-registry->entrada-estatico';
-      } else if (fromZone === 'core' && CORE_ANTIGO.has(toZone)) rule = 'core->core-antigo';
+      } else if (fromKind === 'composicao' && toKind === 'entry') rule = 'composicao->entrada';
+      else if (fromKind === 'feature' && toKind === 'composicao') rule = 'feature->composicao';
+      else if (fromZone === 'core' && CORE_ANTIGO.has(toZone)) rule = 'core->core-antigo';
       else if (fromKind === 'core' && (toKind === 'feature' || toKind === 'entry')) rule = 'core->feature';
       else if (fromKind === 'feature' && toKind === 'feature' && fromZone !== toZone) rule = 'feature->feature';
       else if (fromKind === 'feature' && toKind === 'entry') rule = 'feature->entrada';

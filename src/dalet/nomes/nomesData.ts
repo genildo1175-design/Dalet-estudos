@@ -332,73 +332,15 @@
  * eles por `vinculo` quando o destino já existe.
  */
 
-export type TipoNome = 'pessoa' | 'lugar' | 'povo' | 'outro';
+export type {
+  ReferenciaNome,
+  TipoNome,
+  VerbeteNome,
+  VinculoNome,
+} from '../core/catalogoPessoas';
+export { carregarNomes } from '../core/catalogoPessoas';
+import type { TipoNome, VerbeteNome } from '../core/catalogoPessoas';
 
-export interface ReferenciaNome {
-  bookId: string;
-  bookName: string;
-  chapter: number;
-  verse: number;
-  rotulo: string;
-}
-
-export interface VinculoNome {
-  /** Destino já existente no aplicativo; nada de página duplicada. */
-  tipo: 'personagem' | 'povo' | 'genealogias' | 'atlas';
-  id?: string;
-  rotulo: string;
-}
-
-export interface VerbeteNome {
-  id: string;
-  /** Nome como se lê em português (correspondência segura). */
-  nomePt: string;
-  /** Nome como está na fonte de Hitchcock (inglês). */
-  nomeFonte: string;
-  tipo: TipoNome;
-  /** Significado como está na fonte (inglês, domínio público). */
-  significadoFonte: string;
-  /** Tradução do significado por IA, não revisada (selo na tela). */
-  significadoPt: string;
-  /** Original hebraico ou grego, só quando confirmado. */
-  original?: string;
-  transliteracao?: string;
-  /** Número Strong (H/G), só quando a correspondência é segura. */
-  strong?: string;
-  referencias: ReferenciaNome[];
-  vinculo?: VinculoNome;
-  /** Incerteza declarada: remissão da fonte, etimologia debatida. */
-  incerteza?: string;
-}
-
-import { carregarDadosServidor } from '../core/dadosServidor';
-
-/**
- * Base completa no servidor (29 dez 2026): os 2.396 verbetes
- * moram em public/dados/nomes-v1.json, fora do JS. Só baixa ao
- * abrir Nomes, tocar num nome, buscar (complemento) ou perguntar
- * "quem foi"; a cópia fica no aparelho para sem internet depois.
- * O reconhecimento no texto do Leitor segue no índice leve.
- */
-export function carregarNomes(): Promise<VerbeteNome[]> {
-  return carregarDadosServidor<VerbeteNome[]>(
-    'nomes-v1.json',
-    (dados): dados is VerbeteNome[] =>
-      Array.isArray(dados) &&
-      dados.length > 0 &&
-      dados.every(
-        (verbete) =>
-          Boolean(verbete) &&
-          typeof verbete === 'object' &&
-          typeof (verbete as VerbeteNome).id === 'string' &&
-          typeof (verbete as VerbeteNome).nomePt === 'string' &&
-          Array.isArray((verbete as VerbeteNome).referencias),
-      ),
-  );
-}
-
-/** Letras do índice A–Z (português). K, W, X e Y podem ficar sem
- *  verbete neste lote — a tela declara, sem fingir cobertura. */
 export const LETRAS_NOMES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 /** Sem acento e minúsculo, para busca e letra do índice. */

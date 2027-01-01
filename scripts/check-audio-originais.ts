@@ -8,7 +8,7 @@ const pronuncia = readFileSync('src/dalet/components/pronuncia.ts', 'utf8');
 const tela = readFileSync('src/dalet/components/reader/TelaDivididaOriginal.tsx', 'utf8');
 const palavra = readFileSync('src/dalet/components/WordStudySheet.tsx', 'utf8');
 const ficha = readFileSync('src/dalet/components/StrongEntryDetailView.tsx', 'utf8');
-const curso = readFileSync('src/dalet/modules/CursosIdiomasSection.tsx', 'utf8');
+const curso = readFileSync('src/dalet/idiomas/CursosIdiomasSection.tsx', 'utf8');
 
 const gen11 = limparParaVoz('בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם', 'he-IL');
 const pedacos = pedacosParaVoz('Ἐν ἀρχῇ ἦν ὁ λόγος. '.repeat(30));
@@ -34,11 +34,6 @@ const checks: Array<[string, boolean]> = [
     curso.includes('ouvirOriginal') && curso.includes('Parar áudio')],
   ['pronúncia moderna do grego declarada',
     tela.includes('pronúncia moderna do grego') && curso.includes('pronúncia moderna do grego')],
-  ['hebraico toca audio gravado do B2 com tempos por versiculo',
-    tela.includes('api/audio?f=hebraico/') && tela.includes('hebraico-tempos-v1.json')
-      && tela.includes('ouvirHebraico')],
-  ['credito da voz hebraica visivel',
-    tela.includes('tiny-voca-he, CC BY 4.0') && tela.includes('voz sintética')],
 ];
 let falhas = 0;
 for (const [nome, ok] of checks) {

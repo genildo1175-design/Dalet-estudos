@@ -8,8 +8,10 @@
  */
 import { useEffect, useState } from 'react';
 import { abrirVersiculo } from '../core/destinos';
-import type { BiblicalCharacterEntry } from '../characters/contracts';
-import type { VerbeteNome } from '../nomes/nomesData';
+import type {
+  BiblicalCharacterEntry,
+  VerbeteNome,
+} from '../core/catalogoPessoas';
 import type { BuscaDestino } from './buscaTipos';
 import {
   casarNomePessoa,
@@ -42,7 +44,7 @@ export function RespostaDiretaPersonagem({
       setVerbeteNome(null);
       return;
     }
-    void import('../characters/characterData').then(
+    void import('../core/catalogoPessoas').then(
       async ({ carregarPersonagens }) => {
         const personagens = await carregarPersonagens().catch(() => []);
         const casado = casarPersonagem(nome, personagens);
@@ -54,7 +56,7 @@ export function RespostaDiretaPersonagem({
         }
         // Reserva: Dicionário de Nomes, só nome de pessoa e só o que
         // o verbete traz (significado, nota, referências).
-        const { carregarNomes } = await import('../nomes/nomesData');
+        const { carregarNomes } = await import('../core/catalogoPessoas');
         const verbetes = await carregarNomes().catch(() => []);
         if (vivo) setVerbeteNome(casarNomePessoa(nome, verbetes));
       },

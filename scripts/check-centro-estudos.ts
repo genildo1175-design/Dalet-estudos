@@ -276,7 +276,7 @@ ok(!inicio.includes('id="inicio-strong"') && inicio.includes('id="inicio-centro"
 ok(!inicio.includes("moduleId: 'pesquisa-avancada'"), 'inicial sem atalho solto de Pesquisa');
 ok(!descobrir.includes("moduleId: 'dicionario-strong',\n    kicker") && !descobrir.includes("moduleId: 'pesquisa-avancada',\n    kicker"), 'Descobrir sem cartões soltos de Strong e Pesquisa');
 ok(!menuDados.includes("id: 'nav-nomes'"), 'Nomes mora no Centro, sem porta no menu História');
-const latim = ler('src/dalet/modules/LatimCruzSection.tsx');
+const latim = ler('src/dalet/idiomas/LatimCruzSection.tsx');
 ok(!latim.includes('aba Grego Acadêmico'), 'sem ponteiro morto no Latim');
 
 if (falhas > 0) {

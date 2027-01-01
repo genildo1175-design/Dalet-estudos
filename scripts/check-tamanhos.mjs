@@ -21,7 +21,7 @@ const TETOS = [
   ['React (vendor)', /^vendor-react-[^.]+\.js$/, 240_000, 75_000],
   ['página inicial', /^InicioModule-[^.]+\.js$/, 60_000, 17_000],
   ['Leitor', /^LeituraBiblicaModule-[^.]+\.js$/, 205_000, 60_000],
-  ['carregador de Nomes (base no servidor)', /^nomesData-[^.]+\.js$/, 10_000, 4_000],
+  ['carregador de Personagens/Nomes (base no servidor)', /^catalogoPessoas-[^.]+\.js$/, 10_000, 4_000],
   ['comentários clássicos', /^classicCommentary-[^.]+\.js$/, 390_000, 135_000],
   ['CSS da entrada', /^index-[^.]+\.css$/, 265_000, 42_000],
 ];

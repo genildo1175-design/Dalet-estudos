@@ -74,7 +74,7 @@ import imgCentralOracao from '../../assets/images/central-oracao-banner.webp';
 // após uma falha, em vez de repetir o erro guardado do lazy.
 const criarQuizBiblico = () => lazy(() => import('../components/QuizBiblico'));
 import { ligarRadio } from '../player/radioDalet';
-import { propsPrecarga } from '../ui/precargaModulo';
+import { propsPrecarga } from '../core/precargaModulo';
 import { booleanValue, usePersistedState } from '../core/usePersistedState';
 
 // História da Palavra de hoje sob demanda: só baixa ao tocar para

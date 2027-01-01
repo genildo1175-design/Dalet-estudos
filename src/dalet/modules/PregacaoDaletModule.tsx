@@ -4,7 +4,7 @@ import { PlayerDalet, type FaixaPlayer } from '../player/PlayerDalet';
 import { FundoMusical } from '../player/FundoMusical';
 import { abrirVersiculo } from '../core/destinos';
 import type { DaletModuleProps } from '../types/navigation';
-import type { PartePregacao } from '../pregacao/edwardsPecadores';
+import type { PartePregacao } from '../data/pregacao/edwardsPecadores';
 import capaEdwards from '../../assets/images/autores-biblioteca/autor-jonathan-edwards.webp';
 import capaSpurgeon from '../../assets/images/autores-biblioteca/autor-charles-spurgeon.webp';
 
@@ -80,7 +80,7 @@ const PREGACOES: Pregacao[] = [
       { rotulo: 'Isaías 66:24', bookId: 'isa', chapter: 66, verse: 24 },
     ],
     carregarTexto: () =>
-      import('../pregacao/edwardsPecadores').then(
+      import('../data/pregacao/edwardsPecadores').then(
         (m) => m.EDWARDS_PECADORES_PARTES,
       ),
   },
@@ -112,7 +112,7 @@ const PREGACOES: Pregacao[] = [
       { rotulo: 'João 11:26', bookId: 'joa', chapter: 11, verse: 26 },
     ],
     carregarTexto: () =>
-      import('../pregacao/spurgeonLuz').then((m) => m.SPURGEON_LUZ_PARTES),
+      import('../data/pregacao/spurgeonLuz').then((m) => m.SPURGEON_LUZ_PARTES),
   },
 ];
 

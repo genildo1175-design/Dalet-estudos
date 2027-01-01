@@ -138,7 +138,7 @@ async function carregarCompletoSpurgeon(id: string): Promise<{
 } | null> {
   switch (id) {
     case 'spurgeon-luz-natural-espiritual': {
-      const m = await import('../pregacao/spurgeonLuz');
+      const m = await import('../data/pregacao/spurgeonLuz');
       return { abertura: '', partes: m.SPURGEON_LUZ_PARTES, conclusao: '' };
     }
     case 'spurgeon-senhor-meu-pastor':

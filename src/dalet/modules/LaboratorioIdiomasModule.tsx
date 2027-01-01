@@ -4,16 +4,16 @@ import { falarPronuncia } from '../components/pronuncia';
 // Corte de peso lote 1: cada aba acadêmica é um pedaço preguiçoso próprio.
 // Abrir uma aba baixa só ela; as outras não entram no caminho inicial.
 const HistoriaEscritaSection = lazy(() =>
-  import('./HistoriaEscritaSection').then((m) => ({ default: m.HistoriaEscritaSection })),
+  import('../idiomas/HistoriaEscritaSection').then((m) => ({ default: m.HistoriaEscritaSection })),
 );
 const AramaicoBiblicoSection = lazy(() =>
-  import('./AramaicoBiblicoSection').then((m) => ({ default: m.AramaicoBiblicoSection })),
+  import('../idiomas/AramaicoBiblicoSection').then((m) => ({ default: m.AramaicoBiblicoSection })),
 );
 const CursosIdiomasSection = lazy(() =>
-  import('./CursosIdiomasSection').then((m) => ({ default: m.CursosIdiomasSection })),
+  import('../idiomas/CursosIdiomasSection').then((m) => ({ default: m.CursosIdiomasSection })),
 );
 const LatimCruzSection = lazy(() =>
-  import('./LatimCruzSection').then((m) => ({ default: m.LatimCruzSection })),
+  import('../idiomas/LatimCruzSection').then((m) => ({ default: m.LatimCruzSection })),
 );
 import { oneOf, usePersistedState } from '../core/usePersistedState';
 import {

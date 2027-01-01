@@ -8,8 +8,8 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { DALET_MODULES } from '../src/dalet/core/modulesRegistry.ts';
 import { BIBLICAL_BOOKS } from '../src/dalet/core/biblicalBooks.ts';
-import { EDWARDS_PECADORES_PARTES } from '../src/dalet/pregacao/edwardsPecadores.ts';
-import { SPURGEON_LUZ_PARTES } from '../src/dalet/pregacao/spurgeonLuz.ts';
+import { EDWARDS_PECADORES_PARTES } from '../src/dalet/data/pregacao/edwardsPecadores.ts';
+import { SPURGEON_LUZ_PARTES } from '../src/dalet/data/pregacao/spurgeonLuz.ts';
 
 let falhas = 0;
 function check(nome: string, condicao: boolean) {
@@ -74,7 +74,7 @@ check('áudio de Spurgeon leve para o celular (menos de 25 MB)',
 check('áudios versionados em voz masculina', pagina.includes('edwards-pecadores-maos-deus-irado-v2.mp3') && pagina.includes('spurgeon-luz-natural-espiritual-v2.mp3') && pagina.includes('duracaoSegundos: 3166') && pagina.includes('duracaoSegundos: 3396'));
 check('escolha entre as duas pregações na página', pagina.includes('Escolher a pregação') && pagina.includes('spurgeon-luz-natural-espiritual-v2.mp3'));
 const adaptador = readFileSync('src/dalet/biblioteca/bibliotecaAdaptadores.ts', 'utf8');
-check('Sermões de Spurgeon reaproveita o texto da Pregação', adaptador.includes("import('../pregacao/spurgeonLuz')"));
+check('Sermões de Spurgeon reaproveita o texto da Pregação', adaptador.includes("import('../data/pregacao/spurgeonLuz')"));
 
 const refs = [...pagina.matchAll(/bookId: '([^']+)', chapter: (\d+), verse: (\d+)/g)];
 check('trinta referências bíblicas na página', refs.length === 30);

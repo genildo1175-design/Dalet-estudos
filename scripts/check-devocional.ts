@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 let n = 0;
 const check = (nome: string, ok: boolean) => { n++; if (!ok) { console.error('FALHOU:', nome); process.exit(1); } };
-const mod = readFileSync('src/dalet/modules/DevocionalModule.tsx', 'utf8') + readFileSync('src/dalet/modules/devocionalGuiadasPlanos.ts', 'utf8');
+const mod = readFileSync('src/dalet/modules/DevocionalModule.tsx', 'utf8') + readFileSync('src/dalet/devocional/devocionalGuiadasPlanos.ts', 'utf8');
 const menu = readFileSync('src/dalet/core/navigationMenuData.ts', 'utf8');
 const registro = readFileSync('src/dalet/core/modulesRegistry.ts', 'utf8');
 const navegacao = readFileSync('src/dalet/core/navigation.ts', 'utf8');

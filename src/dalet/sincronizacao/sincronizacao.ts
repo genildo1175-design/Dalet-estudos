@@ -4,7 +4,7 @@
  * Auth e tabelas por REST direto, chave anon pública + sessão do usuário.
  * Senha nunca é guardada. Oração privada nasce desligada (opt-in).
  */
-import { getPublicSupabaseConfig } from '../core/dataPortal';
+import { dataPortal } from '../core/dataPortal';
 
 export const SYNC_SESSAO_KEY = 'dalet-sync-sessao-v1';
 export const SYNC_ESTADO_KEY = 'dalet-sync-estado-v1';
@@ -114,18 +114,17 @@ export function juntarOracaoNoCaderno(bruto: string | null, itens: unknown[]): s
   } catch { return bruto ?? ''; }
 }
 
-async function chamar(caminho: string, init: RequestInit, sessao?: SessaoSync | null): Promise<Response> {
-  const config = getPublicSupabaseConfig();
-  if (!config) throw new Error('Base não configurada neste aparelho.');
-  return fetch(`${config.url}${caminho}`, {
-    ...init,
-    headers: {
-      apikey: config.anonKey,
-      'Content-Type': 'application/json',
-      ...(sessao ? { Authorization: `Bearer ${sessao.accessToken}` } : {}),
-      ...(init.headers ?? {}),
-    },
-  });
+/**
+ * Toda chamada da conta passa pelo portal de dados do core
+ * (lote 1 da arquitetura, 1 jan 2027): Auth e tabelas com a
+ * sessão, sem montar URL do Supabase fora do portal designado.
+ */
+function chamarAuth(caminho: string, init: RequestInit, sessao?: SessaoSync | null): Promise<Response> {
+  return dataPortal.authConta(caminho, init, sessao?.accessToken);
+}
+
+function chamarRest(tabelaEQuery: string, init: RequestInit, sessao?: SessaoSync | null): Promise<Response> {
+  return dataPortal.restConta(tabelaEQuery, init, sessao?.accessToken);
 }
 
 /** Mensagens do servidor de conta, sempre em português na tela. */
@@ -178,7 +177,7 @@ export async function adotarSessaoDoLink(): Promise<SessaoSync | null> {
   }
   if (!tokens) return null;
   const parcial: SessaoSync = { ...tokens, email: '', userId: '' };
-  const resposta = await chamar('/auth/v1/user', { method: 'GET' }, parcial);
+  const resposta = await chamarAuth('user', { method: 'GET' }, parcial);
   const dados = await resposta.json().catch(() => ({}));
   history.replaceState(null, '', window.location.pathname + window.location.search);
   if (!resposta.ok || !dados.id) {
@@ -195,7 +194,7 @@ export async function definirSenha(novaSenha: string): Promise<void> {
   if (!inicial) throw new Error('Entre na sua conta para definir a senha.');
   if (novaSenha.length < 6) throw new Error('Senha curta demais. Use pelo menos 6 caracteres.');
   const sessao = await renovarSePreciso(inicial);
-  const resposta = await chamar('/auth/v1/user', {
+  const resposta = await chamarAuth('user', {
     method: 'PUT',
     body: JSON.stringify({ password: novaSenha }),
   }, sessao);
@@ -206,7 +205,7 @@ export async function definirSenha(novaSenha: string): Promise<void> {
 }
 
 export async function entrar(email: string, senha: string): Promise<SessaoSync> {
-  const resposta = await chamar('/auth/v1/token?grant_type=password', {
+  const resposta = await chamarAuth('token?grant_type=password', {
     method: 'POST',
     body: JSON.stringify({ email: email.trim().toLowerCase(), password: senha }),
   });
@@ -228,12 +227,12 @@ export async function entrar(email: string, senha: string): Promise<SessaoSync> 
 export async function sair(): Promise<void> {
   const sessao = sessaoAtual();
   localStorage.removeItem(SYNC_SESSAO_KEY);
-  if (sessao) await chamar('/auth/v1/logout', { method: 'POST' }, sessao).catch(() => undefined);
+  if (sessao) await chamarAuth('logout', { method: 'POST' }, sessao).catch(() => undefined);
 }
 
 async function renovarSePreciso(sessao: SessaoSync): Promise<SessaoSync> {
   if (Date.now() < sessao.expiraEm - 60_000) return sessao;
-  const resposta = await chamar('/auth/v1/token?grant_type=refresh_token', {
+  const resposta = await chamarAuth('token?grant_type=refresh_token', {
     method: 'POST',
     body: JSON.stringify({ refresh_token: sessao.refreshToken }),
   });
@@ -276,7 +275,7 @@ export async function sincronizarAgora(): Promise<ResultadoSync> {
   let conflitos = 0;
 
   // Registra este aparelho (limite de 2 é imposto no banco).
-  const regAparelho = await chamar('/rest/v1/dalet_aparelhos?on_conflict=user_id,aparelho_id', {
+  const regAparelho = await chamarRest('dalet_aparelhos?on_conflict=user_id,aparelho_id', {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
     body: JSON.stringify({
@@ -294,8 +293,8 @@ export async function sincronizarAgora(): Promise<ResultadoSync> {
   }
 
   // Baixa registros principais.
-  const baixa = await chamar(
-    '/rest/v1/dalet_sync_registros?select=tipo,registro_id,conteudo,atualizado_em,apagado_em&order=atualizado_em.asc&limit=1000',
+  const baixa = await chamarRest(
+    'dalet_sync_registros?select=tipo,registro_id,conteudo,atualizado_em,apagado_em&order=atualizado_em.asc&limit=1000',
     { method: 'GET' }, sessao,
   );
   if (!baixa.ok) throw new Error('Não foi possível baixar suas alterações agora.');
@@ -333,13 +332,13 @@ export async function sincronizarAgora(): Promise<ResultadoSync> {
 
   // Oração opt-in: baixa e junta ao Caderno.
   if (comOracao) {
-    await chamar('/rest/v1/dalet_sync_oracao_preferencia?on_conflict=user_id', {
+    await chamarRest('dalet_sync_oracao_preferencia?on_conflict=user_id', {
       method: 'POST',
       headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
       body: JSON.stringify({ user_id: sessao.userId, sincronizar: true, atualizado_em: new Date().toISOString() }),
     }, sessao).catch(() => undefined);
-    const baixaOracao = await chamar(
-      '/rest/v1/dalet_sync_oracao?select=registro_id,conteudo,atualizado_em,apagado_em&limit=1000',
+    const baixaOracao = await chamarRest(
+      'dalet_sync_oracao?select=registro_id,conteudo,atualizado_em,apagado_em&limit=1000',
       { method: 'GET' }, sessao,
     );
     if (baixaOracao.ok) {
@@ -363,7 +362,7 @@ export async function sincronizarAgora(): Promise<ResultadoSync> {
     }
     const h = hash(valor);
     if (estado[chave]?.hash === h) continue;
-    const envio = await chamar('/rest/v1/dalet_sync_registros?on_conflict=user_id,tipo,registro_id', {
+    const envio = await chamarRest('dalet_sync_registros?on_conflict=user_id,tipo,registro_id', {
       method: 'POST',
       headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
       body: JSON.stringify({
@@ -389,7 +388,7 @@ export async function sincronizarAgora(): Promise<ResultadoSync> {
     const { oracao } = separarCaderno(localStorage.getItem('dalet_caderno_v1'), true);
     for (const item of oracao as Array<Record<string, unknown>>) {
       if (!item.id) continue;
-      await chamar('/rest/v1/dalet_sync_oracao?on_conflict=user_id,registro_id', {
+      await chamarRest('dalet_sync_oracao?on_conflict=user_id,registro_id', {
         method: 'POST',
         headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
         body: JSON.stringify({
@@ -421,8 +420,8 @@ export async function apagarOracaoDaNuvem(): Promise<void> {
   const inicial = sessaoAtual();
   if (!inicial) return;
   const sessao = await renovarSePreciso(inicial);
-  await chamar(`/rest/v1/dalet_sync_oracao?user_id=eq.${sessao.userId}`, { method: 'DELETE' }, sessao);
-  await chamar('/rest/v1/dalet_sync_oracao_preferencia?on_conflict=user_id', {
+  await chamarRest(`dalet_sync_oracao?user_id=eq.${sessao.userId}`, { method: 'DELETE' }, sessao);
+  await chamarRest('dalet_sync_oracao_preferencia?on_conflict=user_id', {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
     body: JSON.stringify({ user_id: sessao.userId, sincronizar: false, atualizado_em: new Date().toISOString() }),
@@ -435,7 +434,7 @@ export async function listarAparelhos(): Promise<AparelhoSync[]> {
   const inicial = sessaoAtual();
   if (!inicial) return [];
   const sessao = await renovarSePreciso(inicial);
-  const resposta = await chamar('/rest/v1/dalet_aparelhos?select=aparelho_id,nome,ultimo_uso_em&ativo=eq.true', { method: 'GET' }, sessao);
+  const resposta = await chamarRest('dalet_aparelhos?select=aparelho_id,nome,ultimo_uso_em&ativo=eq.true', { method: 'GET' }, sessao);
   if (!resposta.ok) return [];
   return (await resposta.json()) as AparelhoSync[];
 }
@@ -444,5 +443,5 @@ export async function removerAparelho(id: string): Promise<void> {
   const inicial = sessaoAtual();
   if (!inicial) return;
   const sessao = await renovarSePreciso(inicial);
-  await chamar(`/rest/v1/dalet_aparelhos?user_id=eq.${sessao.userId}&aparelho_id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' }, sessao);
+  await chamarRest(`dalet_aparelhos?user_id=eq.${sessao.userId}&aparelho_id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' }, sessao);
 }

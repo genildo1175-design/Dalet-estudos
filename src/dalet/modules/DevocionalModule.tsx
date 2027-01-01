@@ -2,7 +2,7 @@ import { Children, isValidElement, useCallback, useEffect, useMemo, useRef, useS
 import { createPortal } from 'react-dom';
 import type { DaletModuleProps } from '../types/navigation';
 import { abrirCentralOracao, abrirVersiculo } from '../core/destinos';
-import { propsPrecarga } from '../ui/precargaModulo';
+import { propsPrecarga } from '../core/precargaModulo';
 import { useModoApp } from '../core/modoApp';
 import { getBiblicalTextService } from '../services/biblicalTextService';
 import { NavegacaoEditorialRevista } from '../components/NavegacaoEditorialRevista';
@@ -523,7 +523,7 @@ const PLANOS_LONGOS_META = [
   { id: 'dev-plano-oracao', nome: '30 dias de oração' },
   { id: 'dev-plano-perseveranca', nome: '30 dias de perseverança' },
 ];
-type AreasPreguicosas = typeof import('./devocionalGuiadasPlanos');
+type AreasPreguicosas = typeof import('../devocional/devocionalGuiadasPlanos');
 
 const PLANOS: { nome: string; descricao: string; dias: number[] }[] = [
   { nome: 'Sete manhãs com Deus', descricao: 'A semana completa, um dia de cada vez.', dias: [1, 2, 3, 4, 5, 6, 7] },
@@ -667,7 +667,7 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool, initi
   const carregarAreas = useCallback(() => {
     if (carregandoAreas.current) return;
     carregandoAreas.current = true;
-    import('./devocionalGuiadasPlanos').then(setAreas).catch(() => { carregandoAreas.current = false; });
+    import('../devocional/devocionalGuiadasPlanos').then(setAreas).catch(() => { carregandoAreas.current = false; });
   }, []);
   // Só o acionado carrega: aproximação da área, destino exato ou âncora.
   useEffect(() => {

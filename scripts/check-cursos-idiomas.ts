@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-const secao = readFileSync('src/dalet/modules/CursosIdiomasSection.tsx', 'utf8');
+const secao = readFileSync('src/dalet/idiomas/CursosIdiomasSection.tsx', 'utf8');
 const lab = readFileSync('src/dalet/modules/LaboratorioIdiomasModule.tsx', 'utf8');
 let ok = 0;
 const confere = (nome: string, cond: boolean) => {
@@ -9,7 +9,7 @@ const confere = (nome: string, cond: boolean) => {
 };
 
 confere('aba Cursos Interativos no Laboratório', lab.includes('Cursos Interativos') && lab.includes("activeArea === 'cursos'"));
-confere('seção preguiçosa', lab.includes("import('./CursosIdiomasSection')"));
+confere('seção preguiçosa', lab.includes("import('../idiomas/CursosIdiomasSection')"));
 confere('dados só ao abrir o idioma', secao.includes('/dados/cursos/') && secao.includes('carregarCurso'));
 confere('Momento Conversação', secao.includes('Momento Conversação') && secao.includes('Sua vez de responder'));
 confere('áudio de ensino', secao.includes('Ouvir explicação') && secao.includes('falarPronuncia'));

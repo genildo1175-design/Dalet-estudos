@@ -25,7 +25,7 @@ import type { JourneyMap } from '../atlas/journeyMaps';
 import type { BibliotecaFontes } from '../biblioteca/bibliotecaCatalogo';
 import type { BibliotecaItem } from '../biblioteca/bibliotecaTipos';
 import type { BiblicalFeastEntry, BiblicalMonthEntry } from '../calendar/contracts';
-import type { BiblicalCharacterEntry } from '../characters/contracts';
+import type { BiblicalCharacterEntry } from '../core/catalogoPessoas';
 import type { ChronologyEventRecord } from '../chronology/contracts';
 import type { BiblicalCivilizationEntry } from '../civilizations/contracts';
 import type { BiblicalBook } from '../data/biblicalBooks';
@@ -251,7 +251,7 @@ async function montarIndice(complemento = false): Promise<IndiceEstatico> {
     import('../data/bookIntroductions'),
     import('../biblioteca/bibliotecaCatalogo'),
     import('../biblioteca/bibliotecaTipos'),
-    import('../characters/characterData'),
+    import('../core/catalogoPessoas'),
     import('../atlas/biblePlacesData'),
     import('../atlas/journeyMaps'),
     import('../atlas/atlasTimeline'),
@@ -262,7 +262,7 @@ async function montarIndice(complemento = false): Promise<IndiceEstatico> {
     import('../symbolism/symbolismData'),
     import('../tabernacle/tabernacleData'),
     import('../genealogies/genealogyData'),
-    complemento ? import('../nomes/nomesData').then((m) => m.carregarNomes().catch(() => [])) : Promise.resolve(null),
+    complemento ? import('../core/catalogoPessoas').then((m) => m.carregarNomes().catch(() => [])) : Promise.resolve(null),
     import('../services/quizService'),
     import('../registry/modulesRegistry'),
   ]);

@@ -32,7 +32,7 @@ import { guardarRetornoRevista } from '../components/retornoRevista';
 import { SumarioRevista } from '../ui/SumarioRevista';
 import { FundoMusical } from '../player/FundoMusical';
 import { getBiblicalTextService } from '../services/biblicalTextService';
-import { propsPrecarga } from '../ui/precargaModulo';
+import { propsPrecarga } from '../core/precargaModulo';
 
 // Editor do Caderno sob demanda: a Central abre leve e só baixa
 // o editor quando a pessoa vai escrever — sem editor paralelo.

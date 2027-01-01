@@ -3,11 +3,11 @@
  * (1741) nos Clássicos da fé — mesmo texto completo já
  * publicado na seção Pregação, sem duplicar o conteúdo:
  * este adaptador só importa as partes de
- * ../../pregacao/edwardsPecadores e monta o formato da
+ * ../../data/pregacao/edwardsPecadores e monta o formato da
  * leitura da Biblioteca. Um texto só, dois lugares.
  */
 import type { ClassicoTextoCompleto } from '../classicosTextoCompleto';
-import { EDWARDS_PECADORES_PARTES } from '../../pregacao/edwardsPecadores';
+import { EDWARDS_PECADORES_PARTES } from '../../data/pregacao/edwardsPecadores';
 
 const texto: ClassicoTextoCompleto = {
   abertura: '',
