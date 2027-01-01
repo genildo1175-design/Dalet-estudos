@@ -1284,7 +1284,7 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool, initi
     setProgresso((atual) => {
       const feitos = { ...atual.feitos };
       if (feitoNesteMes(feitos[dia.id])) delete feitos[dia.id];
-      else const h = new Date(); feitos[dia.id] = `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, '0')}-${String(h.getDate()).padStart(2, '0')}`;
+      else { const h = new Date(); feitos[dia.id] = `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, '0')}-${String(h.getDate()).padStart(2, '0')}`; }
       const novo = { feitos, planos: atual.planos };
       try { window.localStorage.setItem(CHAVE_PROGRESSO, JSON.stringify(novo)); } catch { /* vale em memória */ }
       return novo;
