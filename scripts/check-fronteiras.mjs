@@ -16,17 +16,20 @@
  *   services, types, ui, interfaces, data). A ponte temporária para data/
  *   foi resolvida no Lote 3 (catálogo dos 66 livros mora em core/).
  * - entrada (modules/): um arquivo por módulo; entrada NÃO importa outra entrada.
- * - feature (ferramentas/domínios): archaeology, assistant, atlas, biblioteca,
- *   busca, calendar, characters, chronology, civilizations, linha-do-tempo,
+ * - feature (ferramentas/domínios): archaeology, atlas, biblioteca,
+ *   calendar, characters, chronology, civilizations, linha-do-tempo,
  *   minha-biblioteca (contrato e adaptadores somente leitura da Minha Biblioteca),
  *   concordance, cross-references, exegesis, genealogies, greek-lexicon,
  *   hebrew-lexicon, hermeneutics, interlinear, morphology, notes, symbolism,
  *   semantica, syntax, tabernacle, translation-comparator.
  *   Feature NÃO importa outra feature nem entrada; fala com o core.
- * - composicao: centro/ (bancadas do Centro de Estudos) e workspace/
- *   (ambiente multijanelas: o hospedeiro e os adaptadores de painel
- *   compõem as vistas das ferramentas, como as bancadas compõem as
- *   camadas — arquitetura lote 4, 1 jan 2027). Composição pode
+ * - composicao: centro/ (bancadas do Centro de Estudos), workspace/
+ *   (ambiente multijanelas — arquitetura lote 4, 1 jan 2027), busca/
+ *   (busca universal: o índice agrega o acervo de todas as ferramentas)
+ *   e assistant/ (assistente: a recuperação agrega as fontes verificáveis
+ *   de todas as ferramentas — arquitetura lote 6, 1 jan 2027).
+ *   Agregador não é ferramenta: ele compõe as outras, sem base própria
+ *   de conteúdo. Composição pode
  *   importar ferramenta e core; NÃO importa entrada, e ferramenta
  *   nem core importam composição. As dívidas que restam dessa
  *   fronteira (4 painéis importando módulo de entrada e o cabeçalho
@@ -90,7 +93,7 @@ const DONO_STRONG = 'src/dalet/core/strongService.ts';
 // 66 livros, contrato compartilhado entre tela e api/ (15 dez 2026).
 const CATALOGO_SERVIDOR = 'src/dalet/core/biblicalBooks.ts';
 const FEATURE = new Set([
-  'archaeology', 'assistant', 'atlas', 'biblioteca', 'busca', 'calendar', 'characters',
+  'archaeology', 'atlas', 'biblioteca', 'calendar', 'characters',
   'chronology', 'civilizations', 'linha-do-tempo', 'concordance', 'cross-references',
   'exegesis', 'genealogies', 'greek-lexicon', 'hebrew-lexicon', 'hermeneutics', 'interlinear',
   'minha-biblioteca', 'nomes',
@@ -101,15 +104,19 @@ const FEATURE = new Set([
   // ferramentas sem zona na cerca.
   'idiomas', 'devocional', 'oracao', 'sincronizacao',
 ]);
-// centro/ e workspace/ são composição: compõem ferramentas como uma
-// entrada, sem ser módulo da tela. Podem importar ferramenta e core;
-// não importam entrada, e ferramenta nem core importam composição.
-// centro registrado no lote 1 da arquitetura (1 jan 2027); workspace
-// no lote 4 (1 jan 2027): o ambiente multijanelas não é uma
-// ferramenta — o hospedeiro e os adaptadores em panels/ só compõem
-// as vistas que cada ferramenta já expõe (ConcordanceView,
-// GreekLexiconView, ExegesisLabView…), sem base nem regra próprias.
-const COMPOSICAO = new Set(['centro', 'workspace']);
+// centro/, workspace/, busca/ e assistant/ são composição: compõem
+// ferramentas como uma entrada, sem ser módulo da tela. Podem importar
+// ferramenta e core; não importam entrada, e ferramenta nem core
+// importam composição. centro registrado no lote 1 da arquitetura
+// (1 jan 2027); workspace no lote 4 (1 jan 2027): o ambiente
+// multijanelas não é uma ferramenta — o hospedeiro e os adaptadores em
+// panels/ só compõem as vistas que cada ferramenta já expõe. busca/ e
+// assistant/ no lote 6 (1 jan 2027): busca universal e assistente são
+// agregadores por desenho — o índice estático/local da busca e a
+// recuperação de fontes do assistente leem o acervo/provedores de
+// todas as ferramentas; nenhuma ferramenta importa busca/assistant
+// (conferido: só entradas e o painel do Workspace os compõem).
+const COMPOSICAO = new Set(['centro', 'workspace', 'busca', 'assistant']);
 
 function zoneOf(path) {
   const parts = path.split('/');

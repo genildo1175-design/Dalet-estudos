@@ -76,18 +76,23 @@ cada parte:
 
 - **Entrada** (`modules/`): um arquivo por módulo da tela (34 módulos). A entrada
   compõe a sua ferramenta e o core; entrada não importa outra entrada.
-- **Ferramenta/domínio (feature)**: `archaeology`, `assistant`, `atlas`,
-  `biblioteca`, `busca`, `calendar`, `characters`, `chronology`, `civilizations`,
+- **Ferramenta/domínio (feature)**: `archaeology`, `atlas`,
+  `biblioteca`, `calendar`, `characters`, `chronology`, `civilizations`,
   `commentary-library`, `concordance`, `cross-references`, `exegesis`,
   `genealogies`, `greek-lexicon`, `hebrew-lexicon`, `hermeneutics`,
   `interlinear`, `morphology`, `notes`, `symbolism`, `syntax`, `tabernacle`,
   `translation-comparator`. Várias já têm `contracts.ts` e provedor
   próprios — é o desenho certo, ainda não uniforme.
 - **Composição**: `centro/` (bancadas do Centro de Estudos, lote 1 da
-  arquitetura) e `workspace/` (ambiente multijanelas, lote 4). Composição
-  compõe as vistas das ferramentas como uma entrada, sem ser módulo da
-  tela e sem base nem regra próprias: pode importar ferramenta e core;
-  não importa entrada, e ferramenta nem core importam composição.
+  arquitetura), `workspace/` (ambiente multijanelas, lote 4), `busca/`
+  (busca universal) e `assistant/` (assistente), estes dois no lote 6.
+  Composição compõe as vistas/acervos das ferramentas como uma entrada,
+  sem ser módulo da tela e sem base de conteúdo própria: pode importar
+  ferramenta e core; não importa entrada, e ferramenta nem core
+  importam composição. Busca universal e assistente são agregadores por
+  desenho — o índice da busca e a recuperação de fontes do assistente
+  leem todas as ferramentas; nenhuma ferramenta os importa (só entradas
+  e o painel do Workspace os compõem).
 - **Servidor** (`api/`): fronteira limpa, chave de IA só no servidor. De `src/`
   só pode importar a zona `data` (acervo compartilhado) e o catálogo dos
   66 livros do core (`core/biblicalBooks.ts`, contrato compartilhado).
@@ -101,7 +106,8 @@ cada parte:
 3. `core/` não importa as pastas do núcleo antigo (`components`, `navigation`,
    `registry`, `services`, `types`, `ui`, `interfaces`, `data`).
 4. Ferramenta não importa outra ferramenta nem entrada; fala com o core.
-   Composição (`centro/`, `workspace/`) pode importar ferramenta e core;
+   Composição (`centro/`, `workspace/`, `busca/`, `assistant/`) pode
+   importar ferramenta e core;
    composição não importa entrada, e ferramenta nem core importam
    composição (`core->composicao` entrou na cerca no lote 4).
 5. `api/` só importa `data` de `src/` e o catálogo `core/biblicalBooks.ts`.
@@ -179,9 +185,13 @@ e `data/povos/tipos.ts`, junto dos textos completos dos povos) e os
 contratos do Workspace para o core (`core/workspaceContrato.ts`),
 resolvendo Biblioteca→Povos (2), busca→tipos de Povos (1) e cabeçalho
 do Leitor→tipos do Workspace (1), e deixando **38/1**; lugares antigos
-reexportam, nenhum arquivo apagado. Restam ainda os agregadores busca
-universal (22 arestas) e assistente (10) e VerseScopeSheet→exegese (2),
-além das 5 acima, para os próximos lotes.
+reexportam, nenhum arquivo apagado. O lote 6 registrou `busca/` e
+`assistant/` como composição — agregadores por desenho, como o
+Workspace no lote 4 — resolvendo por desenho as 31 arestas
+agregador→ferramenta (busca 21, assistente 10) e deixando **7/1**.
+Restam só dívidas reais e nomeadas: 4 painéis importando módulo de
+entrada inteiro, o cabeçalho do Leitor importando o menu do Workspace
+e VerseScopeSheet→exegese (2), para os próximos lotes.
 
 A cerca falha se surgir violação nova **e** se uma exceção da baseline sumir sem
 ser removida dela — ou seja, exceção resolvida tem que sair da lista, e a lista
