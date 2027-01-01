@@ -3,7 +3,10 @@ import {
   executeAdvancedSearch,
   type AdvancedSearchResultItem,
 } from './advancedSearchService';
-import { dataPortal } from '../core/dataPortal';
+import {
+  linhasInterlinearCapitulo,
+  linhasInterlinearVersiculo,
+} from '../core/interlinearArquivos';
 import { createInterlinearProvider } from '../core/interlinearService';
 import {
   strongService,
@@ -15,7 +18,7 @@ import {
  * Estudo da palavra clicada no Leitor + ocorrências dos Strong do
  * versículo. Tudo com dados reais do Supabase, reutilizando o que já
  * existe: RPC dalet_concordance_search (via executeAdvancedSearch, como
- * a Pesquisa Avançada), interlinear_words (via interlinearProvider) e
+ * a Pesquisa Avançada), interlinear em arquivos por livro e
  * strong_entries. Nada é inventado: sem base, o retorno é vazio com
  * mensagem honesta.
  */
@@ -222,36 +225,24 @@ export async function fetchChapterWordStrongCodes(
   chapter: number,
   verses: { number: number; text: string }[],
 ): Promise<Map<string, string>> {
-  if (!dataPortal.isConfigured() || verses.length === 0) return new Map();
+  if (verses.length === 0) return new Map();
   try {
-    const params = new URLSearchParams({
-      select: 'verse,token_order,strong_number,lexical_meaning,part_of_speech',
-      book_id: `eq.${bookId}`,
-      chapter: `eq.${chapter}`,
-      order: 'verse.asc,token_order.asc',
-      // Salmo 119 é o capítulo mais longo (~2,5 mil tokens).
-      limit: '5000',
-    });
-    const resultado = await dataPortal.table<
-      {
-        verse: number;
-        strong_number: string | null;
-        lexical_meaning: string | null;
-        part_of_speech: string | null;
-      }[]
-    >('interlinear_words', params);
-    if (resultado.status !== 'ok') return new Map();
+    // Capítulo inteiro do arquivo do livro (Salmo 119 passa de 2,5 mil
+    // tokens; a consulta antiga truncava no teto de 1.000 do PostgREST).
+    const linhas = await linhasInterlinearCapitulo(bookId, chapter);
     const tokensByVerse = new Map<number, OrderedInterlinearToken[]>();
-    for (const row of resultado.data) {
-      const code = (row.strong_number ?? '').trim().toUpperCase();
-      if (!code) continue;
-      const list = tokensByVerse.get(row.verse) ?? [];
-      list.push({
-        code,
-        partOfSpeech: row.part_of_speech ?? '',
-        lexicalMeaning: row.lexical_meaning ?? '',
-      });
-      tokensByVerse.set(row.verse, list);
+    for (const rows of linhas.values()) {
+      for (const row of rows) {
+        const code = (row.strong_number ?? '').trim().toUpperCase();
+        if (!code) continue;
+        const list = tokensByVerse.get(row.verse) ?? [];
+        list.push({
+          code,
+          partOfSpeech: row.part_of_speech ?? '',
+          lexicalMeaning: row.lexical_meaning ?? '',
+        });
+        tokensByVerse.set(row.verse, list);
+      }
     }
     return buildChapterWordStrongCodes(verses, tokensByVerse);
   } catch {
@@ -336,27 +327,15 @@ export async function fetchStrongOccurrenceHighlights(
   const out: Record<string, number[]> = {};
   for (const target of targets) out[target.id] = [];
   const code = strongCode.trim().toUpperCase();
-  if (!dataPortal.isConfigured() || targets.length === 0 || !code) return out;
+  if (targets.length === 0 || !code) return out;
   await Promise.all(
     targets.map(async (target) => {
       try {
-        const params = new URLSearchParams({
-          select: 'token_order,strong_number,lexical_meaning,part_of_speech',
-          book_id: `eq.${target.bookId}`,
-          chapter: `eq.${target.chapter}`,
-          verse: `eq.${target.verse}`,
-          order: 'token_order.asc',
-          limit: '200',
-        });
-        const resultado = await dataPortal.table<
-          {
-            strong_number: string | null;
-            lexical_meaning: string | null;
-            part_of_speech: string | null;
-          }[]
-        >('interlinear_words', params);
-        if (resultado.status !== 'ok') return;
-        const rows = resultado.data;
+        const rows = await linhasInterlinearVersiculo(
+          target.bookId,
+          target.chapter,
+          target.verse,
+        );
         const tokens: OrderedInterlinearToken[] = [];
         for (const row of rows) {
           const tokenCode = (row.strong_number ?? '').trim().toUpperCase();

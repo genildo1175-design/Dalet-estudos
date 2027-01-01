@@ -214,7 +214,7 @@ async function main() {
     check('seções do verbete no sumário único do módulo', modulo.includes('SECOES_VERBETE_STRONG'));
     check('um sumário só: verbete sem barra nem manchete próprias', !pagina.includes('SumarioRevista') && !pagina.includes('NavegacaoEditorialRevista') && !pagina.includes('CabecalhoRevista'));
     check('uma navegação editorial só no módulo', (modulo.match(/<NavegacaoEditorialRevista/g) ?? []).length === 1);
-    check('ocorrências reais do interlinear por código', pagina.includes("strong_number: `eq.${entry.code}`"));
+    check('ocorrências reais do interlinear por código', pagina.includes('ocorrenciasInterlinear(entry.code)'));
     check('anterior e próximo do verbete', pagina.includes('prevCode') && pagina.includes('nextCode'));
     check('três artes distintas sem repetir na página', pagina.includes('[0, 2, 4]'));
     check('índice com banner e manchete do padrão enciclopédia', modulo.includes('imgBannerStrong') && modulo.includes('CabecalhoRevista'));

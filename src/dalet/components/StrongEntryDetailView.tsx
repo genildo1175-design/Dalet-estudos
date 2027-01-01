@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BIBLICAL_BOOKS } from '../core/biblicalBooks';
-import { dataPortal } from '../core/dataPortal';
+import {
+  ocorrenciasInterlinear,
+  type OcorrenciaInterlinear,
+} from '../core/interlinearArquivos';
 import {
   GREEK_MAX_ID,
   HEBREW_MAX_ID,
@@ -26,18 +29,7 @@ export const SECOES_VERBETE_STRONG = [
 ];
 const PAGINA_OCORRENCIAS = 60;
 
-interface LinhaOcorrencia {
-  book_id: string;
-  chapter: number;
-  verse: number;
-  token_order: number;
-  original_word: string;
-  transliteration: string | null;
-  morphology_code: string | null;
-  morphology: string | null;
-  lexical_meaning: string | null;
-  part_of_speech: string | null;
-}
+type LinhaOcorrencia = OcorrenciaInterlinear;
 
 const Arte = ({ src }: { src: string }) => (
   <figure className="overflow-hidden rounded-lg border border-[var(--dalet-border)]">
@@ -74,24 +66,24 @@ export function StrongEntryDetailView({ entry, onBack, rotuloVoltar, onSelectStr
 
   const buscar = useCallback(async (offset: number) => {
     setCarregando(true);
-    const params = new URLSearchParams({
-      select: 'book_id,chapter,verse,token_order,original_word,transliteration,morphology_code,morphology,lexical_meaning,part_of_speech',
-      strong_number: `eq.${entry.code}`,
-      order: 'book_id.asc,chapter.asc,verse.asc,token_order.asc',
-      limit: String(PAGINA_OCORRENCIAS),
-      offset: String(offset),
-    });
-    const r = await dataPortal.table<LinhaOcorrencia[]>('interlinear_words', params);
-    setCarregando(false);
-    if (r.status !== 'ok') { setFalhou(true); return; }
-    setFalhou(false);
-    setOcorrencias((antes) => (offset === 0 ? r.data : [...antes, ...r.data]));
-    if (r.data.length < PAGINA_OCORRENCIAS) setEsgotou(true);
+    try {
+      // Índice de ocorrências em arquivo (faixa de 500 códigos),
+      // em ordem canônica; a página de 60 é recortada aqui.
+      const todas = await ocorrenciasInterlinear(entry.code);
+      const pagina = todas.slice(offset, offset + PAGINA_OCORRENCIAS);
+      setFalhou(false);
+      setOcorrencias((antes) => (offset === 0 ? pagina : [...antes, ...pagina]));
+      if (offset + pagina.length >= todas.length) setEsgotou(true);
+    } catch {
+      setFalhou(true);
+    } finally {
+      setCarregando(false);
+    }
   }, [entry.code]);
 
   useEffect(() => {
     setOcorrencias([]); setEsgotou(false); setFalhou(false);
-    if (entry.occurrences.length === 0 && dataPortal.isConfigured()) void buscar(0);
+    if (entry.occurrences.length === 0) void buscar(0);
     // Quem rola até a seção do verbete é o módulo (página única):
     // aqui nada de voltar ao topo, para não brigar com a rolagem.
   }, [entry.code, entry.occurrences.length, buscar]);

@@ -3,14 +3,14 @@
  * livro/capítulo/versículo tocado, só com as bases reais do Dalet:
  * - texto ARC do versículo e tamanho do capítulo (biblicalTextService);
  * - palavras-chave do capítulo no original, contadas dos tokens do
- *   interlinear (interlinear_words) e traduzidas pela base Strong PT
+ *   interlinear (arquivos por livro) e traduzidas pela base Strong PT
  *   (strong_entries.definition_pt, selo PT · IA);
  * - passagens relacionadas (referências cruzadas reais, OpenBible).
  * A ficha do livro (autor/época/tema) vive em data/bookIntroductions.
  * Sem rede/base, cada seção volta vazia e a tela mostra o estado
  * honesto — nada é inventado.
  */
-import { dataPortal } from '../core/dataPortal';
+import { linhasInterlinearCapitulo } from '../core/interlinearArquivos';
 import { strongService } from '../core/strongService';
 import { getBiblicalTextService } from './biblicalTextService';
 import {
@@ -57,23 +57,13 @@ async function fetchChapterKeywords(
   chapter: number,
   limit = 8,
 ): Promise<ChapterKeyword[]> {
-  if (!dataPortal.isConfigured()) return [];
-  const params = new URLSearchParams({
-    select: 'strong_number,original_word,transliteration',
-    book_id: `eq.${bookId}`,
-    chapter: `eq.${chapter}`,
-    strong_number: 'not.is.null',
-    limit: '6000',
-  });
-  const resultado = await dataPortal.table<
-    Array<{
-      strong_number: string | null;
-      original_word: string;
-      transliteration: string | null;
-    }>
-  >('interlinear_words', params);
-  if (resultado.status !== 'ok') return [];
-  const rows = resultado.data;
+  let rows;
+  try {
+    const linhas = await linhasInterlinearCapitulo(bookId, chapter);
+    rows = [...linhas.values()].flat();
+  } catch {
+    return [];
+  }
 
   const byCode = new Map<
     string,

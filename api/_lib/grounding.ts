@@ -4,7 +4,7 @@
  * Antes de chamar o provedor, o servidor consulta as bases que já
  * existem e monta um contexto curto e verificável:
  * - texto bíblico ARC e CVC (verses / verses_cvc) da referência;
- * - interlinear do versículo (interlinear_words: original,
+ * - interlinear do versículo (arquivo por livro em public/dados/: original,
  *   transliteração, morfologia, Strong);
  * - verbetes Strong em português (strong_entries.definition_pt,
  *   tradução por IA não revisada — rotulada como tal);
@@ -318,27 +318,86 @@ interface InterlinearRow {
   morphology: string | null;
   morphology_code: string | null;
   part_of_speech: string | null;
+  lexical_meaning: string | null;
+}
+
+/**
+ * Interlinear em arquivo estático por livro (1 jan 2027): o servidor
+ * lê o mesmo public/dados/interlinear/<livro>-v1.json que o cliente,
+ * do próprio site, com cache em memória por livro. Sem depender da
+ * tabela interlinear_words do Supabase (291 MB).
+ */
+type TokenBruto = [
+  number, string, number, number, string, number, number, number,
+  number, number, number, string | null, number | null,
+];
+interface LivroInterlinear {
+  vocab: {
+    translit: string[];
+    lexico: string[];
+    classe: string[];
+    morfologia: string[];
+    morfologiaCodigo: string[];
+  };
+  capitulos: Record<string, Record<string, TokenBruto[]>>;
+}
+const cacheLivrosInterlinear = new Map<string, Promise<LivroInterlinear | null>>();
+
+function carregarLivroInterlinear(bookId: string): Promise<LivroInterlinear | null> {
+  let promessa = cacheLivrosInterlinear.get(bookId);
+  if (!promessa) {
+    const origem = process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : 'https://dalet-estudos.vercel.app';
+    promessa = (async () => {
+      try {
+        const res = await fetch(
+          `${origem}/dados/interlinear/${bookId}-v1.json`,
+          { signal: AbortSignal.timeout(8_000) },
+        );
+        if (!res.ok) return null;
+        const envelope = (await res.json()) as {
+          versao?: number;
+          dados?: LivroInterlinear;
+        };
+        return envelope.versao === 1 && envelope.dados ? envelope.dados : null;
+      } catch {
+        return null;
+      }
+    })();
+    cacheLivrosInterlinear.set(bookId, promessa);
+    promessa.then((livro) => {
+      if (!livro && cacheLivrosInterlinear.get(bookId) === promessa) {
+        cacheLivrosInterlinear.delete(bookId);
+      }
+    });
+  }
+  return promessa;
 }
 
 async function fetchInterlinear(
-  config: SupabaseConfig,
+  _config: SupabaseConfig,
   ref: ParsedReference,
 ): Promise<{ lines: string[]; strongCodes: string[] }> {
   if (ref.verse == null) return { lines: [], strongCodes: [] };
-  const params = new URLSearchParams({
-    select:
-      'token_order,original_word,transliteration,strong_number,morphology,morphology_code,part_of_speech',
-    book_id: `eq.${ref.book.id}`,
-    chapter: `eq.${ref.chapter}`,
-    verse: `eq.${ref.verse}`,
-    order: 'token_order.asc',
-    limit: '60',
-  });
-  const rows = await supabaseFetch<InterlinearRow[]>(
-    config,
-    `interlinear_words?${params.toString()}`,
-  );
-  if (!rows || rows.length === 0) return { lines: [], strongCodes: [] };
+  const livro = await carregarLivroInterlinear(ref.book.id);
+  const brutos =
+    livro?.capitulos[String(ref.chapter)]?.[String(ref.verse)] ?? [];
+  const campo = (vocab: string[], idx: number) =>
+    idx >= 0 ? (vocab[idx] ?? null) : null;
+  const rows: InterlinearRow[] = livro
+    ? brutos.slice(0, 60).map((t) => ({
+        token_order: t[0],
+        original_word: t[1],
+        transliteration: campo(livro.vocab.translit, t[2]),
+        strong_number: t[4] || null,
+        lexical_meaning: campo(livro.vocab.lexico, t[5]),
+        part_of_speech: campo(livro.vocab.classe, t[6]),
+        morphology: campo(livro.vocab.morfologia, t[7]),
+        morphology_code: campo(livro.vocab.morfologiaCodigo, t[8]),
+      }))
+    : [];
+  if (rows.length === 0) return { lines: [], strongCodes: [] };
   const language = ref.book.testament === 'AT' ? 'hebraico' : 'grego';
   const tokens = rows.map((row) => {
     const parts = [

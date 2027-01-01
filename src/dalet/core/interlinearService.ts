@@ -1,5 +1,9 @@
 import { BIBLICAL_BOOKS } from './biblicalBooks';
-import { dataPortal, dataResultHttpStatus } from './dataPortal';
+import {
+  linhasInterlinearCapitulo,
+  linhasInterlinearVersiculo,
+  type LinhaInterlinear,
+} from './interlinearArquivos';
 /**
  * Dono único do interlinear no core (arquitetura lote 3, 1 jan 2027).
  *
@@ -7,8 +11,14 @@ import { dataPortal, dataResultHttpStatus } from './dataPortal';
  * Bíblia Interlinear consultam os tokens por aqui, sem o núcleo
  * importar a ferramenta interlinear nem ferramenta importar outra.
  * O lugar antigo (`interlinear/interlinearProvider.ts`) reexporta
- * para nenhum importador quebrar de uma vez. A consulta continua a
- * mesma: portal de dados do core, sem mudar tela nem comportamento.
+ * para nenhum importador quebrar de uma vez.
+ *
+ * Desde 1 jan 2027 os tokens vêm dos arquivos estáticos por livro
+ * (core/interlinearArquivos.ts), exportados sem perda da tabela
+ * interlinear_words do Supabase (291 MB). Mesmos campos, mesma tela;
+ * a tabela continua no Supabase até a exclusão aprovada em etapa
+ * própria. Os campos supabaseConnected/isSupabaseConfigured ficam
+ * no contrato por compatibilidade e valem "base disponível".
  */
 
 export type InterlinearTestament = 'AT' | 'NT';
@@ -82,42 +92,6 @@ export interface InterlinearProvider {
   ): Promise<InterlinearChapterResult>;
 }
 
-/** Linha de public.interlinear_words (só os campos usados aqui). */
-interface InterlinearRow {
-  book_id: string;
-  chapter: number;
-  verse: number;
-  token_order: number;
-  original_word: string;
-  transliteration: string | null;
-  pronunciation: string | null;
-  strong_number: string | null;
-  lexical_meaning: string | null;
-  part_of_speech: string | null;
-  morphology: string | null;
-  morphology_code: string | null;
-  root_word: string | null;
-  portuguese_text: string | null;
-  portuguese_order: number | null;
-}
-
-const INTERLINEAR_COLUMNS = [
-  'book_id',
-  'chapter',
-  'verse',
-  'token_order',
-  'original_word',
-  'transliteration',
-  'pronunciation',
-  'strong_number',
-  'lexical_meaning',
-  'part_of_speech',
-  'morphology',
-  'morphology_code',
-  'root_word',
-  'portuguese_text',
-  'portuguese_order',
-].join(',');
 
 /**
  * Mapeia uma linha do banco para InterlinearWordToken.
@@ -131,7 +105,7 @@ const INTERLINEAR_COLUMNS = [
  * portugueseOrder também é NULL: cai para token_order e o módulo avisa
  * que a ordem portuguesa ainda não está disponível.
  */
-function mapRowToToken(row: InterlinearRow): InterlinearWordToken {
+function mapRowToToken(row: LinhaInterlinear): InterlinearWordToken {
   const order = row.token_order;
   return {
     id: `${row.book_id}-${row.chapter}-${row.verse}-${order}`,
@@ -156,7 +130,8 @@ export function createInterlinearProvider(): InterlinearProvider {
     providerName: 'Bíblia Interlinear Dalet',
 
     isSupabaseConfigured() {
-      return dataPortal.isConfigured();
+      // Base em arquivos estáticos: sempre disponível no servidor.
+      return true;
     },
 
     async getVerse(ref: InterlinearVerseRef): Promise<InterlinearVerseResult> {
@@ -182,47 +157,12 @@ export function createInterlinearProvider(): InterlinearProvider {
         portugueseOrderAvailable: false,
       };
 
-      if (!dataPortal.isConfigured()) {
-        return {
-          ...base,
-          status: 'not_configured',
-          supabaseConnected: false,
-          tokens: [],
-          notice:
-            'Não consegui carregar agora. Exemplo:',
-        };
-      }
-
       try {
-        const params = new URLSearchParams({
-          select: INTERLINEAR_COLUMNS,
-          book_id: `eq.${ref.bookId}`,
-          chapter: `eq.${ref.chapter}`,
-          verse: `eq.${ref.verse}`,
-          order: 'token_order.asc',
-          limit: '200',
-        });
-        const resultado = await dataPortal.table<InterlinearRow[]>(
-          'interlinear_words',
-          params,
+        const rows = await linhasInterlinearVersiculo(
+          ref.bookId,
+          ref.chapter,
+          ref.verse,
         );
-
-        if (resultado.status === 'error' && resultado.error.kind !== 'http') {
-          throw resultado.error;
-        }
-        if (resultado.status !== 'ok') {
-          const status = dataResultHttpStatus(resultado);
-          return {
-            ...base,
-            status: 'error',
-            supabaseConnected: true,
-            tokens: [],
-            notice: 'Não consegui carregar o interlinear agora. Tente de novo.',
-            error: 'Não consegui carregar o interlinear agora.',
-          };
-        }
-
-        const rows = resultado.data;
         const tokens = rows.map(mapRowToToken);
         const portugueseTranslationAvailable = rows.some(
           (r) => r.portuguese_text !== null && r.portuguese_text.trim() !== '',
@@ -261,59 +201,21 @@ export function createInterlinearProvider(): InterlinearProvider {
       bookId: string,
       chapter: number,
     ): Promise<InterlinearChapterResult> {
-      if (!dataPortal.isConfigured()) {
-        return {
-          status: 'not_configured',
-          tokensByVerse: new Map(),
-          notice:
-            'Não consegui carregar as palavras do capítulo agora.',
-        };
-      }
       try {
-        // Capítulo inteiro numa carga só, paginando de 1.000 em 1.000:
-        // o PostgREST corta cada resposta nesse teto, e capítulos
-        // longos (Salmo 119 passa de 1.000 tokens) truncariam em
-        // silêncio com um limit maior.
-        const PAGE_SIZE = 1000;
-        const rows: InterlinearRow[] = [];
-        for (let offset = 0; ; offset += PAGE_SIZE) {
-          const params = new URLSearchParams({
-            select: INTERLINEAR_COLUMNS,
-            book_id: `eq.${bookId}`,
-            chapter: `eq.${chapter}`,
-            order: 'verse.asc,token_order.asc',
-            limit: String(PAGE_SIZE),
-            offset: String(offset),
-          });
-          const resultado = await dataPortal.table<InterlinearRow[]>(
-            'interlinear_words',
-            params,
-          );
-          if (resultado.status === 'error' && resultado.error.kind !== 'http') {
-            throw resultado.error;
-          }
-          if (resultado.status !== 'ok') {
-            return {
-              status: 'error',
-              tokensByVerse: new Map(),
-              notice: 'Não consegui carregar o interlinear agora. Tente de novo.',
-            };
-          }
-          const page = resultado.data;
-          rows.push(...page);
-          if (page.length < PAGE_SIZE) break;
-        }
+        // Capítulo inteiro do arquivo do livro, sem o teto de 1.000
+        // linhas por resposta que truncava Salmo 119 na consulta antiga.
+        const linhas = await linhasInterlinearCapitulo(bookId, chapter);
         const tokensByVerse = new Map<number, InterlinearWordToken[]>();
-        for (const row of rows) {
-          const list = tokensByVerse.get(row.verse) ?? [];
-          list.push(mapRowToToken(row));
-          tokensByVerse.set(row.verse, list);
+        let total = 0;
+        for (const [verse, rows] of linhas) {
+          total += rows.length;
+          tokensByVerse.set(verse, rows.map(mapRowToToken));
         }
         return {
           status: 'ready',
           tokensByVerse,
           notice:
-            rows.length === 0
+            total === 0
               ? 'Nenhuma palavra do interlinear encontrada para este capítulo.'
               : '',
         };
