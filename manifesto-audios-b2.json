@@ -1,0 +1,4953 @@
+{
+ "gerado": "2027-01-01",
+ "bucket": "dalet-estudos-audio-genildo1175",
+ "prefixo": "audio/",
+ "resumo": {
+  "hebraico": {
+   "arquivos": 929,
+   "bytesAprox": 500000000,
+   "estado": "ja-no-b2-ativo"
+  },
+  "radioPodcastPregacaoMusicas": {
+   "arquivos": 42,
+   "bytes": 312836656,
+   "jaNoB2": 37,
+   "faltam": 5
+  },
+  "cursosProfessor": {
+   "arquivos": 576,
+   "bytes": 87820542,
+   "faltam": 576
+  },
+  "historia": {
+   "arquivos": 3,
+   "bytesAprox": 36560000,
+   "faltam": 3
+  }
+ },
+ "arquivos": [
+  {
+   "origem": "musicas/gymnopedie-no-1.mp3",
+   "bytes": 2246180,
+   "md5": "249a3a201b3abeb3d0b62f4a18fb18fa",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "musicas/meditation-impromptu-01.mp3",
+   "bytes": 2554690,
+   "md5": "47080a13eb996b48546496756d3176bf",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "musicas/meditation-impromptu-02.mp3",
+   "bytes": 2990099,
+   "md5": "4aa858bb4d17fdb40aee734ea1d57132",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "musicas/meditation-impromptu-03.mp3",
+   "bytes": 3063764,
+   "md5": "0ffb0518add8954681a0ae3ef4623322",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "musicas/morning.mp3",
+   "bytes": 1840879,
+   "md5": "819decef61ddde591bd9541a4e555abe",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "musicas/piano-emocional.mp3",
+   "bytes": 2806509,
+   "md5": "8a0f483524926d310c3c16b9f6532251",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "podcast/moody-bencao-pecados-perdoados.mp3",
+   "bytes": 5007087,
+   "md5": "14328d0d862c009e044dbfce1742385e",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "podcast/murray-grande-amor-de-deus.mp3",
+   "bytes": 5585967,
+   "md5": "9198bfd51233e002859b869ba9e2a2c8",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "pregacao/edwards-pecadores-maos-deus-irado-v2.mp3",
+   "bytes": 22165503,
+   "md5": "82833f5d9d131911e2607a98d93ade4d",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "pregacao/spurgeon-luz-natural-espiritual-v2.mp3",
+   "bytes": 23773767,
+   "md5": "72fbbe7d016f6875903a8e9216333d9d",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/amazing-grace-usaf-band.mp3",
+   "bytes": 2000396,
+   "md5": "393377de06377bc325dbed0af83c7851",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/kevin-macleod-angels-we-have-heard-piano.mp3",
+   "bytes": 5961054,
+   "md5": "fdeb897b2ecbf9f34afcc0b3544a3d03",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/kevin-macleod-brandenburg-no4-1-bwv1049.mp3",
+   "bytes": 14156353,
+   "md5": "9eeefd279b9c91f3e0af793bb94401a9",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/kevin-macleod-evening-fall-piano.mp3",
+   "bytes": 5397796,
+   "md5": "378f29bee7b9dcaf32d4fd488728b622",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/kevin-macleod-relent.mp3",
+   "bytes": 2804837,
+   "md5": "92aa214c3cdcfb79202eee7f5f872fa2",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/kevin-macleod-virtutes-instrumenti.mp3",
+   "bytes": 10486513,
+   "md5": "ba666a3318735e2af888545fb0cea6c0",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/kevin-macleod-windswept.mp3",
+   "bytes": 3333706,
+   "md5": "493932ad3e7912aa3d629228070a90e5",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/lee-wastler-dusty-streets.mp3",
+   "bytes": 11684093,
+   "md5": "9979525525f75807b865f6b423dc46a0",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/lee-wastler-glory-to-the-king.mp3",
+   "bytes": 4960557,
+   "md5": "484147faf585ab6b733380e6c307ce0d",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/lee-wastler-grace-abound.mp3",
+   "bytes": 8002917,
+   "md5": "a1a787ab573133086a9e1fdcfc5860b4",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/lee-wastler-i-wish.mp3",
+   "bytes": 9785513,
+   "md5": "2416fa74f759f9901af86fc67e20871b",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/lee-wastler-i-worship-thee.mp3",
+   "bytes": 7582868,
+   "md5": "e6ef76498f6f858749837b248d7677ac",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/sascha-ende-a-solis-ortus-cardine.mp3",
+   "bytes": 12299776,
+   "md5": "b5e939989302bdd2109ed37e3588caed",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/sascha-ende-amazing-grace.mp3",
+   "bytes": 14450240,
+   "md5": "d70861485057de0cca5a36f5da1c1165",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/sascha-ende-childhood.mp3",
+   "bytes": 7706706,
+   "md5": "28610bb466a73a0e018b97ffe1e2d0d0",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/sascha-ende-emotional-piano.mp3",
+   "bytes": 3958960,
+   "md5": "ea6ba2469acc2ae0ae592b594a001efa",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/sascha-ende-flying-angels-2025.mp3",
+   "bytes": 8267840,
+   "md5": "4b83db48a443f1a607eb50ed8cbf2b8b",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/sascha-ende-hallelujah.mp3",
+   "bytes": 5422912,
+   "md5": "78df7d611b7d8dbc6828733431a8ef8a",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/sascha-ende-hymnus-a-patre-unigenite.mp3",
+   "bytes": 8679360,
+   "md5": "53e9178771a4464aeef29002bc023b06",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/sascha-ende-lift-me-up-sweet-jesus.mp3",
+   "bytes": 8308416,
+   "md5": "3bf3707cbb7fba8dda0e4dcabafca0cb",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/sascha-ende-like-the-deer-instrumental.mp3",
+   "bytes": 9120453,
+   "md5": "0df1abaae01f81bc6b2acdea38878ae0",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/sascha-ende-peace.mp3",
+   "bytes": 9255808,
+   "md5": "25d062f69bfdd9d314f59a16007fcaa1",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/sascha-ende-ride-on-shining-glory.mp3",
+   "bytes": 12431936,
+   "md5": "f79f6fbff62f84e878955ca34bd21f5e",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/sascha-ende-those-left-behind.mp3",
+   "bytes": 4978048,
+   "md5": "3ebd5208b183426e6290fdf9c3d472b4",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/sascha-ende-wake-up.mp3",
+   "bytes": 4233520,
+   "md5": "18c3f1987873e8a2243465dad4aa61b0",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/scott-buckley-hymn.mp3",
+   "bytes": 4855797,
+   "md5": "fd3285743247f21b151109aecddf3c4a",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/scott-buckley-o-come-all-ye-faithful.mp3",
+   "bytes": 5827577,
+   "md5": "ad19f855f9aec2e04ee598e61b4563f2",
+   "estado": "ja-no-b2-nao-ativado",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/bach-jesus-bleibet-meine-freude.mp3",
+   "bytes": 4046484,
+   "md5": "cb5a32cbb79e0b3d43d82ddc56e6c038",
+   "estado": "publicado-falta-b2",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/scott-buckley-clarion.mp3",
+   "bytes": 7834831,
+   "md5": "65227042f98dd7f468464602180aa48d",
+   "estado": "publicado-falta-b2",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/scott-buckley-amberlight.mp3",
+   "bytes": 11319612,
+   "md5": "48d779e0b31ddc7cbd7d2d98a74b7b4d",
+   "estado": "novo-em-publicacao-falta-b2",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/scott-buckley-light-in-dark-places.mp3",
+   "bytes": 3109252,
+   "md5": "d6395dc234e2869189f4b9ac2cbcf005",
+   "estado": "novo-em-publicacao-falta-b2",
+   "fonte": "site"
+  },
+  {
+   "origem": "radio/scott-buckley-first-snow.mp3",
+   "bytes": 8538080,
+   "md5": "e3335a5920cf9ebdaac8b21f702647f2",
+   "estado": "novo-em-publicacao-falta-b2",
+   "fonte": "site"
+  },
+  {
+   "origem": "cursos/professor/grego-1-cena1.mp3",
+   "fonteSite": "audio/cursos/professor/grego-1-cena1.mp3.b64.txt",
+   "bytes": 147183,
+   "md5": "42ba52c2a4ebc6f3aa3fbdbd671507ff",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-1-cena2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-1-cena2.mp3.b64.txt",
+   "bytes": 153903,
+   "md5": "3e812695f13444c1f47f4d2acc17722b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-1-cena3.mp3",
+   "fonteSite": "audio/cursos/professor/grego-1-cena3.mp3.b64.txt",
+   "bytes": 157983,
+   "md5": "4c626fc680789a45f1b434d128acacfc",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-1-cena4.mp3",
+   "fonteSite": "audio/cursos/professor/grego-1-cena4.mp3.b64.txt",
+   "bytes": 164703,
+   "md5": "130e7a03a7941f7e2b3f20f982b36b68",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-1-cena5.mp3",
+   "fonteSite": "audio/cursos/professor/grego-1-cena5.mp3.b64.txt",
+   "bytes": 150543,
+   "md5": "b6cee08b518d2f5e4fe19719b9841c97",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-1-cena6.mp3",
+   "fonteSite": "audio/cursos/professor/grego-1-cena6.mp3.b64.txt",
+   "bytes": 148383,
+   "md5": "d29d28575e23dc313c27d206536a9533",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-10-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-10-cena1-v2.mp3.b64.txt",
+   "bytes": 157383,
+   "md5": "899e7531bbd81aca536e5047370a74bb",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-10-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-10-cena2-v2.mp3.b64.txt",
+   "bytes": 169503,
+   "md5": "9b8beb28c4f482afc4c77627e6ff693e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-10-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-10-cena3-v2.mp3.b64.txt",
+   "bytes": 149343,
+   "md5": "8e83afebaba1b2170c4bc9e71c7d4ead",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-10-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-10-cena4-v2.mp3.b64.txt",
+   "bytes": 164583,
+   "md5": "da22a3b9649b65f3dfb2b4a7e1c208d5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-10-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-10-cena5-v2.mp3.b64.txt",
+   "bytes": 151143,
+   "md5": "d95db39b42f612798e7bb332c6f2d9bb",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-10-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-10-cena6-v2.mp3.b64.txt",
+   "bytes": 145743,
+   "md5": "0381f41dff5843d89d581066ef6331f4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-11-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-11-cena1-v2.mp3.b64.txt",
+   "bytes": 145143,
+   "md5": "3ba3a63b7ca767e06054bd2b08de1cee",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-11-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-11-cena2-v2.mp3.b64.txt",
+   "bytes": 153543,
+   "md5": "38203d086f8d2d83b7ea7992727b02d0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-11-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-11-cena3-v2.mp3.b64.txt",
+   "bytes": 149703,
+   "md5": "0fcb90341471b058f463bfca25adf49a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-11-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-11-cena4-v2.mp3.b64.txt",
+   "bytes": 170583,
+   "md5": "03c8d5078872706caa5004841a109aa2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-11-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-11-cena5-v2.mp3.b64.txt",
+   "bytes": 144783,
+   "md5": "589db98aa68c7d3d96d402ee86266f94",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-11-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-11-cena6-v2.mp3.b64.txt",
+   "bytes": 167583,
+   "md5": "76b95ec33c850790b9d629f9808d0714",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-12-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-12-cena1-v2.mp3.b64.txt",
+   "bytes": 133503,
+   "md5": "f05c656d2eae033f824c4d0a267071fa",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-12-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-12-cena2-v2.mp3.b64.txt",
+   "bytes": 154383,
+   "md5": "15581a1d1eb74a79f1c6ca9e41e63306",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-12-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-12-cena3-v2.mp3.b64.txt",
+   "bytes": 162783,
+   "md5": "b268f811b824a8028070a7cfa73fc078",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-12-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-12-cena4-v2.mp3.b64.txt",
+   "bytes": 139383,
+   "md5": "84ab362072e98f1a576ba648d8be3b5e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-12-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-12-cena5-v2.mp3.b64.txt",
+   "bytes": 159903,
+   "md5": "082cdd7e15a8c1c1785af08214c122da",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-12-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-12-cena6-v2.mp3.b64.txt",
+   "bytes": 154503,
+   "md5": "86ceb9f86d899090f1e01c1984090bb1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-13-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-13-cena1-v2.mp3.b64.txt",
+   "bytes": 131703,
+   "md5": "38bd1defe3b16dccc6cc413079bb14c5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-13-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-13-cena2-v2.mp3.b64.txt",
+   "bytes": 139503,
+   "md5": "893c7ed95f983f5fe4ac7a5f6b366588",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-13-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-13-cena3-v2.mp3.b64.txt",
+   "bytes": 138303,
+   "md5": "e1201d21151e63d2e90059b552f37e40",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-13-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-13-cena4-v2.mp3.b64.txt",
+   "bytes": 164583,
+   "md5": "42d94afa85dddcc2a9b47a610d5524b9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-13-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-13-cena5-v2.mp3.b64.txt",
+   "bytes": 130503,
+   "md5": "6837cf459f036f6617e200f4e57eddca",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-13-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-13-cena6-v2.mp3.b64.txt",
+   "bytes": 172503,
+   "md5": "5239b8a859f9e9a79d0629328c1e4f99",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-14-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-14-cena1-v2.mp3.b64.txt",
+   "bytes": 115743,
+   "md5": "d6c08a5b2da0006fc1341f0ee085e94b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-14-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-14-cena2-v2.mp3.b64.txt",
+   "bytes": 154743,
+   "md5": "84570401b4bcdeca546525099949ffda",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-14-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-14-cena3-v2.mp3.b64.txt",
+   "bytes": 124503,
+   "md5": "7dabea98df9130fe319b25b07b0ee9be",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-14-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-14-cena4-v2.mp3.b64.txt",
+   "bytes": 125943,
+   "md5": "20ab54b329753b5c951b6bafb3de27e5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-14-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-14-cena5-v2.mp3.b64.txt",
+   "bytes": 127383,
+   "md5": "c05c4ac5a5c1bea5c0bae65897023885",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-14-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-14-cena6-v2.mp3.b64.txt",
+   "bytes": 169143,
+   "md5": "d821d0271ac1d06cb43aed8a4dc44ff7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-15-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-15-cena1-v2.mp3.b64.txt",
+   "bytes": 145983,
+   "md5": "94dc4b877c461c4091ae7f3d2d551373",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-15-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-15-cena2-v2.mp3.b64.txt",
+   "bytes": 133503,
+   "md5": "c7ad8efed72b62edbf739b1a8dc21618",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-15-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-15-cena3-v2.mp3.b64.txt",
+   "bytes": 159303,
+   "md5": "cbe224c134cef0e57694e8accca47c45",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-15-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-15-cena4-v2.mp3.b64.txt",
+   "bytes": 146583,
+   "md5": "8730e9d6f90c84cf7187966bc7ab6edc",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-15-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-15-cena5-v2.mp3.b64.txt",
+   "bytes": 149943,
+   "md5": "0eb6a7a316f7a661f34f97c0d1d71efe",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-15-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-15-cena6-v2.mp3.b64.txt",
+   "bytes": 151503,
+   "md5": "695b71527a4ee5d1e512ce091920e2c4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-16-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-16-cena1-v2.mp3.b64.txt",
+   "bytes": 150543,
+   "md5": "a32da965788f9345bce8417787757cb9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-16-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-16-cena2-v2.mp3.b64.txt",
+   "bytes": 152703,
+   "md5": "453539319b3587ccedfc377a219de9bc",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-16-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-16-cena3-v2.mp3.b64.txt",
+   "bytes": 160143,
+   "md5": "a0ffc75230e943a7735a9ebfb555b6c5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-16-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-16-cena4-v2.mp3.b64.txt",
+   "bytes": 165543,
+   "md5": "0a76440fb07e46ff106801b76937f4c6",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-16-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-16-cena5-v2.mp3.b64.txt",
+   "bytes": 148143,
+   "md5": "3c86f791b08702dcffebbb862e0f4504",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-16-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-16-cena6-v2.mp3.b64.txt",
+   "bytes": 141903,
+   "md5": "42557859cd16306abd12f465645437c8",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-17-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-17-cena1-v2.mp3.b64.txt",
+   "bytes": 156783,
+   "md5": "80a0a1acbdbf41d9cc4c6afadd45e495",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-17-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-17-cena2-v2.mp3.b64.txt",
+   "bytes": 158343,
+   "md5": "134270731d562edcba3e6d94e66d00f7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-17-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-17-cena3-v2.mp3.b64.txt",
+   "bytes": 148383,
+   "md5": "d866f4b77ec0e3ed0b818dbd012609fe",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-17-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-17-cena4-v2.mp3.b64.txt",
+   "bytes": 152583,
+   "md5": "755b63ae5be4ce9d527c7372cce9ad90",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-17-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-17-cena5-v2.mp3.b64.txt",
+   "bytes": 163383,
+   "md5": "38e824f9c782574aa0ede6ed6668bf58",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-17-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-17-cena6-v2.mp3.b64.txt",
+   "bytes": 160383,
+   "md5": "287b0d75e7f959db2892500d797b1e61",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-18-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-18-cena1-v2.mp3.b64.txt",
+   "bytes": 164343,
+   "md5": "5da471c76f38cd370063687f0f62fb1a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-18-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-18-cena2-v2.mp3.b64.txt",
+   "bytes": 153783,
+   "md5": "72039228d245adbedec5efc429625765",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-18-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-18-cena3-v2.mp3.b64.txt",
+   "bytes": 146103,
+   "md5": "36120159e4919ed235d77a8449bf9fd5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-18-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-18-cena4-v2.mp3.b64.txt",
+   "bytes": 160383,
+   "md5": "f1ca6821e1d4e2537f5cd488c4e73f6b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-18-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-18-cena5-v2.mp3.b64.txt",
+   "bytes": 165543,
+   "md5": "8fc295d3b47c65852de503af40670fda",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-18-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-18-cena6-v2.mp3.b64.txt",
+   "bytes": 150303,
+   "md5": "c833adbdf322a58d951d7222c4494e53",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-19-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-19-cena1-v2.mp3.b64.txt",
+   "bytes": 147543,
+   "md5": "65b0ccff2a6f9897f11fae7a1218c01e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-19-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-19-cena2-v2.mp3.b64.txt",
+   "bytes": 180303,
+   "md5": "f3c0f46b263e74677e65307d9edd3a77",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-19-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-19-cena3-v2.mp3.b64.txt",
+   "bytes": 171783,
+   "md5": "3d6dc2291ec64353dc943860f3e20680",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-19-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-19-cena4-v2.mp3.b64.txt",
+   "bytes": 164343,
+   "md5": "49ae03bc88485c5ca1d594a831490a53",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-19-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-19-cena5-v2.mp3.b64.txt",
+   "bytes": 160383,
+   "md5": "097de949e013a8a253362ad4a4959c18",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-19-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-19-cena6-v2.mp3.b64.txt",
+   "bytes": 158343,
+   "md5": "222f388d6cf8a482d889d2d70943b247",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-2-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-2-cena1-v2.mp3.b64.txt",
+   "bytes": 146343,
+   "md5": "362a4971ec578c276de2ea01c5d16b4c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-2-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-2-cena2-v2.mp3.b64.txt",
+   "bytes": 163503,
+   "md5": "355aa8386191e0ab9174361f07fb4c60",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-2-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-2-cena3-v2.mp3.b64.txt",
+   "bytes": 153783,
+   "md5": "674bba81ca8dbb35fdd32f2264df0445",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-2-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-2-cena4-v2.mp3.b64.txt",
+   "bytes": 156903,
+   "md5": "2de60ea07b8103eb433fa53d2bfa2f2f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-2-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-2-cena5-v2.mp3.b64.txt",
+   "bytes": 153303,
+   "md5": "29fd4dd23eeac1dad254d87d7ce4a427",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-2-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-2-cena6-v2.mp3.b64.txt",
+   "bytes": 131583,
+   "md5": "dbe0322c84d135655c08603f604c72d1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-20-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-20-cena1-v2.mp3.b64.txt",
+   "bytes": 150783,
+   "md5": "915132e9adfbebdeda11b5b54cff458f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-20-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-20-cena2-v2.mp3.b64.txt",
+   "bytes": 151743,
+   "md5": "25d9f59ebb60c04a6e39a9b3a81e1a8a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-20-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-20-cena3-v2.mp3.b64.txt",
+   "bytes": 143703,
+   "md5": "2b309b805ea4b66cd9214546301fdff8",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-20-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-20-cena4-v2.mp3.b64.txt",
+   "bytes": 145743,
+   "md5": "089ff64a8699ee331c3e823fd1e59aa0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-20-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-20-cena5-v2.mp3.b64.txt",
+   "bytes": 137583,
+   "md5": "4d7795964de0af50975f1d9d0a2398b0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-20-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-20-cena6-v2.mp3.b64.txt",
+   "bytes": 158943,
+   "md5": "f8b46c4104fa1c2b07474e0462de1b67",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-21-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-21-cena1-v2.mp3.b64.txt",
+   "bytes": 153183,
+   "md5": "813679888e04ec928cdc903e296f7f62",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-21-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-21-cena2-v2.mp3.b64.txt",
+   "bytes": 164943,
+   "md5": "6f1662f8b6628e6228fc5b38aa822d36",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-21-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-21-cena3-v2.mp3.b64.txt",
+   "bytes": 143103,
+   "md5": "27dc9266866682904d5aab967aadc624",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-21-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-21-cena4-v2.mp3.b64.txt",
+   "bytes": 156783,
+   "md5": "f90f6ac7ddaf24d847d426cccf7b1f30",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-21-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-21-cena5-v2.mp3.b64.txt",
+   "bytes": 164103,
+   "md5": "f176857734cd4ec8ca6926647b744055",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-21-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-21-cena6-v2.mp3.b64.txt",
+   "bytes": 151983,
+   "md5": "f58312e046baf677db7b300dcee68590",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-22-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-22-cena1-v2.mp3.b64.txt",
+   "bytes": 139383,
+   "md5": "9e957f00b2533098945065ae27f958d6",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-22-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-22-cena2-v2.mp3.b64.txt",
+   "bytes": 139143,
+   "md5": "372695ad3f5e1eecf9cbc65fd1680559",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-22-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-22-cena3-v2.mp3.b64.txt",
+   "bytes": 143583,
+   "md5": "b3fe1a2e960c5465b16399fdac1610f1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-22-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-22-cena4-v2.mp3.b64.txt",
+   "bytes": 148983,
+   "md5": "78440a054008480b8fb61d65f63217d3",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-22-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-22-cena5-v2.mp3.b64.txt",
+   "bytes": 159183,
+   "md5": "c920d4a63fed954928352c7833a27370",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-22-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-22-cena6-v2.mp3.b64.txt",
+   "bytes": 163743,
+   "md5": "f7f03390d5317c9890c29094ff7abc44",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-23-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-23-cena1-v2.mp3.b64.txt",
+   "bytes": 148143,
+   "md5": "8514c0a5b01f1ec4d8088ebdec640ff1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-23-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-23-cena2-v2.mp3.b64.txt",
+   "bytes": 132543,
+   "md5": "93df98e91f031636107d42f1e581686b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-23-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-23-cena3-v2.mp3.b64.txt",
+   "bytes": 161343,
+   "md5": "5c6d4cdaf562e3fe47aa918013e147b8",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-23-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-23-cena4-v2.mp3.b64.txt",
+   "bytes": 145503,
+   "md5": "14c40fc64b5d0d3ee48a8a742fe6a370",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-23-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-23-cena5-v2.mp3.b64.txt",
+   "bytes": 158343,
+   "md5": "92c9c98dca18d27793df7acdae5080b3",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-23-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-23-cena6-v2.mp3.b64.txt",
+   "bytes": 154143,
+   "md5": "65f4776be8d93e0c2c860409cdc4de38",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-24-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-24-cena1-v2.mp3.b64.txt",
+   "bytes": 143943,
+   "md5": "e5262ed80dad2b1f5335d0fbb5ed0f1c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-24-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-24-cena2-v2.mp3.b64.txt",
+   "bytes": 150783,
+   "md5": "4a30c6d669f3b969f644a9ecbf30d45e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-24-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-24-cena3-v2.mp3.b64.txt",
+   "bytes": 178503,
+   "md5": "e9dc9457c3988508a253c4b9e882b33c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-24-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-24-cena4-v2.mp3.b64.txt",
+   "bytes": 180903,
+   "md5": "664401141241508b315f4432ba433546",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-24-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-24-cena5-v2.mp3.b64.txt",
+   "bytes": 165543,
+   "md5": "633b24360fd586d5e33e1b41901a37a3",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-24-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-24-cena6-v2.mp3.b64.txt",
+   "bytes": 160503,
+   "md5": "61bef180ff2912ae20d01ecede435100",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-25-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-25-cena1-v2.mp3.b64.txt",
+   "bytes": 139383,
+   "md5": "b7900d93640e29bc2f59e4ef87745e00",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-25-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-25-cena2-v2.mp3.b64.txt",
+   "bytes": 159783,
+   "md5": "03410d056d3086d480431f7d04ea95ee",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-25-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-25-cena3-v2.mp3.b64.txt",
+   "bytes": 166743,
+   "md5": "0275fa95e324f5569b103c0e48d57160",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-25-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-25-cena4-v2.mp3.b64.txt",
+   "bytes": 166743,
+   "md5": "8603888a5ab22c66aa63c83155007f29",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-25-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-25-cena5-v2.mp3.b64.txt",
+   "bytes": 151143,
+   "md5": "2764851dafbcfa6e4d8fd2c3416eb9f1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-25-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-25-cena6-v2.mp3.b64.txt",
+   "bytes": 127143,
+   "md5": "c2651aa7fe36d14de4b38a13a09c3fb5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-26-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-26-cena1-v2.mp3.b64.txt",
+   "bytes": 147783,
+   "md5": "536c71fc9383b1920cb7cd0fec841c12",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-26-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-26-cena2-v2.mp3.b64.txt",
+   "bytes": 131703,
+   "md5": "dcad589949a259623b3595c9783eb6b1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-26-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-26-cena3-v2.mp3.b64.txt",
+   "bytes": 149103,
+   "md5": "538852139fed30646a7d87db57132ca3",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-26-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-26-cena4-v2.mp3.b64.txt",
+   "bytes": 158943,
+   "md5": "75d7d5b8b1c076f6cdb1c9e1e7e3b4d8",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-26-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-26-cena5-v2.mp3.b64.txt",
+   "bytes": 141303,
+   "md5": "19c9d51196e49a945ef17bfc1485c8fe",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-26-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-26-cena6-v2.mp3.b64.txt",
+   "bytes": 170583,
+   "md5": "07efe84c0f5ba8da8392940b7e630aab",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-27-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-27-cena1-v2.mp3.b64.txt",
+   "bytes": 148983,
+   "md5": "4d6d3622eb55bf5c8fa67a346836e80c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-27-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-27-cena2-v2.mp3.b64.txt",
+   "bytes": 154383,
+   "md5": "76e1d41dddbb51aa23a8df80a2b9f3fd",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-27-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-27-cena3-v2.mp3.b64.txt",
+   "bytes": 152343,
+   "md5": "c7f1d42babf28944e5105c9a543f3a97",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-27-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-27-cena4-v2.mp3.b64.txt",
+   "bytes": 165303,
+   "md5": "cd78bc2057e3f9c6bddc5e59aa24c942",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-27-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-27-cena5-v2.mp3.b64.txt",
+   "bytes": 140583,
+   "md5": "7df1d2d7cc0d6a7e02e34143b07f726d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-27-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-27-cena6-v2.mp3.b64.txt",
+   "bytes": 141183,
+   "md5": "25b998472b915f93ce307d480b89c856",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-28-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-28-cena1-v2.mp3.b64.txt",
+   "bytes": 159303,
+   "md5": "99ef3d2def77d8b109dd2025fb074f92",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-28-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-28-cena2-v2.mp3.b64.txt",
+   "bytes": 175143,
+   "md5": "ae00358d97d54fa6ffc4257b074cbab2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-28-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-28-cena3-v2.mp3.b64.txt",
+   "bytes": 146103,
+   "md5": "54d6dd9f30eec980bd170fcf0748cfec",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-28-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-28-cena4-v2.mp3.b64.txt",
+   "bytes": 150543,
+   "md5": "f51141d57a9ee9e965cd963a52566da0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-28-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-28-cena5-v2.mp3.b64.txt",
+   "bytes": 167943,
+   "md5": "290e1b5cdf1ece31582f156dad89a2d5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-28-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-28-cena6-v2.mp3.b64.txt",
+   "bytes": 139143,
+   "md5": "e6b7cfe81e6193d5ddb2e06f3c6a0850",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-29-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-29-cena1-v2.mp3.b64.txt",
+   "bytes": 135783,
+   "md5": "4563d4a8852be8c2105d6f13ff3005ba",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-29-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-29-cena2-v2.mp3.b64.txt",
+   "bytes": 154743,
+   "md5": "1f37992978da574076a25dca9a3e094b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-29-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-29-cena3-v2.mp3.b64.txt",
+   "bytes": 139503,
+   "md5": "13d95325e625d0333c69d2f173de04e1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-29-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-29-cena4-v2.mp3.b64.txt",
+   "bytes": 159783,
+   "md5": "602c834406da3dc86bd6880ff666ba05",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-29-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-29-cena5-v2.mp3.b64.txt",
+   "bytes": 161103,
+   "md5": "c3c03530a6a491007e003810d8bc766e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-29-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-29-cena6-v2.mp3.b64.txt",
+   "bytes": 158703,
+   "md5": "69405d54a897250553f7dad7aba13ceb",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-3-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-3-cena1-v2.mp3.b64.txt",
+   "bytes": 130143,
+   "md5": "7a5ba30d6869b2324a124ee5389deb40",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-3-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-3-cena2-v2.mp3.b64.txt",
+   "bytes": 139143,
+   "md5": "7563608aa73768a0c37ee06d627a1bf7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-3-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-3-cena3-v2.mp3.b64.txt",
+   "bytes": 159783,
+   "md5": "2d9ad3fd83184f23e4541af033827698",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-3-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-3-cena4-v2.mp3.b64.txt",
+   "bytes": 148503,
+   "md5": "d43d0b07e5a214d6ccd9d57ceb99718f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-3-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-3-cena5-v2.mp3.b64.txt",
+   "bytes": 150303,
+   "md5": "6eb469dadf68f57efa3f8fb983556cc5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-3-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-3-cena6-v2.mp3.b64.txt",
+   "bytes": 157383,
+   "md5": "6995403d78870c68d1ed041dad6235a5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-30-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-30-cena1-v2.mp3.b64.txt",
+   "bytes": 154503,
+   "md5": "c461fa3e52e12d48f389bf06251fda16",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-30-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-30-cena2-v2.mp3.b64.txt",
+   "bytes": 178143,
+   "md5": "2664b825335c396997583d38725d7ede",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-30-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-30-cena3-v2.mp3.b64.txt",
+   "bytes": 170943,
+   "md5": "ae41ccd0f4fb36e227f9b481642c86f9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-30-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-30-cena4-v2.mp3.b64.txt",
+   "bytes": 158583,
+   "md5": "cf6eb51c0488b966cbb51f78765098f6",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-30-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-30-cena5-v2.mp3.b64.txt",
+   "bytes": 169503,
+   "md5": "8e8fa408273327edde4bb866b36b373b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-30-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-30-cena6-v2.mp3.b64.txt",
+   "bytes": 146343,
+   "md5": "ab18b7ec831edc8e0ed352ef32d8e20e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-31-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-31-cena1-v2.mp3.b64.txt",
+   "bytes": 137103,
+   "md5": "e2086bc9fe520371b65f439ece87e2df",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-31-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-31-cena2-v2.mp3.b64.txt",
+   "bytes": 139143,
+   "md5": "00ce5d7beaba3046fc1e1ceb915d2c56",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-31-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-31-cena3-v2.mp3.b64.txt",
+   "bytes": 158703,
+   "md5": "f10137c044c0a834b3d089f54ae75879",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-31-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-31-cena4-v2.mp3.b64.txt",
+   "bytes": 165903,
+   "md5": "20c642939443d35f1b0990833f3d347e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-31-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-31-cena5-v2.mp3.b64.txt",
+   "bytes": 168903,
+   "md5": "4cafa946cef7d5b445a06775be54ca90",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-31-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-31-cena6-v2.mp3.b64.txt",
+   "bytes": 159783,
+   "md5": "1ff86684727b00979b7b20f5403c07f0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-32-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-32-cena1-v2.mp3.b64.txt",
+   "bytes": 171903,
+   "md5": "7d8bdca7b0fa4ce8e2bb9b00321a07d7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-32-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-32-cena2-v2.mp3.b64.txt",
+   "bytes": 160383,
+   "md5": "a6def106c11ad1c967fdc48c6c95564a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-32-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-32-cena3-v2.mp3.b64.txt",
+   "bytes": 173103,
+   "md5": "01e3460be5f0b9187c4f02748385eaa0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-32-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-32-cena4-v2.mp3.b64.txt",
+   "bytes": 148143,
+   "md5": "4cf9bb16ec31d03a34a2b41fbb34d5a5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-32-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-32-cena5-v2.mp3.b64.txt",
+   "bytes": 167103,
+   "md5": "2a14c7dab613e1a9e59134b18535ab5d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-32-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-32-cena6-v2.mp3.b64.txt",
+   "bytes": 171543,
+   "md5": "102cb59ece2eff59c8550bcbeeab3839",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-33-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-33-cena1-v2.mp3.b64.txt",
+   "bytes": 149943,
+   "md5": "d196537f0eb7fc5cc0bbf4d9932e00db",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-33-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-33-cena2-v2.mp3.b64.txt",
+   "bytes": 177183,
+   "md5": "35b4ae0ae3ddae9bb9e9d8fe03893803",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-33-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-33-cena3-v2.mp3.b64.txt",
+   "bytes": 176703,
+   "md5": "ccd88e63e79c3b923ce68ed3b7d0ae2e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-33-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-33-cena4-v2.mp3.b64.txt",
+   "bytes": 161343,
+   "md5": "c8393a5c35d7755a2be0cdb9f268e7bf",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-33-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-33-cena5-v2.mp3.b64.txt",
+   "bytes": 149943,
+   "md5": "bd25be7665920a912166059368273352",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-33-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-33-cena6-v2.mp3.b64.txt",
+   "bytes": 145983,
+   "md5": "36dd10c6fc055b3ec00551a45454fbc6",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-34-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-34-cena1-v2.mp3.b64.txt",
+   "bytes": 150543,
+   "md5": "e36981c25bfdc042ba692268b4505cf5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-34-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-34-cena2-v2.mp3.b64.txt",
+   "bytes": 158343,
+   "md5": "92e8d4924c1a994859a317042c0264d5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-34-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-34-cena3-v2.mp3.b64.txt",
+   "bytes": 158343,
+   "md5": "1a294febc53933d49c928b544caf6bef",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-34-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-34-cena4-v2.mp3.b64.txt",
+   "bytes": 181383,
+   "md5": "5824de5d806415f01f1d37685ce0dcb6",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-34-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-34-cena5-v2.mp3.b64.txt",
+   "bytes": 167703,
+   "md5": "b7e9293ed82b3738851dca72f610b39a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-34-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-34-cena6-v2.mp3.b64.txt",
+   "bytes": 145983,
+   "md5": "20e58a4c8ee781eb0e6b8d1022abc841",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-35-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-35-cena1-v2.mp3.b64.txt",
+   "bytes": 160143,
+   "md5": "4fb36fd0ca478ee8a639308c6392ed15",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-35-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-35-cena2-v2.mp3.b64.txt",
+   "bytes": 160383,
+   "md5": "6497a0424eccb4148921a3c5a6c68de9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-35-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-35-cena3-v2.mp3.b64.txt",
+   "bytes": 159903,
+   "md5": "20b62ba01ebae68efcd6fa08dbb4d1d1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-35-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-35-cena4-v2.mp3.b64.txt",
+   "bytes": 157983,
+   "md5": "fda0068ac544aa5aa4d22aa74e15f6d7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-35-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-35-cena5-v2.mp3.b64.txt",
+   "bytes": 154503,
+   "md5": "437213d0ecdd0d70440c870aa1635d56",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-35-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-35-cena6-v2.mp3.b64.txt",
+   "bytes": 155343,
+   "md5": "48628bb5b5ab370b0cda5af17fae9a99",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-36-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-36-cena1-v2.mp3.b64.txt",
+   "bytes": 145383,
+   "md5": "5372d5e74bee620e3922f30acdde08c5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-36-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-36-cena2-v2.mp3.b64.txt",
+   "bytes": 146703,
+   "md5": "013d78d482711bb42c8a6248f2a1e02f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-36-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-36-cena3-v2.mp3.b64.txt",
+   "bytes": 147783,
+   "md5": "435563b8d09565a5a450e7c2af36ad98",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-36-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-36-cena4-v2.mp3.b64.txt",
+   "bytes": 149583,
+   "md5": "b1b6f7d2162eec15c988fc5388b060a3",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-36-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-36-cena5-v2.mp3.b64.txt",
+   "bytes": 153543,
+   "md5": "56b67d4dc6a3aeb09582eda082c486ce",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-36-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-36-cena6-v2.mp3.b64.txt",
+   "bytes": 170943,
+   "md5": "276fc669453e4f93b1c1359734aa3cb9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-37-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-37-cena1-v2.mp3.b64.txt",
+   "bytes": 141303,
+   "md5": "0e13964a89044b7f783555b7c0665774",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-37-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-37-cena2-v2.mp3.b64.txt",
+   "bytes": 161703,
+   "md5": "90354b5721fc6719c7b74a02eaaf6b3a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-37-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-37-cena3-v2.mp3.b64.txt",
+   "bytes": 144903,
+   "md5": "39606be10fa275515e82e3164d7c023f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-37-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-37-cena4-v2.mp3.b64.txt",
+   "bytes": 138183,
+   "md5": "442665a763b1475256ddaf4b4ba53885",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-37-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-37-cena5-v2.mp3.b64.txt",
+   "bytes": 141903,
+   "md5": "23bb2eb5f3bd2b7334c6e6f01572a04e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-37-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-37-cena6-v2.mp3.b64.txt",
+   "bytes": 133503,
+   "md5": "d23baa3c7c1fee28cf4a7d4409718e55",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-38-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-38-cena1-v2.mp3.b64.txt",
+   "bytes": 164343,
+   "md5": "7ccb5afec155e8c0b0b3da90d3845869",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-38-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-38-cena2-v2.mp3.b64.txt",
+   "bytes": 138783,
+   "md5": "d1c82ee65e55ab4c3a5a4a361b912a5e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-38-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-38-cena3-v2.mp3.b64.txt",
+   "bytes": 154983,
+   "md5": "0cd89d5af160490330eea1de8f77ef1a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-38-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-38-cena4-v2.mp3.b64.txt",
+   "bytes": 166743,
+   "md5": "e6a83ec18cb32cbca8fa94d11f611e96",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-38-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-38-cena5-v2.mp3.b64.txt",
+   "bytes": 145743,
+   "md5": "b9af948c8fecb217d0ef9b6620ee3e7d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-38-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-38-cena6-v2.mp3.b64.txt",
+   "bytes": 178743,
+   "md5": "e57c113130e12825786438f95854a9d5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-39-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-39-cena1-v2.mp3.b64.txt",
+   "bytes": 157383,
+   "md5": "206f07f926397e0d58397b202ada5fa2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-39-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-39-cena2-v2.mp3.b64.txt",
+   "bytes": 156303,
+   "md5": "fd315fcb015350aafad6166efed8296a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-39-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-39-cena3-v2.mp3.b64.txt",
+   "bytes": 171903,
+   "md5": "baddc0d6d36fbf984e3a1abe689a370b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-39-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-39-cena4-v2.mp3.b64.txt",
+   "bytes": 150183,
+   "md5": "c2340206e6e4ceb317f29a876f704afc",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-39-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-39-cena5-v2.mp3.b64.txt",
+   "bytes": 146103,
+   "md5": "bf1a566661f86cb3b171284e63a7c213",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-39-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-39-cena6-v2.mp3.b64.txt",
+   "bytes": 149943,
+   "md5": "b8270777099f56bbe9f42b2e890a2656",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-4-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-4-cena1-v2.mp3.b64.txt",
+   "bytes": 139383,
+   "md5": "f6b1a754ab497f79a31194062f9a900c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-4-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-4-cena2-v2.mp3.b64.txt",
+   "bytes": 143943,
+   "md5": "abbc54562c2352eab0247d222dfdf794",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-4-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-4-cena3-v2.mp3.b64.txt",
+   "bytes": 138303,
+   "md5": "2edbd23ac787ed6bad8268ad2fa2dc4d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-4-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-4-cena4-v2.mp3.b64.txt",
+   "bytes": 133383,
+   "md5": "76b872214ec8a1af0b5ed477c95d323d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-4-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-4-cena5-v2.mp3.b64.txt",
+   "bytes": 140583,
+   "md5": "f89420dffb3fc6cac7d90fb6a1d88887",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-4-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-4-cena6-v2.mp3.b64.txt",
+   "bytes": 149103,
+   "md5": "375e747538931eab35ceb0b7d65e2109",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-40-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-40-cena1-v2.mp3.b64.txt",
+   "bytes": 151383,
+   "md5": "fc899b01ede5cfefc5e54323d8ce1fcf",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-40-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-40-cena2-v2.mp3.b64.txt",
+   "bytes": 169143,
+   "md5": "8fdbc13d4ff766489f8c131237b0d6a6",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-40-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-40-cena3-v2.mp3.b64.txt",
+   "bytes": 164103,
+   "md5": "7efaf17e4c44eefb564c9b3eb9bed89f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-40-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-40-cena4-v2.mp3.b64.txt",
+   "bytes": 139503,
+   "md5": "deab94d0f1bd19803675433d4365ab7a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-40-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-40-cena5-v2.mp3.b64.txt",
+   "bytes": 160983,
+   "md5": "643e8485499db0aa717a243e2166af9f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-40-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-40-cena6-v2.mp3.b64.txt",
+   "bytes": 165903,
+   "md5": "495e85504ab9d96d92e3e8f3ebd5f6ed",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-41-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-41-cena1-v2.mp3.b64.txt",
+   "bytes": 160983,
+   "md5": "11a873cc41566cac256d9d9798b70b6b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-41-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-41-cena2-v2.mp3.b64.txt",
+   "bytes": 167343,
+   "md5": "69ed211a9408b857cd676c56b46a78bc",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-41-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-41-cena3-v2.mp3.b64.txt",
+   "bytes": 170943,
+   "md5": "f7268685e1de9f43089650e6c837879a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-41-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-41-cena4-v2.mp3.b64.txt",
+   "bytes": 175983,
+   "md5": "650b3f7b9382ca7e13e87b42d941e640",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-41-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-41-cena5-v2.mp3.b64.txt",
+   "bytes": 147183,
+   "md5": "5e1fa28b4c30d417a9aff39a52e7dc52",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-41-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-41-cena6-v2.mp3.b64.txt",
+   "bytes": 156303,
+   "md5": "7fa1c3b8a019f9fb037c790e408e1c9b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-42-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-42-cena1-v2.mp3.b64.txt",
+   "bytes": 139383,
+   "md5": "29723a46c2d93c180d950514b9a0bbc7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-42-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-42-cena2-v2.mp3.b64.txt",
+   "bytes": 151383,
+   "md5": "d834c7b6ec737e0d5273460f8be90891",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-42-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-42-cena3-v2.mp3.b64.txt",
+   "bytes": 160143,
+   "md5": "b7afff34f9fd42c0c3c9208eb0432466",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-42-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-42-cena4-v2.mp3.b64.txt",
+   "bytes": 133383,
+   "md5": "9c6f3153821f6aae40ee5a57ea521a03",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-42-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-42-cena5-v2.mp3.b64.txt",
+   "bytes": 140103,
+   "md5": "1024619c06496ee7730ed4fe6f4aa7cd",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-42-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-42-cena6-v2.mp3.b64.txt",
+   "bytes": 151383,
+   "md5": "fc9fbd36912507e77e78f5397bdfda48",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-43-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-43-cena1-v2.mp3.b64.txt",
+   "bytes": 176343,
+   "md5": "6438bc4b390528754f65633b7e9fad5b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-43-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-43-cena2-v2.mp3.b64.txt",
+   "bytes": 184743,
+   "md5": "23f320df1ebc4e786036e2eb1a7b6e1a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-43-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-43-cena3-v2.mp3.b64.txt",
+   "bytes": 140703,
+   "md5": "371a68d507b88b634188f09f819d7801",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-43-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-43-cena4-v2.mp3.b64.txt",
+   "bytes": 145503,
+   "md5": "ed1b3444ea00d51a957f79bf5153639b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-43-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-43-cena5-v2.mp3.b64.txt",
+   "bytes": 135303,
+   "md5": "6545e18194de259a5e749bc852e6eccd",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-43-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-43-cena6-v2.mp3.b64.txt",
+   "bytes": 143943,
+   "md5": "8d8e42211beb6daa9a37fc3d8ca6aa09",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-44-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-44-cena1-v2.mp3.b64.txt",
+   "bytes": 140343,
+   "md5": "9b7537e2df635bbeff6d71e67d1ad4fc",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-44-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-44-cena2-v2.mp3.b64.txt",
+   "bytes": 157983,
+   "md5": "a35433886eab4c74298358114fb3305e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-44-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-44-cena3-v2.mp3.b64.txt",
+   "bytes": 218703,
+   "md5": "8c98573d301eadd0a0bb02bf60d3f697",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-44-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-44-cena4-v2.mp3.b64.txt",
+   "bytes": 135783,
+   "md5": "eeb64f95b0ec84581cfeefabbc90d572",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-44-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-44-cena5-v2.mp3.b64.txt",
+   "bytes": 205077,
+   "md5": "67be2d3b5136d0bfa1124139af47d5c5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-44-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-44-cena6-v2.mp3.b64.txt",
+   "bytes": 236583,
+   "md5": "220f0f7db3fdd03d40488a6d8fd629b2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-45-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-45-cena1-v2.mp3.b64.txt",
+   "bytes": 182703,
+   "md5": "6ccd8ace8ddedb035e0b22a0fe944c6c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-45-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-45-cena2-v2.mp3.b64.txt",
+   "bytes": 160983,
+   "md5": "3257d7d750ace898636d1545c53280ff",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-45-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-45-cena3-v2.mp3.b64.txt",
+   "bytes": 132783,
+   "md5": "87a572ce0936fb8503da30dbddc6e483",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-45-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-45-cena4-v2.mp3.b64.txt",
+   "bytes": 162303,
+   "md5": "d037eed380821a652b5243f9d6ebaccf",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-45-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-45-cena5-v2.mp3.b64.txt",
+   "bytes": 154503,
+   "md5": "3aeb6a157e1dce18030135fb6419a9fd",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-45-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-45-cena6-v2.mp3.b64.txt",
+   "bytes": 160743,
+   "md5": "2ab7665d4b9854108197d6c70cc1c1d3",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-46-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-46-cena1-v2.mp3.b64.txt",
+   "bytes": 146703,
+   "md5": "b092a3c98c2bdc3b907650fce69210c9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-46-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-46-cena2-v2.mp3.b64.txt",
+   "bytes": 188703,
+   "md5": "b2171b7d97d73f218a4809569a5a5b16",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-46-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-46-cena3-v2.mp3.b64.txt",
+   "bytes": 151743,
+   "md5": "486e7ad7a3259639f356752ffdbcda8a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-46-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-46-cena4-v2.mp3.b64.txt",
+   "bytes": 171303,
+   "md5": "4ff138316de440e1d1c842cfe2112e59",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-46-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-46-cena5-v2.mp3.b64.txt",
+   "bytes": 156903,
+   "md5": "5c68b5dbf510d454e64a263a3fafda54",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-46-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-46-cena6-v2.mp3.b64.txt",
+   "bytes": 152943,
+   "md5": "b1ab735ecea72dd6f05ff7d454535c36",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-47-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-47-cena1-v2.mp3.b64.txt",
+   "bytes": 152943,
+   "md5": "efe026ef5a3f8d7d53b4117b974ab685",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-47-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-47-cena2-v2.mp3.b64.txt",
+   "bytes": 154383,
+   "md5": "21a6b274538fc0f5ccb6b6ceddc33027",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-47-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-47-cena3-v2.mp3.b64.txt",
+   "bytes": 152583,
+   "md5": "937067608d5c2c2e79e0fdc7b4a20fbc",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-47-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-47-cena4-v2.mp3.b64.txt",
+   "bytes": 148503,
+   "md5": "ec54986f159040c761896786fc0fb3a5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-47-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-47-cena5-v2.mp3.b64.txt",
+   "bytes": 148503,
+   "md5": "53f1bf962b457c4ddfaa57597f6370a5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-47-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-47-cena6-v2.mp3.b64.txt",
+   "bytes": 160143,
+   "md5": "cb0efeeb6933243f91e99f8a6cdf3475",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-48-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-48-cena1-v2.mp3.b64.txt",
+   "bytes": 137703,
+   "md5": "a9b85f0107b9efb971f628996409c4ca",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-48-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-48-cena2-v2.mp3.b64.txt",
+   "bytes": 146943,
+   "md5": "f79178aace96475603a423ff9f602ae2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-48-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-48-cena3-v2.mp3.b64.txt",
+   "bytes": 166143,
+   "md5": "88146674ecacfc7755692fd3b6ea3976",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-48-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-48-cena4-v2.mp3.b64.txt",
+   "bytes": 152103,
+   "md5": "69612f851be0e32380ac9b2caa537172",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-48-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-48-cena5-v2.mp3.b64.txt",
+   "bytes": 165303,
+   "md5": "b87325c07a0bd5be44c4fdb32845ca1c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-48-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-48-cena6-v2.mp3.b64.txt",
+   "bytes": 137703,
+   "md5": "15b60f172538f2a0527c8136a255bc51",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-5-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-5-cena1-v2.mp3.b64.txt",
+   "bytes": 161103,
+   "md5": "d8b5d5380144b6594ced4b084b8d09a0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-5-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-5-cena2-v2.mp3.b64.txt",
+   "bytes": 173703,
+   "md5": "2d41fcf40787715361f54f1fa795d586",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-5-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-5-cena3-v2.mp3.b64.txt",
+   "bytes": 167583,
+   "md5": "9d4c6161724f88f9ff82f0a2f9a622c5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-5-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-5-cena4-v2.mp3.b64.txt",
+   "bytes": 172743,
+   "md5": "43e72ff2dd5f43297b108a52b18af494",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-5-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-5-cena5-v2.mp3.b64.txt",
+   "bytes": 160383,
+   "md5": "04fda173dce167c5b63e44ac579b9521",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-5-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-5-cena6-v2.mp3.b64.txt",
+   "bytes": 121983,
+   "md5": "3cf4e0ce9a1e08b9e4028b5bcf317418",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-6-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-6-cena1-v2.mp3.b64.txt",
+   "bytes": 137703,
+   "md5": "0dde968d8c499f546dcb44289efa9f4c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-6-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-6-cena2-v2.mp3.b64.txt",
+   "bytes": 143583,
+   "md5": "1b2d95dd307634f767c54369a57b01c2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-6-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-6-cena3-v2.mp3.b64.txt",
+   "bytes": 153183,
+   "md5": "572657419239641901cfcdaa0b4fb185",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-6-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-6-cena4-v2.mp3.b64.txt",
+   "bytes": 169983,
+   "md5": "dcd0ca0772c84370b5b3e1eb15de00ed",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-6-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-6-cena5-v2.mp3.b64.txt",
+   "bytes": 146703,
+   "md5": "684f7ab02d68ab315d25b3a92ba97cd4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-6-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-6-cena6-v2.mp3.b64.txt",
+   "bytes": 155943,
+   "md5": "7f35e870f074564fbfa36f73bd250779",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-7-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-7-cena1-v2.mp3.b64.txt",
+   "bytes": 139383,
+   "md5": "0001e02619d2708de3e15d01675c113a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-7-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-7-cena2-v2.mp3.b64.txt",
+   "bytes": 160983,
+   "md5": "1be7d0f79793e2f49b2f18879c20deb3",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-7-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-7-cena3-v2.mp3.b64.txt",
+   "bytes": 168303,
+   "md5": "fdbd501d4009760e663f50609028d532",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-7-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-7-cena4-v2.mp3.b64.txt",
+   "bytes": 133743,
+   "md5": "a01d7b40d007e31236403b398e2c577a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-7-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-7-cena5-v2.mp3.b64.txt",
+   "bytes": 137703,
+   "md5": "3fbe097c77962fa49041c6247e88d634",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-7-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-7-cena6-v2.mp3.b64.txt",
+   "bytes": 155343,
+   "md5": "12cdd594309b1c61f6e53f74575e8feb",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-8-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-8-cena1-v2.mp3.b64.txt",
+   "bytes": 133383,
+   "md5": "620e3e7b94d1a17926039809b87a566f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-8-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-8-cena2-v2.mp3.b64.txt",
+   "bytes": 139503,
+   "md5": "0bd451f93926be5de11223f67b865eac",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-8-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-8-cena3-v2.mp3.b64.txt",
+   "bytes": 158343,
+   "md5": "73a33d64b2efbc540418ca9ff48365b6",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-8-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-8-cena4-v2.mp3.b64.txt",
+   "bytes": 151983,
+   "md5": "9172449b86e716cbd20c4668bfd89426",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-8-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-8-cena5-v2.mp3.b64.txt",
+   "bytes": 146343,
+   "md5": "ef58114780cc55461471618514f00fb1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-8-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-8-cena6-v2.mp3.b64.txt",
+   "bytes": 150903,
+   "md5": "c74fe209c762d0a6ff1fed4eb7d636f2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-9-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-9-cena1-v2.mp3.b64.txt",
+   "bytes": 140583,
+   "md5": "a7c5f332aca1a27f794a30b3d0e4c99c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-9-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-9-cena2-v2.mp3.b64.txt",
+   "bytes": 156903,
+   "md5": "9401407863040e72a74fb8cb8878ef78",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-9-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-9-cena3-v2.mp3.b64.txt",
+   "bytes": 166503,
+   "md5": "185c8406c51e036671088ac3a19f8965",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-9-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-9-cena4-v2.mp3.b64.txt",
+   "bytes": 174183,
+   "md5": "85b50b84e84e8d6e71e151d47d5a2c79",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-9-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-9-cena5-v2.mp3.b64.txt",
+   "bytes": 166143,
+   "md5": "b8824bfa8d0f88c3f34cfd4c3b264aa2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/grego-9-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/grego-9-cena6-v2.mp3.b64.txt",
+   "bytes": 168303,
+   "md5": "43c06104c927c424ffc28e07607e40bb",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-1-cena1.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-1-cena1.mp3.b64.txt",
+   "bytes": 143103,
+   "md5": "6ab4f33219f7742ebab4b40d86c04958",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-1-cena2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-1-cena2.mp3.b64.txt",
+   "bytes": 150543,
+   "md5": "bbe40a157ef64ecee788279bd26af040",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-1-cena3.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-1-cena3.mp3.b64.txt",
+   "bytes": 134943,
+   "md5": "bf631d5cb988557b13fe252533310a52",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-1-cena4.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-1-cena4.mp3.b64.txt",
+   "bytes": 152703,
+   "md5": "35a42147506c7d11a5784d37783d3688",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-1-cena5.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-1-cena5.mp3.b64.txt",
+   "bytes": 153183,
+   "md5": "658b56fd866b86f33b9d90f448f82198",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-1-cena6.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-1-cena6.mp3.b64.txt",
+   "bytes": 134943,
+   "md5": "16f4635a6d71ad1ddc53737806ab548b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-10-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-10-cena1-v2.mp3.b64.txt",
+   "bytes": 153303,
+   "md5": "5fd260c985efec3cfe48ef64c6dc8502",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-10-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-10-cena2-v2.mp3.b64.txt",
+   "bytes": 149583,
+   "md5": "e766c6e9f3044b7f0b7f326bdc4900e7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-10-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-10-cena3-v2.mp3.b64.txt",
+   "bytes": 169143,
+   "md5": "70469e4754b2ad02fc0a35217e69463f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-10-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-10-cena4-v2.mp3.b64.txt",
+   "bytes": 160383,
+   "md5": "c83dc90ddac0f2f4d396bd7fdde6eadc",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-10-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-10-cena5-v2.mp3.b64.txt",
+   "bytes": 169743,
+   "md5": "35fc8da9edf66d620ae430769ede4c0e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-10-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-10-cena6-v2.mp3.b64.txt",
+   "bytes": 156903,
+   "md5": "2591800016df1d8aae54e85d375015c6",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-11-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-11-cena1-v2.mp3.b64.txt",
+   "bytes": 137103,
+   "md5": "ab8bb0d9a7523adca982e3ea872671bf",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-11-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-11-cena2-v2.mp3.b64.txt",
+   "bytes": 156303,
+   "md5": "2a323de9b2c1050aa4ef3717fef62f26",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-11-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-11-cena3-v2.mp3.b64.txt",
+   "bytes": 171783,
+   "md5": "b445efa98ea177c98e0952023d1f539c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-11-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-11-cena4-v2.mp3.b64.txt",
+   "bytes": 155703,
+   "md5": "0bac17fd43f92717e42518fff9297bb2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-11-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-11-cena5-v2.mp3.b64.txt",
+   "bytes": 153783,
+   "md5": "22de12ae9cebf9b2cc97d46690fa679b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-11-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-11-cena6-v2.mp3.b64.txt",
+   "bytes": 162183,
+   "md5": "7b9e14c14d4b64a2cc693f9cc57bd2f7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-12-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-12-cena1-v2.mp3.b64.txt",
+   "bytes": 139383,
+   "md5": "b687e6b54758aa8832b2ba7651fd39ea",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-12-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-12-cena2-v2.mp3.b64.txt",
+   "bytes": 140583,
+   "md5": "0eab67af6da3f3044a0c42f2096ecee3",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-12-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-12-cena3-v2.mp3.b64.txt",
+   "bytes": 146703,
+   "md5": "197521b13cc223dfaf961d7f3a035e56",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-12-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-12-cena4-v2.mp3.b64.txt",
+   "bytes": 149943,
+   "md5": "fa0acfe75378cc9c5dda2ff61d22f15f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-12-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-12-cena5-v2.mp3.b64.txt",
+   "bytes": 143703,
+   "md5": "1593cccbc755aab36115657014ac14f1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-12-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-12-cena6-v2.mp3.b64.txt",
+   "bytes": 158943,
+   "md5": "755cf145401e3ad124510597b1b62fe7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-13-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-13-cena1-v2.mp3.b64.txt",
+   "bytes": 119943,
+   "md5": "b87ddc5706d76b2512b93ab20b2c03dc",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-13-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-13-cena2-v2.mp3.b64.txt",
+   "bytes": 143343,
+   "md5": "01fd809c120d6be38afe7eb762e2f286",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-13-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-13-cena3-v2.mp3.b64.txt",
+   "bytes": 166383,
+   "md5": "bf875b23d7b56d24bcb3c568034ce71e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-13-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-13-cena4-v2.mp3.b64.txt",
+   "bytes": 150183,
+   "md5": "36ddb5f81fa37f7ea5efc967650c66ab",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-13-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-13-cena5-v2.mp3.b64.txt",
+   "bytes": 165183,
+   "md5": "721138cf7b9e1283d24eb2127dd3f0ad",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-13-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-13-cena6-v2.mp3.b64.txt",
+   "bytes": 158943,
+   "md5": "bb4b3db3c37f58ebf6d66ba27b1f39c1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-14-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-14-cena1-v2.mp3.b64.txt",
+   "bytes": 122103,
+   "md5": "16084537714138cd091bc722904f2ff2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-14-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-14-cena2-v2.mp3.b64.txt",
+   "bytes": 145143,
+   "md5": "09079010131f19ac1c8f579316b64b44",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-14-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-14-cena3-v2.mp3.b64.txt",
+   "bytes": 140943,
+   "md5": "1eb919e8dfd0a1dec16749520fe9dad9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-14-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-14-cena4-v2.mp3.b64.txt",
+   "bytes": 171183,
+   "md5": "3c9315faa0c9cb26906b6ac9c51befe7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-14-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-14-cena5-v2.mp3.b64.txt",
+   "bytes": 136143,
+   "md5": "c00e4a0ca5d81271c41f45a9114d0ba3",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-14-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-14-cena6-v2.mp3.b64.txt",
+   "bytes": 136983,
+   "md5": "2bcfb428a407c25f0c48cd13cccdc765",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-15-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-15-cena1-v2.mp3.b64.txt",
+   "bytes": 128703,
+   "md5": "32c9a6b0e38fec9494a9eabcaf0866fc",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-15-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-15-cena2-v2.mp3.b64.txt",
+   "bytes": 143583,
+   "md5": "0f2985771f5d473bcf9567b940992da9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-15-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-15-cena3-v2.mp3.b64.txt",
+   "bytes": 150183,
+   "md5": "213879ce92d3c4a2ec086859283fdef9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-15-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-15-cena4-v2.mp3.b64.txt",
+   "bytes": 138903,
+   "md5": "3d09d8d0b96d5d1cc079e1016747087c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-15-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-15-cena5-v2.mp3.b64.txt",
+   "bytes": 144783,
+   "md5": "b309d92e4c208bf459f4ae5cd29b151a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-15-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-15-cena6-v2.mp3.b64.txt",
+   "bytes": 133143,
+   "md5": "6a46f4aeb2651c13f60b232d3252b6ea",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-16-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-16-cena1-v2.mp3.b64.txt",
+   "bytes": 153903,
+   "md5": "63c820aad4c0c1f32fd4432011ad9788",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-16-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-16-cena2-v2.mp3.b64.txt",
+   "bytes": 158103,
+   "md5": "44345e52b015979db4b7ee22043ac7e8",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-16-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-16-cena3-v2.mp3.b64.txt",
+   "bytes": 140943,
+   "md5": "04466f07f5f5dc8f64edd7d0da69a03a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-16-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-16-cena4-v2.mp3.b64.txt",
+   "bytes": 144783,
+   "md5": "19de3b810276e09c2afef9ceee8a4b39",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-16-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-16-cena5-v2.mp3.b64.txt",
+   "bytes": 147183,
+   "md5": "cdd69c6b91cbe9f51f462e2b52c783bb",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-16-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-16-cena6-v2.mp3.b64.txt",
+   "bytes": 146343,
+   "md5": "baf70c3ce09c32419e90cbe68a459221",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-17-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-17-cena1-v2.mp3.b64.txt",
+   "bytes": 132303,
+   "md5": "ee74bc4caeda34d031d512f64d5d7799",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-17-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-17-cena2-v2.mp3.b64.txt",
+   "bytes": 120783,
+   "md5": "aac3305aafa49d86376ee85c41b5f496",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-17-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-17-cena3-v2.mp3.b64.txt",
+   "bytes": 158103,
+   "md5": "a3ec9907d1166dcb2221c5f994379e90",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-17-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-17-cena4-v2.mp3.b64.txt",
+   "bytes": 154743,
+   "md5": "bacf73ace002b9783d4d74fa245844d7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-17-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-17-cena5-v2.mp3.b64.txt",
+   "bytes": 147183,
+   "md5": "1814b8047af67d8ba6b848b2ef8da9e7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-17-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-17-cena6-v2.mp3.b64.txt",
+   "bytes": 167103,
+   "md5": "d6bf931cb4350078618bef70dd58b792",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-18-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-18-cena1-v2.mp3.b64.txt",
+   "bytes": 153183,
+   "md5": "a06434a9e20cc1aec209ae25d28c290a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-18-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-18-cena2-v2.mp3.b64.txt",
+   "bytes": 148983,
+   "md5": "0bd092989abb3f34be88f8974821adb0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-18-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-18-cena3-v2.mp3.b64.txt",
+   "bytes": 154383,
+   "md5": "999f18bc323745f73c62d78583c00b91",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-18-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-18-cena4-v2.mp3.b64.txt",
+   "bytes": 150543,
+   "md5": "103197bb3ebb9a30e20942cb8614a4b4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-18-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-18-cena5-v2.mp3.b64.txt",
+   "bytes": 148143,
+   "md5": "f1a76b085545081607ea7ccac2083252",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-18-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-18-cena6-v2.mp3.b64.txt",
+   "bytes": 165183,
+   "md5": "f511ce2555a4d73126d49c0b7b65b2d0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-19-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-19-cena1-v2.mp3.b64.txt",
+   "bytes": 170943,
+   "md5": "12f3f9dcb159b0fb6f24b7df4a46c0d2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-19-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-19-cena2-v2.mp3.b64.txt",
+   "bytes": 159303,
+   "md5": "109b5a4fe04c53dd4f784ff6a2a8ab36",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-19-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-19-cena3-v2.mp3.b64.txt",
+   "bytes": 143703,
+   "md5": "0033b9a1c1daba1fb00680ef047803c8",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-19-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-19-cena4-v2.mp3.b64.txt",
+   "bytes": 143583,
+   "md5": "91a6853f8743df320543aff53c09ad95",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-19-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-19-cena5-v2.mp3.b64.txt",
+   "bytes": 152103,
+   "md5": "74f60f57d8ab8992bfa527e87fcc7d02",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-19-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-19-cena6-v2.mp3.b64.txt",
+   "bytes": 164103,
+   "md5": "6efd0df1cb9726d96ad3524c8c6c71a9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-2-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-2-cena1-v2.mp3.b64.txt",
+   "bytes": 150783,
+   "md5": "2e43bc69fba218335d846522b0ddb8fa",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-2-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-2-cena2-v2.mp3.b64.txt",
+   "bytes": 164703,
+   "md5": "44f7a4958db3d8f82b161d3dd7015b66",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-2-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-2-cena3-v2.mp3.b64.txt",
+   "bytes": 145503,
+   "md5": "09b6d0b0cb8801e00bd0447b2391b105",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-2-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-2-cena4-v2.mp3.b64.txt",
+   "bytes": 150903,
+   "md5": "609d90bebc6b3a826dceecba69654b96",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-2-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-2-cena5-v2.mp3.b64.txt",
+   "bytes": 164343,
+   "md5": "dbc90f2516c016bcd4ada59a2b943df4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-2-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-2-cena6-v2.mp3.b64.txt",
+   "bytes": 133983,
+   "md5": "40e7c69498183377e130ed32081bfd68",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-20-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-20-cena1-v2.mp3.b64.txt",
+   "bytes": 157143,
+   "md5": "586385fb1c0af4b6c643f47e4d477e88",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-20-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-20-cena2-v2.mp3.b64.txt",
+   "bytes": 151143,
+   "md5": "9292ef0896c81c693b67501e7e68d419",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-20-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-20-cena3-v2.mp3.b64.txt",
+   "bytes": 156183,
+   "md5": "1d9d7056a18b7e75e039e956b3a726de",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-20-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-20-cena4-v2.mp3.b64.txt",
+   "bytes": 168783,
+   "md5": "f428ae0caaacc6494953866be49697f5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-20-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-20-cena5-v2.mp3.b64.txt",
+   "bytes": 159183,
+   "md5": "680d8fefc8a146804cabf96e1d2c421e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-20-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-20-cena6-v2.mp3.b64.txt",
+   "bytes": 183903,
+   "md5": "9449a0e93bdeb4732a3dd852d23aa084",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-21-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-21-cena1-v2.mp3.b64.txt",
+   "bytes": 134943,
+   "md5": "0c1a5923c2c5850fadce9bd072c27236",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-21-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-21-cena2-v2.mp3.b64.txt",
+   "bytes": 158343,
+   "md5": "a2a4b64753badfc2b987c7e87ef5e5a3",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-21-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-21-cena3-v2.mp3.b64.txt",
+   "bytes": 153183,
+   "md5": "3cb71cdbf6d7bfa502858b9f7b26f85a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-21-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-21-cena4-v2.mp3.b64.txt",
+   "bytes": 159903,
+   "md5": "723e63f6800a89d745c7e66fc647c007",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-21-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-21-cena5-v2.mp3.b64.txt",
+   "bytes": 158583,
+   "md5": "512a9e69014c0aad7ac982996f8c68e0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-21-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-21-cena6-v2.mp3.b64.txt",
+   "bytes": 157983,
+   "md5": "f02a1e44c7fad7583e10ff7bad5b9842",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-22-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-22-cena1-v2.mp3.b64.txt",
+   "bytes": 145983,
+   "md5": "2a971e0f58dcac92375b8950110f6546",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-22-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-22-cena2-v2.mp3.b64.txt",
+   "bytes": 164583,
+   "md5": "c78fd08770eb5d52d1aa2559b809b0c0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-22-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-22-cena3-v2.mp3.b64.txt",
+   "bytes": 160503,
+   "md5": "41ea66ed372398e6a0803ac2af8d65e3",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-22-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-22-cena4-v2.mp3.b64.txt",
+   "bytes": 158703,
+   "md5": "f5345293f1ba5542af50c3f52c6efcaa",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-22-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-22-cena5-v2.mp3.b64.txt",
+   "bytes": 167343,
+   "md5": "24694c5ac916ab825f342db428a45754",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-22-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-22-cena6-v2.mp3.b64.txt",
+   "bytes": 169983,
+   "md5": "b42fe0639ea98e91e7ed31101271ebd4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-23-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-23-cena1-v2.mp3.b64.txt",
+   "bytes": 158343,
+   "md5": "a7be6e949fcd09809defc8505d8bbcb6",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-23-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-23-cena2-v2.mp3.b64.txt",
+   "bytes": 151743,
+   "md5": "1b1557863174f088da02a70c100fd34f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-23-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-23-cena3-v2.mp3.b64.txt",
+   "bytes": 145983,
+   "md5": "487edd9555ea7d2eda981ac3437f1f23",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-23-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-23-cena4-v2.mp3.b64.txt",
+   "bytes": 134343,
+   "md5": "1cee410d748e7acbbbba5099c1087951",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-23-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-23-cena5-v2.mp3.b64.txt",
+   "bytes": 138783,
+   "md5": "69f44bcd29e18d5ba8e66e0da8cb59e1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-23-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-23-cena6-v2.mp3.b64.txt",
+   "bytes": 144543,
+   "md5": "bba1deaac250734e2c42ce1e569c6294",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-24-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-24-cena1-v2.mp3.b64.txt",
+   "bytes": 152343,
+   "md5": "fe10cce8e5ed550dc3fe7b8bc650ed0f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-24-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-24-cena2-v2.mp3.b64.txt",
+   "bytes": 162183,
+   "md5": "1df28368092e0fa65e690980c74e8ec9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-24-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-24-cena3-v2.mp3.b64.txt",
+   "bytes": 179343,
+   "md5": "4141f41008fa06070aba4a6a2bc06ea2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-24-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-24-cena4-v2.mp3.b64.txt",
+   "bytes": 153303,
+   "md5": "d9dab7ac5cbec327f86360f7d6a98d64",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-24-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-24-cena5-v2.mp3.b64.txt",
+   "bytes": 164703,
+   "md5": "99b7e0bc1846ba29f30f20be040eab5a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-24-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-24-cena6-v2.mp3.b64.txt",
+   "bytes": 166383,
+   "md5": "fbc949ed0a58dbe955b60dc90b5be6eb",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-25-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-25-cena1-v2.mp3.b64.txt",
+   "bytes": 164103,
+   "md5": "121c7fbf10508743ea7432e84cd8e7f4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-25-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-25-cena2-v2.mp3.b64.txt",
+   "bytes": 143343,
+   "md5": "7f4d1d6bfbea30cfd0cd8ab8259a09f8",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-25-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-25-cena3-v2.mp3.b64.txt",
+   "bytes": 164703,
+   "md5": "849c848cfd1db2d1032f49b8ce06f981",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-25-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-25-cena4-v2.mp3.b64.txt",
+   "bytes": 145983,
+   "md5": "369dea20799529f57dada84c4181107b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-25-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-25-cena5-v2.mp3.b64.txt",
+   "bytes": 158943,
+   "md5": "b9d9d4637f22b9db5c3b87069bc08ddb",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-25-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-25-cena6-v2.mp3.b64.txt",
+   "bytes": 174303,
+   "md5": "3d2f9d3a51077904adb18dd447ec3195",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-26-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-26-cena1-v2.mp3.b64.txt",
+   "bytes": 151983,
+   "md5": "96162ad08ae09c5d807fc884c062bd86",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-26-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-26-cena2-v2.mp3.b64.txt",
+   "bytes": 145383,
+   "md5": "c48267655e6c1e27535dc71faf24766d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-26-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-26-cena3-v2.mp3.b64.txt",
+   "bytes": 158943,
+   "md5": "75b17f85767fcd17c647e69e00ca9d37",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-26-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-26-cena4-v2.mp3.b64.txt",
+   "bytes": 146583,
+   "md5": "e3a5c915f39b59dcc8da58f75ca483d2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-26-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-26-cena5-v2.mp3.b64.txt",
+   "bytes": 164703,
+   "md5": "261f19800cde1d8a779da09ce7b89e63",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-26-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-26-cena6-v2.mp3.b64.txt",
+   "bytes": 176103,
+   "md5": "53558c4f9614646606df88b982a1e97f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-27-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-27-cena1-v2.mp3.b64.txt",
+   "bytes": 155703,
+   "md5": "fd5eb4391812e119cc6ac8f90b25a13e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-27-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-27-cena2-v2.mp3.b64.txt",
+   "bytes": 164703,
+   "md5": "4033a248aa5c51a551fc8464b4b2cc00",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-27-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-27-cena3-v2.mp3.b64.txt",
+   "bytes": 147303,
+   "md5": "e7cfb1b3ee7a8f59fb14d87f66d79323",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-27-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-27-cena4-v2.mp3.b64.txt",
+   "bytes": 161943,
+   "md5": "3fdd3fd0398857ba67d05376f4151152",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-27-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-27-cena5-v2.mp3.b64.txt",
+   "bytes": 161943,
+   "md5": "0347d7c14b1d42ac98994e8dbf7519f7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-27-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-27-cena6-v2.mp3.b64.txt",
+   "bytes": 157383,
+   "md5": "4271fa4567b3ec982f00f3502ad2ca97",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-28-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-28-cena1-v2.mp3.b64.txt",
+   "bytes": 161703,
+   "md5": "10a780de448c10dea2a7edda6b0d1435",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-28-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-28-cena2-v2.mp3.b64.txt",
+   "bytes": 147783,
+   "md5": "3d485eebdf7dc8946be657700ed9006e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-28-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-28-cena3-v2.mp3.b64.txt",
+   "bytes": 168183,
+   "md5": "c05b9f764c22bf6496172589f2678061",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-28-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-28-cena4-v2.mp3.b64.txt",
+   "bytes": 149943,
+   "md5": "b549930f8dcc5a2994a5f4341b7edeb7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-28-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-28-cena5-v2.mp3.b64.txt",
+   "bytes": 152583,
+   "md5": "4e7f97ad5e38d08c867ff081d7f80284",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-28-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-28-cena6-v2.mp3.b64.txt",
+   "bytes": 157743,
+   "md5": "71aee917adb70621b659acbac128547e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-29-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-29-cena1-v2.mp3.b64.txt",
+   "bytes": 141543,
+   "md5": "577901c1c456caa5216dce206b6199fc",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-29-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-29-cena2-v2.mp3.b64.txt",
+   "bytes": 155943,
+   "md5": "2f351fb733075cb0f5faec48ac0c0c72",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-29-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-29-cena3-v2.mp3.b64.txt",
+   "bytes": 165183,
+   "md5": "3118edf2838ccd921f31054a15f985a5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-29-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-29-cena4-v2.mp3.b64.txt",
+   "bytes": 157983,
+   "md5": "06f3e7ca774779e6646a7fadee3502cd",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-29-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-29-cena5-v2.mp3.b64.txt",
+   "bytes": 154743,
+   "md5": "bed1a0362bb3869443ae109e1fc9a2e2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-29-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-29-cena6-v2.mp3.b64.txt",
+   "bytes": 152103,
+   "md5": "5a72b02fe390798294b898d3214e5ca7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-3-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-3-cena1-v2.mp3.b64.txt",
+   "bytes": 146103,
+   "md5": "80c01af6c052fe86f1e45dc9dc84452e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-3-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-3-cena2-v2.mp3.b64.txt",
+   "bytes": 140343,
+   "md5": "6d0edce03e1b07f86a3302c7e3eaba44",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-3-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-3-cena3-v2.mp3.b64.txt",
+   "bytes": 142503,
+   "md5": "68e120fb05ec133434efc3b6b1969109",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-3-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-3-cena4-v2.mp3.b64.txt",
+   "bytes": 140103,
+   "md5": "f6203e63f44366ba0a78f3d6fd446439",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-3-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-3-cena5-v2.mp3.b64.txt",
+   "bytes": 149943,
+   "md5": "e18f3f45945fcea24ae256048c974d3b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-3-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-3-cena6-v2.mp3.b64.txt",
+   "bytes": 135303,
+   "md5": "63d0f61e769a9a98499698d2f89d8c01",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-30-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-30-cena1-v2.mp3.b64.txt",
+   "bytes": 147783,
+   "md5": "430182ce69c63436b09e5af63bc45728",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-30-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-30-cena2-v2.mp3.b64.txt",
+   "bytes": 159303,
+   "md5": "1f88c9e70563ce1a3ae2f1b979780700",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-30-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-30-cena3-v2.mp3.b64.txt",
+   "bytes": 156303,
+   "md5": "fd0b9149492c084692b2bf273a0ab7a2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-30-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-30-cena4-v2.mp3.b64.txt",
+   "bytes": 140703,
+   "md5": "6036274cc9e5210430e12747e2ebbecb",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-30-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-30-cena5-v2.mp3.b64.txt",
+   "bytes": 158943,
+   "md5": "31bf665d855f5cf8826d464dfb19c136",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-30-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-30-cena6-v2.mp3.b64.txt",
+   "bytes": 143343,
+   "md5": "1b318d47f46794dbfb7c2af73515272f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-31-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-31-cena1-v2.mp3.b64.txt",
+   "bytes": 143583,
+   "md5": "6b40283d4a72fe07a350e7943bd95981",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-31-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-31-cena2-v2.mp3.b64.txt",
+   "bytes": 140583,
+   "md5": "87a1b4886640d368c42027214a798e74",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-31-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-31-cena3-v2.mp3.b64.txt",
+   "bytes": 149343,
+   "md5": "036d32a42484d97bc1cf120106f97510",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-31-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-31-cena4-v2.mp3.b64.txt",
+   "bytes": 153183,
+   "md5": "a7a81f503b7140a24e8b51e6d246f223",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-31-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-31-cena5-v2.mp3.b64.txt",
+   "bytes": 158703,
+   "md5": "163b9f8356d5bd98747b4e0315cb9e26",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-31-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-31-cena6-v2.mp3.b64.txt",
+   "bytes": 166383,
+   "md5": "76ca4f9ba149ca016cc81ac7dc76152d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-32-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-32-cena1-v2.mp3.b64.txt",
+   "bytes": 154503,
+   "md5": "9da3cff5507f775589048db8eeca925b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-32-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-32-cena2-v2.mp3.b64.txt",
+   "bytes": 146943,
+   "md5": "6efbd213540819c8de0190d302d077b5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-32-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-32-cena3-v2.mp3.b64.txt",
+   "bytes": 172743,
+   "md5": "029ec552b89bfd2a3e6d293a170c7768",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-32-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-32-cena4-v2.mp3.b64.txt",
+   "bytes": 146343,
+   "md5": "cc5a575c464552eb20e8893c7b47f81d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-32-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-32-cena5-v2.mp3.b64.txt",
+   "bytes": 144543,
+   "md5": "2733b195050140c7c3d521f7a9dac0c4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-32-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-32-cena6-v2.mp3.b64.txt",
+   "bytes": 152343,
+   "md5": "ed1144775f446bce18a33f2271c281c9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-33-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-33-cena1-v2.mp3.b64.txt",
+   "bytes": 143343,
+   "md5": "0362766d5a0e6fbfd9365e0c0d4ff987",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-33-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-33-cena2-v2.mp3.b64.txt",
+   "bytes": 144903,
+   "md5": "93eeeb4cf26b3c69ba8d68a16078fe8d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-33-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-33-cena3-v2.mp3.b64.txt",
+   "bytes": 166743,
+   "md5": "032daaeeda319982186ab29c4d6ec78a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-33-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-33-cena4-v2.mp3.b64.txt",
+   "bytes": 176703,
+   "md5": "bd08813046cc75e58d6117da1ce8227a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-33-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-33-cena5-v2.mp3.b64.txt",
+   "bytes": 152103,
+   "md5": "2cc7a517fbac0c78c26428544184135b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-33-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-33-cena6-v2.mp3.b64.txt",
+   "bytes": 150183,
+   "md5": "927293f865aff1e8b87dae6e1c0941af",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-34-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-34-cena1-v2.mp3.b64.txt",
+   "bytes": 150783,
+   "md5": "11600cd266dc72d1d23d39aa6b1f067e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-34-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-34-cena2-v2.mp3.b64.txt",
+   "bytes": 157983,
+   "md5": "8d2ca8e6bf6ab98766c8bf47e9f4d67d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-34-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-34-cena3-v2.mp3.b64.txt",
+   "bytes": 159303,
+   "md5": "cca5a1a1e596156cdb04fe7d36848370",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-34-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-34-cena4-v2.mp3.b64.txt",
+   "bytes": 151983,
+   "md5": "ed6061e31d0bd03f15eaef99189cb150",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-34-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-34-cena5-v2.mp3.b64.txt",
+   "bytes": 147783,
+   "md5": "b3a8598e53463ea423eca0d83c332f70",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-34-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-34-cena6-v2.mp3.b64.txt",
+   "bytes": 159303,
+   "md5": "2b19e9cbc2c77e68c06dfb9361c5ae5a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-35-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-35-cena1-v2.mp3.b64.txt",
+   "bytes": 147903,
+   "md5": "1416d720607c008ead013c2b665a7ece",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-35-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-35-cena2-v2.mp3.b64.txt",
+   "bytes": 153303,
+   "md5": "074f47ffff5c97c85bc995aea65a86ba",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-35-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-35-cena3-v2.mp3.b64.txt",
+   "bytes": 146703,
+   "md5": "6850de0600ae233a494141a0af2a3ece",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-35-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-35-cena4-v2.mp3.b64.txt",
+   "bytes": 146583,
+   "md5": "9b7e2ed8c0aa5d9858ff0064d1bda211",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-35-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-35-cena5-v2.mp3.b64.txt",
+   "bytes": 163743,
+   "md5": "85b8a60265d7d7add86ae50dd18b3cf5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-35-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-35-cena6-v2.mp3.b64.txt",
+   "bytes": 153183,
+   "md5": "81e7e4be7734248298a224c724b55636",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-36-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-36-cena1-v2.mp3.b64.txt",
+   "bytes": 140703,
+   "md5": "bbde42f68d94e983dafb8e03df106e17",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-36-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-36-cena2-v2.mp3.b64.txt",
+   "bytes": 158943,
+   "md5": "93355e63c5a6c74d644e169a431260ab",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-36-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-36-cena3-v2.mp3.b64.txt",
+   "bytes": 147303,
+   "md5": "d3042c69e1bc5252a91d2ddeb6249c00",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-36-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-36-cena4-v2.mp3.b64.txt",
+   "bytes": 140703,
+   "md5": "a6d7cfafab66efa654bede889873962f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-36-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-36-cena5-v2.mp3.b64.txt",
+   "bytes": 168783,
+   "md5": "2aecc27c3e3c462b3e462c660b666220",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-36-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-36-cena6-v2.mp3.b64.txt",
+   "bytes": 160143,
+   "md5": "d22172dfec016addcd2e36007975e696",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-37-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-37-cena1-v2.mp3.b64.txt",
+   "bytes": 138183,
+   "md5": "2327a5d64125d1322df1391548525a8e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-37-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-37-cena2-v2.mp3.b64.txt",
+   "bytes": 159903,
+   "md5": "8c9ed13813fe5c288972d104dfa3f4c8",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-37-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-37-cena3-v2.mp3.b64.txt",
+   "bytes": 132303,
+   "md5": "cd4fd937e65f75696c8a9eb2a4b44ed4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-37-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-37-cena4-v2.mp3.b64.txt",
+   "bytes": 141183,
+   "md5": "745b9ea4bd268f0afd94ad7843ea1479",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-37-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-37-cena5-v2.mp3.b64.txt",
+   "bytes": 130503,
+   "md5": "24c964c3c18bbb34cedea6c805b8b07b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-37-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-37-cena6-v2.mp3.b64.txt",
+   "bytes": 150783,
+   "md5": "8ef12dd2d390b3c19dd0502f0ef47765",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-38-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-38-cena1-v2.mp3.b64.txt",
+   "bytes": 145143,
+   "md5": "d4d27c1792927bba82ddfc306308d287",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-38-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-38-cena2-v2.mp3.b64.txt",
+   "bytes": 151383,
+   "md5": "75d86a31bb35462749d7b983fbbbbdd6",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-38-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-38-cena3-v2.mp3.b64.txt",
+   "bytes": 138783,
+   "md5": "53e1a7c8b066cb4f00fa5c7dd5da7385",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-38-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-38-cena4-v2.mp3.b64.txt",
+   "bytes": 137343,
+   "md5": "54fb5a7d8f1f507ffc6fb4d03c651347",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-38-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-38-cena5-v2.mp3.b64.txt",
+   "bytes": 138543,
+   "md5": "a79fd435dc19c8852c8eaa4876da887d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-38-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-38-cena6-v2.mp3.b64.txt",
+   "bytes": 139743,
+   "md5": "846d5ce3e0438f9f049ac53f4bb29241",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-39-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-39-cena1-v2.mp3.b64.txt",
+   "bytes": 153543,
+   "md5": "a6812b8f81ac4e15d86217a9f8832edd",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-39-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-39-cena2-v2.mp3.b64.txt",
+   "bytes": 146583,
+   "md5": "cdfade7d87e0f83d2a779696e01af0d3",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-39-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-39-cena3-v2.mp3.b64.txt",
+   "bytes": 159183,
+   "md5": "bc2879ba2d06b21366aa84075d9df207",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-39-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-39-cena4-v2.mp3.b64.txt",
+   "bytes": 145983,
+   "md5": "0ac3d3fabf16f16fe79545a02f48d803",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-39-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-39-cena5-v2.mp3.b64.txt",
+   "bytes": 152343,
+   "md5": "92adb37e8dc6bc92b7287997d10884a9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-39-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-39-cena6-v2.mp3.b64.txt",
+   "bytes": 149583,
+   "md5": "b23a8b181cb5f4f1063b54a1961146af",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-4-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-4-cena1-v2.mp3.b64.txt",
+   "bytes": 131103,
+   "md5": "3fbbd491d235c33fe3d1c772fd18c481",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-4-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-4-cena2-v2.mp3.b64.txt",
+   "bytes": 132543,
+   "md5": "a449931aa6c06692b2051b70821f1a6c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-4-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-4-cena3-v2.mp3.b64.txt",
+   "bytes": 130383,
+   "md5": "cbf881875b2b3a673734a9a609832538",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-4-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-4-cena4-v2.mp3.b64.txt",
+   "bytes": 146703,
+   "md5": "382c3e89f9ecd5316e7ca5d45db13b88",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-4-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-4-cena5-v2.mp3.b64.txt",
+   "bytes": 134583,
+   "md5": "70181bd3325f1bfde0afcb2e49ac9625",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-4-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-4-cena6-v2.mp3.b64.txt",
+   "bytes": 150543,
+   "md5": "351e3fcc1666abd152eb145705fb17a5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-40-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-40-cena1-v2.mp3.b64.txt",
+   "bytes": 143583,
+   "md5": "09ec552b18f8ec9608bedacd97e14fd4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-40-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-40-cena2-v2.mp3.b64.txt",
+   "bytes": 138783,
+   "md5": "d79b6c3a74593aa0a6c07156477cb7dd",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-40-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-40-cena3-v2.mp3.b64.txt",
+   "bytes": 150543,
+   "md5": "4d9f1447cea1569ea6ea5be288f128d5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-40-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-40-cena4-v2.mp3.b64.txt",
+   "bytes": 139983,
+   "md5": "9bc88d0cf06ae7102b4b9c058395c191",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-40-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-40-cena5-v2.mp3.b64.txt",
+   "bytes": 144303,
+   "md5": "7840ff277daaa4b68c897e0e282d5da6",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-40-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-40-cena6-v2.mp3.b64.txt",
+   "bytes": 144183,
+   "md5": "cf476841ae073db59e18b4aad4d56ef8",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-41-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-41-cena1-v2.mp3.b64.txt",
+   "bytes": 153543,
+   "md5": "024c363e7bd47d692fcd0f5caad428f4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-41-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-41-cena2-v2.mp3.b64.txt",
+   "bytes": 128583,
+   "md5": "c600a0a6c8b9c41b85e32c87ee8af6b9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-41-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-41-cena3-v2.mp3.b64.txt",
+   "bytes": 152103,
+   "md5": "dc5017927986e93bb795a3fbc6700520",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-41-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-41-cena4-v2.mp3.b64.txt",
+   "bytes": 154143,
+   "md5": "b020a8c0c8d84930e31190c303f83802",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-41-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-41-cena5-v2.mp3.b64.txt",
+   "bytes": 163143,
+   "md5": "23040b639a322b028ae526459bce1d5d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-41-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-41-cena6-v2.mp3.b64.txt",
+   "bytes": 159543,
+   "md5": "6337fda04ff766ed0b68bd27991cf6ba",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-42-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-42-cena1-v2.mp3.b64.txt",
+   "bytes": 158343,
+   "md5": "c2c04afafecc768a4202be4310add211",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-42-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-42-cena2-v2.mp3.b64.txt",
+   "bytes": 148383,
+   "md5": "160844d6951e1a6519e6b6f25f304742",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-42-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-42-cena3-v2.mp3.b64.txt",
+   "bytes": 152703,
+   "md5": "a12fdf7119aad9ad6ff4ad80f445f504",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-42-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-42-cena4-v2.mp3.b64.txt",
+   "bytes": 137583,
+   "md5": "2094777eb2e7551b58bb8960467ff04f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-42-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-42-cena5-v2.mp3.b64.txt",
+   "bytes": 153903,
+   "md5": "c57b64d90d441fa41f04fcbba4af1ee0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-42-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-42-cena6-v2.mp3.b64.txt",
+   "bytes": 137943,
+   "md5": "dcafd0ef31b86682346445a712b5d5c2",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-43-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-43-cena1-v2.mp3.b64.txt",
+   "bytes": 129543,
+   "md5": "ff1eda5d50b729ac121861eeafea53d0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-43-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-43-cena2-v2.mp3.b64.txt",
+   "bytes": 186543,
+   "md5": "21b78c83a569812ebdceaead714506f5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-43-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-43-cena3-v2.mp3.b64.txt",
+   "bytes": 144303,
+   "md5": "030c312df0191ad130b009594a226d11",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-43-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-43-cena4-v2.mp3.b64.txt",
+   "bytes": 132903,
+   "md5": "2169a22ad6ae360f47cefdeee03ccf96",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-43-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-43-cena5-v2.mp3.b64.txt",
+   "bytes": 221943,
+   "md5": "d503bd28b81b7cfb92602a0f3010747b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-43-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-43-cena6-v2.mp3.b64.txt",
+   "bytes": 138783,
+   "md5": "34f08d73fd2a6f33da5cb4834449e672",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-44-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-44-cena1-v2.mp3.b64.txt",
+   "bytes": 164943,
+   "md5": "985088c1c4126eec00aeef53b4802a1e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-44-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-44-cena2-v2.mp3.b64.txt",
+   "bytes": 172383,
+   "md5": "c29fa65474b9c6120516be109bf6ed69",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-44-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-44-cena3-v2.mp3.b64.txt",
+   "bytes": 183543,
+   "md5": "a65566cd0fdd022abc4d1cce2c38f9a1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-44-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-44-cena4-v2.mp3.b64.txt",
+   "bytes": 154143,
+   "md5": "260ae0850f58697b14c847933f924fd7",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-44-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-44-cena5-v2.mp3.b64.txt",
+   "bytes": 127383,
+   "md5": "cd82f2592929104aff5a32b85086b801",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-44-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-44-cena6-v2.mp3.b64.txt",
+   "bytes": 139503,
+   "md5": "efc0829a345ad543cff1094f5a7decb1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-45-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-45-cena1-v2.mp3.b64.txt",
+   "bytes": 169143,
+   "md5": "66788989c0fa2c01445e18b8f6bb9531",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-45-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-45-cena2-v2.mp3.b64.txt",
+   "bytes": 151143,
+   "md5": "1165a426d86d097293d5754aceb7666e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-45-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-45-cena3-v2.mp3.b64.txt",
+   "bytes": 142743,
+   "md5": "9d284db0946ea9e60b1878cc23e41193",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-45-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-45-cena4-v2.mp3.b64.txt",
+   "bytes": 150543,
+   "md5": "f8f0700e02400e8109c8eb73d82e60e4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-45-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-45-cena5-v2.mp3.b64.txt",
+   "bytes": 133983,
+   "md5": "6f5a33de83ad68d614b96b103dba0e57",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-45-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-45-cena6-v2.mp3.b64.txt",
+   "bytes": 151983,
+   "md5": "5a11ca059da0a462da75cf487c5bc65f",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-46-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-46-cena1-v2.mp3.b64.txt",
+   "bytes": 163743,
+   "md5": "f2be3ae831833de224c55c1733c2fdad",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-46-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-46-cena2-v2.mp3.b64.txt",
+   "bytes": 136143,
+   "md5": "2c7ef64ce503061d16bf53689f93c079",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-46-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-46-cena3-v2.mp3.b64.txt",
+   "bytes": 144783,
+   "md5": "abf356613771abc38c854ec93a933667",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-46-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-46-cena4-v2.mp3.b64.txt",
+   "bytes": 150183,
+   "md5": "befac3bc316a107276c42175a88d22bb",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-46-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-46-cena5-v2.mp3.b64.txt",
+   "bytes": 145983,
+   "md5": "b0756692beae883791324619f5ea1cb0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-46-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-46-cena6-v2.mp3.b64.txt",
+   "bytes": 133503,
+   "md5": "0a5712f55552bfcb8fcb94506ebfd211",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-47-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-47-cena1-v2.mp3.b64.txt",
+   "bytes": 158703,
+   "md5": "3b4c6204e7bb16306997a1504a5d8521",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-47-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-47-cena2-v2.mp3.b64.txt",
+   "bytes": 127983,
+   "md5": "d9c630d9bcb41bf4923688bf490ec462",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-47-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-47-cena3-v2.mp3.b64.txt",
+   "bytes": 127383,
+   "md5": "a98e7f5ca861391b45f485657785f3ed",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-47-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-47-cena4-v2.mp3.b64.txt",
+   "bytes": 131343,
+   "md5": "67769741fa119fff386edfa301a945a5",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-47-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-47-cena5-v2.mp3.b64.txt",
+   "bytes": 132543,
+   "md5": "6098d686b9a435c66dea5ef480995b6a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-47-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-47-cena6-v2.mp3.b64.txt",
+   "bytes": 146343,
+   "md5": "d85180c212f2899ab80d83d9abdffc51",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-48-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-48-cena1-v2.mp3.b64.txt",
+   "bytes": 137583,
+   "md5": "dffbd96b717c2a392017f0156adbd14c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-48-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-48-cena2-v2.mp3.b64.txt",
+   "bytes": 150783,
+   "md5": "8511e7cc102572568d17697fd6b35449",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-48-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-48-cena3-v2.mp3.b64.txt",
+   "bytes": 159183,
+   "md5": "17867df65aea4c705da2a889cf00981b",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-48-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-48-cena4-v2.mp3.b64.txt",
+   "bytes": 144543,
+   "md5": "c0af7225a87f956b6493b59dc0da0c29",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-48-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-48-cena5-v2.mp3.b64.txt",
+   "bytes": 143583,
+   "md5": "e1bace56e270abc15bc13ee3347f6be1",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-48-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-48-cena6-v2.mp3.b64.txt",
+   "bytes": 134343,
+   "md5": "1bab853ede9aa29ac425a02408373872",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-5-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-5-cena1-v2.mp3.b64.txt",
+   "bytes": 145383,
+   "md5": "53911cf793339a88a5cef772514752a0",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-5-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-5-cena2-v2.mp3.b64.txt",
+   "bytes": 124983,
+   "md5": "dd44ab81f101d0217668fa81a4fc90ac",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-5-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-5-cena3-v2.mp3.b64.txt",
+   "bytes": 143943,
+   "md5": "b4478bfb39009843ea01a73584184fe8",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-5-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-5-cena4-v2.mp3.b64.txt",
+   "bytes": 137583,
+   "md5": "0ace67ce8426d95d0f01fa7b9721ba32",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-5-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-5-cena5-v2.mp3.b64.txt",
+   "bytes": 145383,
+   "md5": "b0c5a061ccc3757aa6f1c75a8e77ecca",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-5-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-5-cena6-v2.mp3.b64.txt",
+   "bytes": 162183,
+   "md5": "701e430be3a8af16f16c70a950e1f400",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-6-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-6-cena1-v2.mp3.b64.txt",
+   "bytes": 146583,
+   "md5": "aee257fbbafecd1f2663ecba6d79365e",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-6-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-6-cena2-v2.mp3.b64.txt",
+   "bytes": 148383,
+   "md5": "0eda4f29530edfa48862b79bf493642d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-6-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-6-cena3-v2.mp3.b64.txt",
+   "bytes": 150543,
+   "md5": "98e21d5a94db324343f954936ba343bd",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-6-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-6-cena4-v2.mp3.b64.txt",
+   "bytes": 147183,
+   "md5": "d141b0d01b0de29939b4cb0722065611",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-6-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-6-cena5-v2.mp3.b64.txt",
+   "bytes": 151983,
+   "md5": "88b9580b817f79bfb68a91b0edeaf0ae",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-6-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-6-cena6-v2.mp3.b64.txt",
+   "bytes": 147783,
+   "md5": "95da3f8b4abc163ad7311cd950843c8c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-7-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-7-cena1-v2.mp3.b64.txt",
+   "bytes": 139503,
+   "md5": "1466404684fef6b308310164599886f4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-7-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-7-cena2-v2.mp3.b64.txt",
+   "bytes": 146343,
+   "md5": "bfb9753b81be760bff9e383afa384286",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-7-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-7-cena3-v2.mp3.b64.txt",
+   "bytes": 133983,
+   "md5": "fb3f1a604e23100125cfbbb5c6b7dd7a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-7-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-7-cena4-v2.mp3.b64.txt",
+   "bytes": 132303,
+   "md5": "df5c851d82500f1deab76b43f3bccfae",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-7-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-7-cena5-v2.mp3.b64.txt",
+   "bytes": 158943,
+   "md5": "90642ea73f1be1e0b99661dcf8cb193d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-7-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-7-cena6-v2.mp3.b64.txt",
+   "bytes": 138183,
+   "md5": "29f1b5396c38434d05ce332535401d4c",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-8-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-8-cena1-v2.mp3.b64.txt",
+   "bytes": 151143,
+   "md5": "f8c608a104b7680605abd7318f64e5f3",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-8-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-8-cena2-v2.mp3.b64.txt",
+   "bytes": 156783,
+   "md5": "4ed3a6b22621f2efc4aad506d6cd9a09",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-8-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-8-cena3-v2.mp3.b64.txt",
+   "bytes": 155943,
+   "md5": "a6b2abe904e7ac27b9d533874d26b02a",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-8-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-8-cena4-v2.mp3.b64.txt",
+   "bytes": 143703,
+   "md5": "6e9f177ba7f4475eb0c5efa5676242a9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-8-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-8-cena5-v2.mp3.b64.txt",
+   "bytes": 149583,
+   "md5": "9945b151422bfd3bfb88e338ed3c4f71",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-8-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-8-cena6-v2.mp3.b64.txt",
+   "bytes": 147183,
+   "md5": "18ea772da7882cf7a7cd1fdf4740fa6d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-9-cena1-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-9-cena1-v2.mp3.b64.txt",
+   "bytes": 142743,
+   "md5": "d097254702680bfbc77c74bd2ff1e6b4",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-9-cena2-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-9-cena2-v2.mp3.b64.txt",
+   "bytes": 154743,
+   "md5": "466274df884e483527546244a4d36069",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-9-cena3-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-9-cena3-v2.mp3.b64.txt",
+   "bytes": 144543,
+   "md5": "b6372be53df15eb005c81177e790cd33",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-9-cena4-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-9-cena4-v2.mp3.b64.txt",
+   "bytes": 152943,
+   "md5": "1abb21a91c93e577883e766aaf89fea9",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-9-cena5-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-9-cena5-v2.mp3.b64.txt",
+   "bytes": 154983,
+   "md5": "0b85e1bb2e83155fd721a15b9122e2af",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "cursos/professor/hebraico-9-cena6-v2.mp3",
+   "fonteSite": "audio/cursos/professor/hebraico-9-cena6-v2.mp3.b64.txt",
+   "bytes": 154143,
+   "md5": "12fd67e7511968de7abc0340714a020d",
+   "estado": "falta-b2",
+   "fonte": "b64-site"
+  },
+  {
+   "origem": "historia/tchaikovsky-1812-overture.ogg",
+   "fonteUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Pyotr_Ilyich_Tchaikovsky_-_1812_overture.ogg",
+   "bytesAprox": 16410000,
+   "estado": "externo-wikimedia-falta-b2",
+   "fonte": "wikimedia"
+  },
+  {
+   "origem": "historia/kevin-macleod-curse-of-the-scarab.mp3",
+   "fonteUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Curse_of_the_Scarab_%28ISRC_USUAN1600014%29.mp3",
+   "bytesAprox": 9990000,
+   "estado": "externo-wikimedia-falta-b2",
+   "fonte": "wikimedia"
+  },
+  {
+   "origem": "historia/kevin-macleod-noble-race.mp3",
+   "fonteUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Noble_Race_%28ISRC_USUAN1100888%29.mp3",
+   "bytesAprox": 10160000,
+   "estado": "externo-wikimedia-falta-b2",
+   "fonte": "wikimedia"
+  }
+ ]
+}
