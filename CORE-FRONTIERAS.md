@@ -345,3 +345,15 @@ reexportações); menu do Workspace entregue ao cabeçalho do Leitor
 pelo encaixe `menuWorkspace`, montado preguiçoso na entrada
 `LeituraBiblicaModule`. Nenhum arquivo apagado. Resultado: cerca
 verde, baseline de 7 para **0 arestas** de exceção.
+
+## Telão Fase 1 (1 jan 2027)
+
+Módulo novo sem dívida nova na cerca: pasta `telao/` registrada
+como ferramenta (tela da TV e QR gerado no aparelho), serviço com
+dono único no core (`core/telaoService.ts`, mesmo desenho do
+Strong e do interlinear) para Leitor, controle e TV falarem sem
+ferramenta importar ferramenta. A TV abre `/telao/<codigo>` fora
+da casca, sem login, e só lê o estado daquele código pela RPC
+`dalet_telao_ler` (migration 011, rodada por Genildo em 1 jan
+2027); o dono controla logado pelas RPCs do próprio telão. Toda
+chamada passa pelo portal de dados. Baseline inalterada: 0 arestas.

@@ -38,6 +38,7 @@ import {
   Menu,
   MessageSquareText,
   Minimize2,
+  Monitor,
   Minus,
   Music,
   MoreHorizontal,
@@ -149,6 +150,7 @@ const ICON_COMPONENTS = {
   'window-drawer': PanelRight,
   fullscreen: Maximize2,
   'restore-window': Minimize2,
+  monitor: Monitor,
 } as const;
 
 /**

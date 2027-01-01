@@ -514,6 +514,21 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/SistemaVisualModule')),
   },
   {
+    // Telão Fase 1 (1 jan 2027, visual aprovado por Genildo):
+    // controle do pregador só no Estudo; a TV abre o link próprio
+    // /telao/<codigo> sem login, fora da casca.
+    id: 'telao',
+    label: 'DALET | TELÃO',
+    shortLabel: 'Telão',
+    group: 'instrumentos',
+    description: 'Apresentar versículos na TV ou no projetor, controlando pelo celular.',
+    iconName: 'monitor',
+    supportsContextPanel: false,
+    modos: ['estudo'],
+    defaultContextTitle: 'Telão',
+    component: lazy(() => import('../modules/TelaoModule')),
+  },
+  {
     id: 'biblioteca-modulos',
     label: 'Todas as ferramentas',
     shortLabel: 'Ferramentas',

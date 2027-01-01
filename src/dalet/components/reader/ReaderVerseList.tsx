@@ -92,6 +92,8 @@ interface ReaderVerseRowHandlers {
   verseNumberClick: (verseNumber: number) => void;
   openVerseNote: (verseNumber: number) => void;
   startAudioFromVerse: (verseNumber: number) => void;
+  /** Enviar ao telão (Fase 1, só Estudo): versículo vai para a TV. */
+  enviarTelao: (verse: ReaderVerse) => void;
   openPanelTab: ReaderVerseListProps['openPanelTab'];
   openWordStudy: ReaderVerseListProps['openWordStudy'];
   /** Prévia do número Strong (mouse sobre o número, só computador). */
@@ -169,6 +171,8 @@ interface ReaderVerseRowProps {
   interlinearExpanded: boolean;
   interlinearSettingsOpen: boolean;
   copied: boolean;
+  /** Retorno do Enviar ao telão neste versículo. */
+  telaoEstado: 'parado' | 'enviando' | 'enviado' | 'erro';
   handlers: ReaderVerseRowHandlers;
 }
 
@@ -498,6 +502,9 @@ export function ReaderVerseList({
    * seleção/narração muda de lugar), não o capítulo inteiro —
    * Salmo 119 tem 176 versículos e milhares de botões de palavra.
    */
+  const [telaoPorVersiculo, setTelaoPorVersiculo] = useState<
+    Record<number, 'enviando' | 'enviado' | 'erro'>
+  >({});
   const latestHandlersRef = useRef({
     applyVerseAnnotation,
     applyWordAnnotation,
@@ -552,6 +559,30 @@ export function ReaderVerseList({
         latestHandlersRef.current.handleVerseNumberClick(verseNumber),
       startAudioFromVerse: (verseNumber) =>
         latestHandlersRef.current.handleStartAudioFromVerse(verseNumber),
+      enviarTelao: (verse) => {
+        setTelaoPorVersiculo((atual) => ({ ...atual, [verse.number]: 'enviando' }));
+        void import('../../core/telaoService')
+          .then(({ enviarVersiculoAoTelao }) =>
+            enviarVersiculoAoTelao({
+              livroId: currentBook.id,
+              livro: currentBook.name,
+              capitulo: currentChapter,
+              versiculo: verse.number,
+              texto: verse.text,
+              traducao: currentEdition.code,
+              versiculos: verses.map((item) => ({
+                numero: item.number,
+                texto: item.text,
+              })),
+            }),
+          )
+          .then(() =>
+            setTelaoPorVersiculo((atual) => ({ ...atual, [verse.number]: 'enviado' })),
+          )
+          .catch(() =>
+            setTelaoPorVersiculo((atual) => ({ ...atual, [verse.number]: 'erro' })),
+          );
+      },
       openPanelTab: (tab, options) =>
         latestHandlersRef.current.openPanelTab(tab, options),
       openVerseNote: (verseNumber) =>
@@ -582,6 +613,11 @@ export function ReaderVerseList({
       handleChangeInterlinearShow,
       showStrongPreview,
       hideStrongPreview,
+      currentBook.id,
+      currentBook.name,
+      currentChapter,
+      currentEdition.code,
+      verses,
     ],
   );
 
@@ -882,6 +918,7 @@ export function ReaderVerseList({
                       interlinearSettingsVerse === verse.number
                     }
                     copied={copiedKey === `verse-${verse.number}`}
+                    telaoEstado={telaoPorVersiculo[verse.number] ?? 'parado'}
                     handlers={rowHandlers}
                   />
                 );
@@ -988,6 +1025,7 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
   interlinearExpanded,
   interlinearSettingsOpen,
   copied,
+  telaoEstado,
   handlers,
 }: ReaderVerseRowProps) {
   const highlightOption = VERSE_HIGHLIGHT_OPTIONS.find(
@@ -1596,6 +1634,26 @@ const ReaderVerseRow = memo(function ReaderVerseRow({
             >
               <DaletIcon name="compass" size={15} />
               <span>Estudo &amp; Exegese</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handlers.enviarTelao(verse)}
+              disabled={telaoEstado === 'enviando'}
+              aria-label={`Enviar o versículo ${verse.number} ao telão`}
+              title="Enviar ao telão"
+              className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-semibold text-[var(--dalet-olive-900)] hover:bg-[var(--dalet-ivory)] cursor-pointer touch-manipulation disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <DaletIcon name="monitor" size={15} />
+              <span>
+                {telaoEstado === 'enviando'
+                  ? 'Enviando…'
+                  : telaoEstado === 'enviado'
+                    ? 'No telão'
+                    : telaoEstado === 'erro'
+                      ? 'Telão: tente de novo'
+                      : 'Enviar ao telão'}
+              </span>
             </button>
               </>
             )}

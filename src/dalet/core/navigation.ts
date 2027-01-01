@@ -45,7 +45,8 @@ export type DaletModuleId =
   | 'podcast-dalet'
   | 'radio-dalet'
   | 'pregacao-dalet'
-  | 'biblioteca-modulos';
+  | 'biblioteca-modulos'
+  | 'telao';
 
 export interface DaletToolItem {
   id: string;

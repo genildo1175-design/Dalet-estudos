@@ -74,7 +74,8 @@
     "sincronizacao": "tsx scripts/check-sincronizacao.ts",
     "strong-originais": "tsx scripts/check-strong-originais.ts",
     "palavras-jesus": "tsx scripts/check-palavras-jesus.ts",
-    "audio-backblaze": "tsx scripts/check-audio-backblaze.ts"
+    "audio-backblaze": "tsx scripts/check-audio-backblaze.ts",
+    "telao": "tsx scripts/check-telao.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

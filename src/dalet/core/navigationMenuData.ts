@@ -106,6 +106,24 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
     ],
   },
   {
+    // Telão (1 jan 2027, Fase 1 aprovada por Genildo): categoria
+    // própria, um toque direto, só no Estudo (o módulo declara o
+    // modo; no Simples a categoria some com ele).
+    id: 'cat-telao',
+    title: 'Telão',
+    iconName: 'monitor',
+    items: [
+      {
+        id: 'nav-telao',
+        label: 'Telão',
+        iconName: 'monitor',
+        targetModuleId: 'telao',
+        categoryLabel: 'Telão',
+        description: 'Apresentar versículos na TV ou no projetor, controlando pelo celular.',
+      },
+    ],
+  },
+  {
     // Correção de Genildo (25 dez 2026, print): o Centro de Estudos
     // é o menu principal no lugar de "Idiomas Originais". Hebraico,
     // Grego, Strong, léxicos, Morfologia, Sintaxe e Laboratório de

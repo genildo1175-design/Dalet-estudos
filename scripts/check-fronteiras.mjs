@@ -103,6 +103,9 @@ const FEATURE = new Set([
   // (entrada não importa entrada); oração e sincronização já eram
   // ferramentas sem zona na cerca.
   'idiomas', 'devocional', 'oracao', 'sincronizacao',
+  // Telão Fase 1 (1 jan 2027): tela da TV e QR na pasta própria;
+  // o serviço dono único mora no core (telaoService), como Strong.
+  'telao',
 ]);
 // centro/, workspace/, busca/ e assistant/ são composição: compõem
 // ferramentas como uma entrada, sem ser módulo da tela. Podem importar

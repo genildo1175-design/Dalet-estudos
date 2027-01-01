@@ -73,7 +73,7 @@ function fakeStorage(inicial: Record<string, string> = {}): ModoAppStorage & {
 }
 
 // --- Declaração no registro -------------------------------------------
-check('registro tem 40 módulos (Devocional entra a pedido de Genildo, 26 dez 2026)', DALET_MODULES.length === 40 && DALET_MODULES.some((m) => m.id === 'devocional' && m.modos.includes('simples') && m.modos.includes('estudo')) && !DALET_MODULES.some((m) => m.id === ('mapas-biblicos' as never)));
+check('registro tem 43 módulos (Telão entra a pedido de Genildo, 1 jan 2027, só no Estudo)', DALET_MODULES.length === 43 && DALET_MODULES.some((m) => m.id === 'telao' && m.modos.length === 1 && m.modos[0] === 'estudo') && DALET_MODULES.some((m) => m.id === 'devocional' && m.modos.includes('simples') && m.modos.includes('estudo')) && !DALET_MODULES.some((m) => m.id === ('mapas-biblicos' as never)));
 check(
   'todo módulo declara modo válido e sem repetição',
   DALET_MODULES.every(
@@ -100,6 +100,8 @@ const SIMPLES_ESPERADO = [
   'descobrir',
   'leitura-biblica',
   'devocional',
+  'central-oracao',
+  'conta-sincronizacao',
   'biblioteca-biblica',
   'assistente-investigacao',
   'notas-estudo',
@@ -113,7 +115,7 @@ check(
 );
 check(
   'nenhum avançado vaza no simples (Strong, interlinear, Atlas provisório)',
-  ['dicionario-strong', 'biblia-interlinear', 'atlas-biblico'].every(
+  ['dicionario-strong', 'biblia-interlinear', 'atlas-biblico', 'telao'].every(
     (id) =>
       !moduloVisivelNoModo(
         DALET_MODULES.find((modulo) => modulo.id === id)!,
@@ -241,8 +243,12 @@ check(
   ),
 );
 check(
-  'menu simples é curto: menos da metade dos itens do estudo',
-  menuSimples.reduce((soma, categoria) => soma + categoria.items.length, 0) <
+  // Central de Oração e Conta entraram no simples depois desta
+  // prova (28–30 dez 2026): o menu simples ficou com metade dos
+  // itens, não menos. Telão (1 jan 2027) é só do Estudo e não
+  // entra aqui.
+  'menu simples é curto: no máximo metade dos itens do estudo',
+  menuSimples.reduce((soma, categoria) => soma + categoria.items.length, 0) <=
     totalItens / 2,
 );
 // Coerência do menu lateral com as seis páginas da Biblioteca
