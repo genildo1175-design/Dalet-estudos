@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { AbasBancada } from '../centro/AbasBancada';
+import { oneOf, usePersistedState } from '../core/usePersistedState';
 import { abrirVersiculo } from '../core/destinos';
 import { StudyContextBanner } from '../components/StudyContextBanner';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
@@ -16,10 +18,11 @@ import type { DaletModuleProps } from '../types/navigation';
 import { SumarioRevista } from '../ui';
 
 /**
- * Adaptador fino do micronúcleo independente Laboratório de Exegese.
- * Comunica-se exclusivamente por contratos sem alterar o CORE ou outros módulos.
+ * Investigação como camada da bancada Exegese e Hermenêutica
+ * (1 jan 2027): método e interpretação moram na mesma bancada,
+ * sem páginas rivais para a mesma passagem.
  */
-export default function LaboratorioExegeseModule({
+function InvestigacaoConteudo({
   selectedTool,
   onSelectTool,
   onNavigateModule,
@@ -90,14 +93,13 @@ export default function LaboratorioExegeseModule({
         onOpenContextPanel();
       },
       openLexicon: (language, lemma, strongCode) => {
-        const target =
-          language === 'hebraico' ? 'lexico-hebraico' : 'lexico-grego';
+        const target = 'dicionario-strong' as const;
         onNavigateModule(target);
         onSelectTool({
           id: `exegese-lexico-${strongCode}`,
-          code: strongCode,
+          code: `camada:lexico-${language}:${strongCode}`,
           title: `${lemma} (${strongCode})`,
-          category: language === 'hebraico' ? 'Léxico Hebraico' : 'Léxico Grego',
+          category: language === 'hebraico' ? 'Dicionário Strong · Léxico Hebraico' : 'Dicionário Strong · Léxico Grego',
           summary: `Investigação lexical de ${lemma} solicitada a partir do Laboratório de Exegese.`,
           availabilityLabel: 'Via Laboratório de Exegese',
           iconName: language === 'hebraico' ? 'scroll' : 'lexicon',
@@ -141,14 +143,14 @@ export default function LaboratorioExegeseModule({
   );
 
   return (
-    <div className="mx-auto w-full min-w-0 max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+    <div className="space-y-5">
       {/* Padrão revista Genealogias (22 dez 2026): barra escura,
           linha, manchete, linha e o assunto; margem ampla única.
           O painel do Workspace usa a variante enxuta da vista. */}
       <SumarioRevista
-        rotulo="DALET | LABORATÓRIO DE EXEGESE"
-        titulo="DALET | LABORATÓRIO DE EXEGESE"
-        chamada="Roteiro exegético em 7 etapas integrando texto bíblico, gênero literário, contexto histórico-cultural, investigação linguística, referências cruzadas, notas do pesquisador e exportação."
+        rotulo="DALET | EXEGESE E HERMENÊUTICA"
+        titulo="DALET | EXEGESE E HERMENÊUTICA"
+        chamada="Uma bancada só para a passagem: investigação em 7 etapas, método e interpretação em camadas, sem preencher o mesmo contexto duas vezes."
         itens={[
           { id: 'lab-exegese-passagem', rotulo: 'Passagem e roteiro' },
           { id: 'lab-exegese-texto', rotulo: '01 · Texto bíblico' },
@@ -200,6 +202,62 @@ export default function LaboratorioExegeseModule({
         initialTranslationId={incomingContext?.translationId}
         variante="pagina"
       />
+    </div>
+  );
+}
+
+const MetodoCamada = lazy(() =>
+  import('../centro/MetodoExegeseCamada').then((m) => ({ default: m.MetodoExegeseConteudo })),
+);
+const InterpretacaoCamada = lazy(() =>
+  import('../centro/InterpretacaoCamada').then((m) => ({
+    default: m.InterpretacaoConteudo,
+  })),
+);
+
+type CamadaExegese = 'investigacao' | 'metodo' | 'interpretacao';
+
+/**
+ * Bancada única Exegese e Hermenêutica: Investigação, Método e
+ * Interpretação como camadas preguiçosas; só a aberta carrega.
+ */
+export default function LaboratorioExegeseModule(props: DaletModuleProps) {
+  const [camada, setCamada] = usePersistedState<CamadaExegese>(
+    'dalet-exegese-camada-v1',
+    'investigacao',
+    oneOf(['investigacao', 'metodo', 'interpretacao']),
+  );
+  const { selectedTool } = props;
+  useEffect(() => {
+    if (selectedTool?.targetModuleId !== 'laboratorio-exegese') return;
+    if (selectedTool.code === 'camada:metodo') setCamada('metodo');
+    else if (selectedTool.code === 'camada:interpretacao') setCamada('interpretacao');
+    else if (selectedTool.code === 'camada:investigacao') setCamada('investigacao');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedTool?.id]);
+  return (
+    <div className="mx-auto w-full min-w-0 max-w-[1440px] space-y-5 px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
+      <AbasBancada
+        rotulo="Camadas da bancada Exegese e Hermenêutica"
+        ativa={camada}
+        onTrocar={setCamada}
+        abas={[
+          { id: 'investigacao', rotulo: 'Investigação' },
+          { id: 'metodo', rotulo: 'Método' },
+          { id: 'interpretacao', rotulo: 'Interpretação' },
+        ]}
+      />
+      {camada === 'investigacao' ? (
+        <InvestigacaoConteudo {...props} />
+      ) : (
+        <Suspense fallback={<p className="text-sm text-[var(--dalet-ink-muted)]">Carregando a camada…</p>}>
+          {camada === 'metodo' ? (
+            <MetodoCamada onTrocarCamada={setCamada} />
+          ) : (
+            <InterpretacaoCamada {...props} emBancada />
+          )}
+        </Suspense>
+      )}
     </div>
   );
 }

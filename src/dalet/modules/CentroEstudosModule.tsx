@@ -46,18 +46,6 @@ const DEPARTAMENTOS: DepartamentoCentro[] = [
         icone: 'columns',
         modulo: 'biblia-interlinear',
       },
-      {
-        rotulo: 'Leitor Bíblico',
-        descricao: 'Leitura contínua com o botão א/α do texto original em cada versículo.',
-        icone: 'book',
-        modulo: 'leitura-biblica',
-      },
-      {
-        rotulo: 'Comparador de Traduções',
-        descricao: 'Versões lado a lado, com as diferenças destacadas.',
-        icone: 'columns',
-        modulo: 'comparador-traducoes',
-      },
     ],
   },
   {
@@ -65,17 +53,17 @@ const DEPARTAMENTOS: DepartamentoCentro[] = [
     numero: '02',
     titulo: 'Léxico e Vocabulário',
     descricao:
-      'O sentido das palavras: Strong numerado, léxicos de cada língua e onde cada termo aparece.',
+      'O sentido das palavras: Strong com os léxicos dentro, concordância e pesquisa numa bancada e os nomes próprios.',
     ferramentas: [
       {
         rotulo: 'Dicionário Strong',
-        descricao: '14.197 verbetes hebraicos e gregos, com raiz e ocorrências.',
+        descricao: '14.197 verbetes hebraicos e gregos, com os léxicos de cada língua como camadas da mesma bancada.',
         icone: 'book-marked',
         modulo: 'dicionario-strong',
       },
       {
-        rotulo: 'Concordância Bíblica',
-        descricao: 'Todas as ocorrências de uma palavra, com referência clicável.',
+        rotulo: 'Concordância e Pesquisa',
+        descricao: 'Todas as ocorrências de uma palavra e a pesquisa avançada com filtros, na mesma bancada.',
         icone: 'book-marked',
         modulo: 'concordancia-biblica',
       },
@@ -92,37 +80,19 @@ const DEPARTAMENTOS: DepartamentoCentro[] = [
     numero: '03',
     titulo: 'Laboratório de Pesquisa',
     descricao:
-      'Investigar a fundo: busca avançada, conexões entre textos e o método exegético passo a passo.',
+      'Investigar a fundo: exegese e hermenêutica numa bancada só, conexões entre textos e fontes clássicas.',
     ferramentas: [
       {
-        rotulo: 'Laboratório de Exegese',
-        descricao: 'Investigação de uma passagem em etapas, do texto à síntese.',
+        rotulo: 'Exegese e Hermenêutica',
+        descricao: 'Uma bancada só: investigação da passagem, método e interpretação em camadas.',
         icone: 'compass',
         modulo: 'laboratorio-exegese',
-      },
-      {
-        rotulo: 'Pesquisa Avançada',
-        descricao: 'Busca bíblica com filtros combinados.',
-        icone: 'search',
-        modulo: 'pesquisa-avancada',
       },
       {
         rotulo: 'Referências Cruzadas',
         descricao: 'Citações, alusões e paralelos entre passagens.',
         icone: 'link',
         modulo: 'referencias-cruzadas',
-      },
-      {
-        rotulo: 'Laboratório de Hermenêutica',
-        descricao: 'Gêneros, linguagem figurada e princípios de interpretação.',
-        icone: 'scale',
-        modulo: 'laboratorio-hermeneutica',
-      },
-      {
-        rotulo: 'Exegese',
-        descricao: 'O roteiro do método: delimitação, contexto, gramática e síntese.',
-        icone: 'compass',
-        modulo: 'exegese',
       },
     ],
   },

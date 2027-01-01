@@ -24,7 +24,7 @@ export function LatimCruzSection({
       introducao="Esta área é o latim essencial para ler o título da cruz nas três línguas, a Vulgata de Jerônimo e o latim da igreja: alfabeto e pronúncias declaradas, declinações, o verbo esse, sintaxe mínima, leitura guiada de João 1.1 na Vulgata e exercícios. O significado e as ocorrências das palavras gregas por trás do latim ficam no"
       secoes={SECOES_LATIM}
       leituraTitulo="Leitura guiada: João 1.1 na Vulgata"
-      leituraChamada="Palavra por palavra, com análise e o número Strong da palavra grega correspondente, para conferir no Dicionário Strong — sem duplicar o verbete aqui. Para o grego de João 1.1, veja a leitura guiada da aba Grego Acadêmico; para o capítulo inteiro com interlinear, abra João 1 no Leitor. A pronúncia usa a voz italiana do aparelho, aproximação declarada da eclesiástica."
+      leituraChamada="Palavra por palavra, com análise e o número Strong da palavra grega correspondente, para conferir no Dicionário Strong — sem duplicar o verbete aqui. Para o grego de João 1.1 palavra por palavra, abra a Bíblia Interlinear no Centro de Estudos; para o capítulo inteiro, abra João 1 no Leitor. A pronúncia usa a voz italiana do aparelho, aproximação declarada da eclesiástica."
       leitura={LEITURA_JOAO_1_LATIM}
       exercicios={EXERCICIOS_LATIM}
       bibliografia={BIBLIOGRAFIA_LATIM}
