@@ -71,13 +71,13 @@ afirmar(JSON.stringify(capsPtPember.map((c: any) => c.capitulo)) === '[1,2,3,4,5
 afirmar(capsPtPember.reduce((s: number, c: any) => s + c.versiculos.length, 0) === 748, 'pember-pt 748 parágrafos');
 for (const trecho of [
   "id: 'pember'", "titulo: 'As Eras Mais Primitivas da Terra'",
-  'pember-v1.json', 'pember-pt-v1.json', 'textos-antigos-pember-v2.webp',
+  'pember-v1.json', 'pember-pt-v1.json', 'textos-antigos-pember-v3.svg',
   // Capa do Pember no mesmo tamanho/modelo 16/9 dos demais
-  // cards: capa vertical inteira à esquerda e paisagem da
-  // própria imagem preenchendo o restante, no card e abertura.
+  // cards: uma só imagem larga, paisagem ocupando toda a
+  // área, sem divisão nem borrão, no card e na abertura.
   'CapaPemberCard', "l.id === 'pember'", "meta.id === 'pember'",
-  'relative block aspect-[16/9]', 'object-[center_68%]',
-  'h-full aspect-[2/3]', '<CapaPemberCard arredondada />',
+  'relative block aspect-[16/9]', 'absolute inset-0 h-full w-full object-cover',
+  '<CapaPemberCard arredondada />',
   'Estudo clássico · interpretação do autor', 'capitulosDisponiveis: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]',
   // Selos honestos e ligação com os dados do servidor.
   'Fora do cânon', 'obra medieval, Veneza 1625', 'carregarDadosServidor',
@@ -118,6 +118,11 @@ for (const trecho of [
 // A vista não duplica a casca (topbar do sol / barra verde) nem o
 // contêiner padrão da Biblioteca que a hospeda.
 afirmar(!view.includes('max-w-[1440px]'), 'sem contêiner duplicado');
+// Capa do Pember sem divisão: nada da capa vertical à esquerda
+// sobre a paisagem repetida (print de Genildo, 1 jan 2027).
+afirmar(!view.includes('aspect-[2/3]'), 'capa Pember sem divisão vertical');
+afirmar(!view.includes('object-[center_68%]'), 'capa Pember sem paisagem repetida atrás');
+afirmar(!view.includes('textos-antigos-pember-v2.webp'), 'capa Pember larga v3');
 // Sem duplicação relatada por Genildo: nada de "Idioma do texto",
 // sumário sem idioma/capítulo repetidos e capítulo só no botão.
 afirmar(!view.includes('Idioma do texto'), 'sem rótulo Idioma do texto');

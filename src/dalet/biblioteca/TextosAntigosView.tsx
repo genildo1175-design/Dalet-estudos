@@ -10,7 +10,7 @@ import capaEnoque from '../../assets/images/textos-antigos-enoque-v1.webp';
 import capaJasar from '../../assets/images/textos-antigos-jasar-v1.webp';
 import capaJosefo from '../../assets/images/textos-antigos-josefo-v1.webp';
 import capaGuerra from '../../assets/images/textos-antigos-guerra-judaica-v1.svg';
-import capaPember from '../../assets/images/textos-antigos-pember-v2.webp';
+import capaPember from '../../assets/images/textos-antigos-pember-v3.svg';
 import {
   JOSEFO_ARQUIVO_EN,
   JOSEFO_ARQUIVO_PT,
@@ -78,17 +78,15 @@ const rotuloObraVisivel = (livro?: { obra: string; rotuloObra: string }) =>
 
 /**
  * Capa do Pember no mesmo tamanho/modelo 16/9 dos demais cards
- * (pedido de Genildo, 1 jan 2027, pelos prints): a capa vertical
- * permanece inteira à esquerda, sem cortar título nem autor, e
- * o restante do card é preenchido pela paisagem da própria
- * imagem. Assim o card não fica gigante nem com faixas vazias.
+ * (pedido de Genildo, 1 jan 2027, pelos prints): uma só imagem
+ * larga, com a paisagem ocupando toda a área do card, sem
+ * divisão, sem imagem repetida e sem borrão; título e autor
+ * dourados integrados à paisagem, do jeito da capa.
  */
 const CapaPemberCard = ({ arredondada = false }: { arredondada?: boolean }) => (
   <span className={`relative block aspect-[16/9] w-full min-w-0 overflow-hidden bg-[#171208] ${arredondada ? 'rounded-2xl' : ''}`}>
-    <img src={capaPember} alt="" aria-hidden="true" loading="lazy"
-      className="absolute inset-0 h-full w-full object-cover object-[center_68%]" />
     <img src={capaPember} alt="" loading="lazy"
-      className="absolute left-0 top-0 h-full aspect-[2/3] border-r-2 border-[var(--dalet-gold-500)] object-cover shadow-[12px_0_28px_rgba(0,0,0,0.45)]" />
+      className="absolute inset-0 h-full w-full object-cover" />
   </span>
 );
 
