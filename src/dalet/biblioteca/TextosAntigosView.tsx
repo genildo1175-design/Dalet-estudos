@@ -37,11 +37,10 @@ import {
  * São duas obras e dois cartões separados (pedido de Genildo,
  * 31 dez 2026: "é outro livro, tem que ficar separado"):
  * História dos Hebreus (Antiguidades completas, Livros I a XX,
- * 256 capítulos) e Guerra Judaica (Livros I a VI, 99 capítulos),
- * em public/dados/josefo/, em português e inglês, ligados de
- * Gênesis a Ester, Daniel e aos paralelos do Novo Testamento;
- * o Livro VII da Guerra Judaica ainda não está aqui
- * e a chamada declara isso. O seletor Livros de cada cartão
+ * 256 capítulos) e Guerra Judaica completa (Livros I a VII,
+ * 110 capítulos), em public/dados/josefo/, em português e
+ * inglês, ligados de Gênesis a Ester, Daniel e aos paralelos
+ * do Novo Testamento. O seletor Livros de cada cartão
  * lista só os livros daquela obra — uma entrada por função,
  * sem a Guerra escondida dentro da História. Capas próprias: Antiguidades
  * (textos-antigos-josefo-v1.webp), Josefo escrevendo, e Guerra
@@ -152,13 +151,13 @@ const LIVROS = [
     capitulos: 33,
     fonteEn: 'William Whiston, 1737',
     resumo:
-      'Flávio Josefo conta a guerra dos judeus contra Roma. Guerra Judaica, Livros I a VI, em português e inglês, de Antíoco e os macabeus à destruição de Jerusalém e do templo.',
+      'Flávio Josefo conta a guerra dos judeus contra Roma. Guerra Judaica completa, Livros I a VII, em português e inglês, de Antíoco e os macabeus à queda de Masada e ao fim da história.',
     selo: 'Fonte histórica · não faz parte do cânon · Whiston, 1737, domínio público',
     seloLeitura: 'fonte histórica · não faz parte do cânon',
     capitulosDisponiveis: null as readonly number[] | null,
     marcadorSecao: true,
     chamada:
-      'Flávio Josefo — fonte histórica, não faz parte do cânon. Guerra Judaica, Livros I a VI, em português e inglês; o Livro VII ainda não está aqui. Fonte: William Whiston, 1737, domínio público.',
+      'Flávio Josefo — fonte histórica, não faz parte do cânon. Guerra Judaica completa, Livros I a VII, em português e inglês. Fonte: William Whiston, 1737, domínio público.',
   },
 ] as const;
 
@@ -273,7 +272,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
       capa: livro.obra === 'guerra' ? capaGuerra : metaBase.capa,
       capitulos: livro.capitulos,
       chamada: livro.obra === 'guerra'
-        ? `Flávio Josefo, Guerra Judaica, ${livro.rotulo.replace('Guerra ', 'Livro ')} — fonte histórica, não faz parte do cânon. Em português e inglês; o Livro VII da Guerra Judaica ainda não está aqui. Fonte: William Whiston, 1737, domínio público.`
+        ? `Flávio Josefo, Guerra Judaica, ${livro.rotulo.replace('Guerra ', 'Livro ')} — fonte histórica, não faz parte do cânon. Em português e inglês. Fonte: William Whiston, 1737, domínio público.`
         : `Flávio Josefo — fonte histórica, não faz parte do cânon. Antiguidades Judaicas, ${livro.rotulo.replace('Antiguidades ', 'Livro ')}, em português e inglês. Fonte: William Whiston, 1737, domínio público.`,
     };
   }, [metaBase, livroJosefo]);
@@ -407,7 +406,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 <span className="block space-y-2 p-5">
                   <span className="block break-words font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">{l.titulo}</span>
                   <span className="block break-words text-sm leading-6 text-[var(--dalet-ink)]">{l.resumo}</span>
-                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'História dos Hebreus I a XX · 256 capítulos' : l.id === 'guerra' ? 'Livros I a VI · 99 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
+                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'História dos Hebreus I a XX · 256 capítulos' : l.id === 'guerra' ? 'Livros I a VII · 110 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
                 </span>
               </button>
             ))}

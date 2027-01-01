@@ -27,6 +27,8 @@ import {
   JOSEFO_ARQUIVO_GUERRA05_PT,
   JOSEFO_ARQUIVO_GUERRA06_EN,
   JOSEFO_ARQUIVO_GUERRA06_PT,
+  JOSEFO_ARQUIVO_GUERRA07_EN,
+  JOSEFO_ARQUIVO_GUERRA07_PT,
   JOSEFO_ARQUIVO_LIVRO02_EN,
   JOSEFO_ARQUIVO_LIVRO02_PT,
   JOSEFO_ARQUIVO_LIVRO03_EN,
@@ -128,8 +130,10 @@ afirmar(JOSEFO_ARQUIVO_GUERRA05_PT === 'josefo/guerra-livro05-pt-v1.json', 'arqu
 afirmar(JOSEFO_ARQUIVO_GUERRA05_EN === 'josefo/guerra-livro05-en-v1.json', 'arquivo EN Guerra V');
 afirmar(JOSEFO_ARQUIVO_GUERRA06_PT === 'josefo/guerra-livro06-pt-v1.json', 'arquivo PT Guerra VI');
 afirmar(JOSEFO_ARQUIVO_GUERRA06_EN === 'josefo/guerra-livro06-en-v1.json', 'arquivo EN Guerra VI');
-afirmar(JOSEFO_LIVROS.length === 26 && JOSEFO_LIVROS[18].capitulos === 9 && JOSEFO_LIVROS[19].capitulos === 11 && JOSEFO_LIVROS[20].capitulos === 33 && JOSEFO_LIVROS[21].capitulos === 22 && JOSEFO_LIVROS[22].capitulos === 10 && JOSEFO_LIVROS[23].capitulos === 11 && JOSEFO_LIVROS[24].capitulos === 13 && JOSEFO_LIVROS[25].capitulos === 10, 'Antiguidades I a XX e Guerra I a VI no contrato');
-afirmar(JOSEFO_LIVROS[20].obra === 'guerra' && JOSEFO_LIVROS[20].livroNumero === 1 && JOSEFO_LIVROS[20].rotulo === 'Guerra I' && JOSEFO_LIVROS[21].obra === 'guerra' && JOSEFO_LIVROS[21].livroNumero === 2 && JOSEFO_LIVROS[21].rotulo === 'Guerra II' && JOSEFO_LIVROS[22].obra === 'guerra' && JOSEFO_LIVROS[22].livroNumero === 3 && JOSEFO_LIVROS[22].rotulo === 'Guerra III' && JOSEFO_LIVROS[23].obra === 'guerra' && JOSEFO_LIVROS[23].livroNumero === 4 && JOSEFO_LIVROS[23].rotulo === 'Guerra IV' && JOSEFO_LIVROS[24].obra === 'guerra' && JOSEFO_LIVROS[24].livroNumero === 5 && JOSEFO_LIVROS[24].rotulo === 'Guerra V' && JOSEFO_LIVROS[25].obra === 'guerra' && JOSEFO_LIVROS[25].livroNumero === 6 && JOSEFO_LIVROS[25].rotulo === 'Guerra VI', 'Guerra com chave interna 21 a 26');
+afirmar(JOSEFO_ARQUIVO_GUERRA07_PT === 'josefo/guerra-livro07-pt-v1.json', 'arquivo PT Guerra VII');
+afirmar(JOSEFO_ARQUIVO_GUERRA07_EN === 'josefo/guerra-livro07-en-v1.json', 'arquivo EN Guerra VII');
+afirmar(JOSEFO_LIVROS.length === 27 && JOSEFO_LIVROS[18].capitulos === 9 && JOSEFO_LIVROS[19].capitulos === 11 && JOSEFO_LIVROS[20].capitulos === 33 && JOSEFO_LIVROS[21].capitulos === 22 && JOSEFO_LIVROS[22].capitulos === 10 && JOSEFO_LIVROS[23].capitulos === 11 && JOSEFO_LIVROS[24].capitulos === 13 && JOSEFO_LIVROS[25].capitulos === 10 && JOSEFO_LIVROS[26].capitulos === 11, 'Antiguidades I a XX e Guerra I a VII no contrato');
+afirmar(JOSEFO_LIVROS[20].obra === 'guerra' && JOSEFO_LIVROS[20].livroNumero === 1 && JOSEFO_LIVROS[20].rotulo === 'Guerra I' && JOSEFO_LIVROS[21].obra === 'guerra' && JOSEFO_LIVROS[21].livroNumero === 2 && JOSEFO_LIVROS[21].rotulo === 'Guerra II' && JOSEFO_LIVROS[22].obra === 'guerra' && JOSEFO_LIVROS[22].livroNumero === 3 && JOSEFO_LIVROS[22].rotulo === 'Guerra III' && JOSEFO_LIVROS[23].obra === 'guerra' && JOSEFO_LIVROS[23].livroNumero === 4 && JOSEFO_LIVROS[23].rotulo === 'Guerra IV' && JOSEFO_LIVROS[24].obra === 'guerra' && JOSEFO_LIVROS[24].livroNumero === 5 && JOSEFO_LIVROS[24].rotulo === 'Guerra V' && JOSEFO_LIVROS[25].obra === 'guerra' && JOSEFO_LIVROS[25].livroNumero === 6 && JOSEFO_LIVROS[25].rotulo === 'Guerra VI' && JOSEFO_LIVROS[26].obra === 'guerra' && JOSEFO_LIVROS[26].livroNumero === 7 && JOSEFO_LIVROS[26].rotulo === 'Guerra VII', 'Guerra com chave interna 21 a 27');
 
 const LIVROS_DADOS = [
   { numero: 1, capitulosTotal: 22, secoes: [4, 3, 9, 3, 1, 5, 2, 3, 1, 5, 5, 4, 4, 1, 1, 3, 1, 8, 11, 3, 3, 1], pt: JOSEFO_ARQUIVO_PT, en: JOSEFO_ARQUIVO_EN },
@@ -158,6 +162,7 @@ const LIVROS_DADOS = [
   { numero: 24, livroNumeroDados: 4, obra: 'guerra', capitulosTotal: 11, secoes: [10, 5, 14, 7, 5, 3, 6, 4, 12, 7, 5], pt: JOSEFO_ARQUIVO_GUERRA04_PT, en: JOSEFO_ARQUIVO_GUERRA04_EN },
   { numero: 25, livroNumeroDados: 5, obra: 'guerra', capitulosTotal: 13, secoes: [6, 5, 5, 4, 8, 5, 4, 2, 4, 5, 6, 4, 7], pt: JOSEFO_ARQUIVO_GUERRA05_PT, en: JOSEFO_ARQUIVO_GUERRA05_EN },
   { numero: 26, livroNumeroDados: 6, obra: 'guerra', capitulosTotal: 10, secoes: [8, 10, 5, 8, 4, 4, 3, 5, 4, 1], pt: JOSEFO_ARQUIVO_GUERRA06_PT, en: JOSEFO_ARQUIVO_GUERRA06_EN },
+  { numero: 27, livroNumeroDados: 7, obra: 'guerra', capitulosTotal: 11, secoes: [3, 1, 4, 3, 7, 6, 4, 7, 2, 4, 5], pt: JOSEFO_ARQUIVO_GUERRA07_PT, en: JOSEFO_ARQUIVO_GUERRA07_EN },
 ];
 const envsPt: any[] = [];
 for (const livroDados of LIVROS_DADOS) {
@@ -217,7 +222,7 @@ const refsDados = envsPt.flatMap((envPt, i) =>
 const refsIndice = JOSEFO_LIGACOES.map(
   (l) => `${l.bookId}:${l.chapter}:${l.verseStart}-${l.verseEnd}->${l.livroNumero}.${l.capitulo}§${l.secao}`,
 ).sort();
-afirmar(refsDados.length === 1526, '1526 ligações nos dados (9 novas na Guerra V e VI)');
+afirmar(refsDados.length === 1534, '1534 ligações nos dados (8 novas na Guerra VII)');
 afirmar(JSON.stringify(refsDados) === JSON.stringify(refsIndice), 'índice de ligações espelha os dados');
 
 // Ligação por passagem: capítulo e versículo, do começo ao fim
@@ -255,6 +260,9 @@ afirmar(josefoParaPassagem('luc', 19, 43, 'verse').some((l) => l.livroNumero ===
 afirmar(josefoParaPassagem('deu', 28, 53, 'verse').some((l) => l.livroNumero === 26 && l.capitulo === 3), 'Deuteronômio 28:53 → Guerra VI.3 fome');
 afirmar(josefoParaPassagem('mat', 24, 2, 'verse').some((l) => l.livroNumero === 26 && l.capitulo === 4), 'Mateus 24:2 → Guerra VI.4 incêndio do templo');
 afirmar(josefoParaPassagem('luc', 21, 20, 'verse').some((l) => l.livroNumero === 26 && l.capitulo === 10), 'Lucas 21:20 → Guerra VI.10 desolação');
+afirmar(josefoParaPassagem('exo', 25, 31, 'verse').some((l) => l.livroNumero === 27 && l.capitulo === 5), 'Êxodo 25:31 → Guerra VII.5 candelabro no triunfo');
+afirmar(josefoParaPassagem('ato', 5, 37, 'verse').some((l) => l.livroNumero === 27 && l.capitulo === 8), 'Atos 5:37 → Guerra VII.8 Judas e o recenseamento');
+afirmar(josefoParaPassagem('isa', 19, 19, 'verse').some((l) => l.livroNumero === 27 && l.capitulo === 10), 'Isaías 19:19 → Guerra VII.10 templo de Onias');
 
 // Catálogo clássico intacto: Josefo não vira 10º comentarista.
 afirmar(CLASSIC_COMMENTARY_AUTHORS.length === 9, '9 comentaristas clássicos intactos');
@@ -267,7 +275,7 @@ const view = readFileSync(new URL('../src/dalet/biblioteca/TextosAntigosView.tsx
 for (const trecho of [
   "'História dos Hebreus'", 'JOSEFO_ARQUIVO_PT', 'JOSEFO_ARQUIVO_EN',
   'Fonte histórica · não faz parte do cânon', 'Antiguidades Judaicas completas, Livros I a XX', 'JOSEFO_LIVROS',
-  'Guerra Judaica, Livros I a VI', 'História dos Hebreus I a XX · 256 capítulos', 'Livros I a VI · 99 capítulos', 'o Livro VII ainda não está aqui',
+  'Guerra Judaica completa, Livros I a VII', 'História dos Hebreus I a XX · 256 capítulos', 'Livros I a VII · 110 capítulos',
   'marcadorSecao: true', 'consumirPedidoJosefo', 'textos-antigos-secao-',
   'Texto bíblico:',
 ]) afirmar(view.includes(trecho), `vista: ${trecho}`);
@@ -309,6 +317,7 @@ afirmar(vista.includes("id: 'guerra'"), 'cartão próprio da Guerra Judaica');
 afirmar(vista.includes("titulo: 'Guerra Judaica'"), 'título Guerra Judaica no cartão');
 afirmar(vista.includes('capa: capaGuerra'), 'cartão da Guerra com o banner próprio');
 afirmar(!vista.includes('Antiguidades I a XX · Guerra I a IV'), 'Guerra fora do cartão da História');
+afirmar(!vista.includes('o Livro VII ainda não está aqui') && !vista.includes('Livros I a VI,') && !vista.includes('99 capítulos'), 'Guerra VII completa, sem bastidor de falta');
 // Nome visível no índice Livros (31 dez 2026): História dos
 // Hebreus I a XX, não Antiguidades; nome acadêmico só na
 // descrição/crédito da fonte.
@@ -325,6 +334,6 @@ const palavras = (env: any) =>
     0,
   );
 console.log(
-  `josefo: ${ok} verificações verdes (Antiguidades completas I a XX e Guerra I a VI, 355 capítulos, 2081 seções, ` +
-    `${envsPt.reduce((a, e) => a + palavras(e), 0)} palavras em PT, Gênesis a Ester, Daniel e Novo Testamento, 1526 ligações)`,
+  `josefo: ${ok} verificações verdes (Antiguidades completas I a XX e Guerra completa I a VII, 366 capítulos, 2127 seções, ` +
+    `${envsPt.reduce((a, e) => a + palavras(e), 0)} palavras em PT, Gênesis a Ester, Daniel e Novo Testamento, 1534 ligações)`,
 );
