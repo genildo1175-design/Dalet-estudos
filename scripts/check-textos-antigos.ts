@@ -72,7 +72,7 @@ for (const trecho of [
   'História dos Hebreus', 'JOSEFO_ARQUIVO_PT', 'JOSEFO_ARQUIVO_EN',
   'Fonte histórica · não faz parte do cânon', 'Antiguidades Judaicas completas, Livros I a XX',
   // Guerra Judaica em cartão separado (31 dez 2026).
-  "id: 'guerra'", "titulo: 'Guerra Judaica'", 'Livros I a VII · 110 capítulos', 'Guerra Judaica completa, Livros I a VII',
+  "id: 'guerra'", "titulo: 'Guerra Judaica'", 'Guerra Judaica I a VII · 110 capítulos', 'Guerra Judaica completa, Livros I a VII',
   'arquivoPt', 'Tradução gerada por IA · não revisada',
   'Este capítulo ainda está em inglês',
   // Tradutor por ícone (tipo Chrome) na lista e nas leituras:

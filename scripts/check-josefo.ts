@@ -275,7 +275,7 @@ const view = readFileSync(new URL('../src/dalet/biblioteca/TextosAntigosView.tsx
 for (const trecho of [
   "'História dos Hebreus'", 'JOSEFO_ARQUIVO_PT', 'JOSEFO_ARQUIVO_EN',
   'Fonte histórica · não faz parte do cânon', 'Antiguidades Judaicas completas, Livros I a XX', 'JOSEFO_LIVROS',
-  'Guerra Judaica completa, Livros I a VII', 'História dos Hebreus I a XX · 256 capítulos', 'Livros I a VII · 110 capítulos',
+  'Guerra Judaica completa, Livros I a VII', 'História dos Hebreus I a XX · 256 capítulos', 'Guerra Judaica I a VII · 110 capítulos',
   'marcadorSecao: true', 'consumirPedidoJosefo', 'textos-antigos-secao-',
   'Texto bíblico:',
 ]) afirmar(view.includes(trecho), `vista: ${trecho}`);
@@ -324,6 +324,11 @@ afirmar(!vista.includes('o Livro VII ainda não está aqui') && !vista.includes(
 afirmar(vista.includes('rotuloLivroVisivel(l)'), 'índice Livros com nome visível da obra');
 afirmar(vista.includes("livro.rotulo.replace('Antiguidades', 'História dos Hebreus')"), 'História dos Hebreus I a XX no índice');
 afirmar(!vista.includes('{l.rotulo}'), 'índice Livros sem Antiguidades no nome do livro');
+afirmar(vista.includes("livro.rotulo.replace('Guerra ', 'Guerra Judaica ')"), 'Guerra Judaica I a VII por extenso no índice');
+afirmar(vista.includes('Guerra Judaica I a VII · 110 capítulos'), 'cartão da Guerra com nome por extenso');
+afirmar(vista.includes('max-h-[42dvh] min-h-0 grid-cols-2 gap-1.5 overflow-y-auto overscroll-contain'), 'grade de Livros rola dentro do painel');
+afirmar(vista.includes('max-h-[42dvh] min-h-0 grid-cols-5 gap-1.5 overflow-y-auto overscroll-contain'), 'grade de Capítulos rola dentro do painel');
+afirmar((vista.match(/max-h-\[calc\(100dvh-10rem\)\]/g) ?? []).length === 2, 'painéis Livros e Capítulos cabem na altura da tela');
 afirmar(vista.includes('JOSEFO_LIVROS.filter((l) => l.obra === meta.obra)'), 'seletor Livros só com os livros da obra aberta');
 afirmar(vista.includes("obraPedido === 'guerra' ? 'guerra' : 'josefo'"), 'Ler em Josefo cai no cartão da obra pedida');
 afirmar(vista.includes('ultimoLivroPorObra'), 'cada obra retoma o seu último livro');

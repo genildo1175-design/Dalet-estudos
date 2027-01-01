@@ -69,7 +69,7 @@ import {
 const rotuloLivroVisivel = (livro?: { obra: string; rotulo: string }) =>
   !livro ? '' : livro.obra === 'antiguidades'
     ? livro.rotulo.replace('Antiguidades', 'História dos Hebreus')
-    : livro.rotulo;
+    : livro.rotulo.replace('Guerra ', 'Guerra Judaica ');
 const rotuloObraVisivel = (livro?: { obra: string; rotuloObra: string }) =>
   !livro ? 'História dos Hebreus' : livro.obra === 'antiguidades'
     ? 'História dos Hebreus'
@@ -400,13 +400,13 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
                 ) : (
                   <span className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-1 bg-[var(--dalet-olive-900)] px-6 text-center">
                     <span className="font-dalet-display text-3xl font-semibold text-[var(--dalet-ivory)]">{l.titulo}</span>
-                    <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · Antiguidades e Guerra Judaica</span>
+                    <span className="text-sm font-semibold text-[var(--dalet-gold-500)]">Flávio Josefo · História dos Hebreus e Guerra Judaica</span>
                   </span>
                 )}
                 <span className="block space-y-2 p-5">
                   <span className="block break-words font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">{l.titulo}</span>
                   <span className="block break-words text-sm leading-6 text-[var(--dalet-ink)]">{l.resumo}</span>
-                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'História dos Hebreus I a XX · 256 capítulos' : l.id === 'guerra' ? 'Livros I a VII · 110 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
+                  <span className="block break-words text-xs font-semibold text-[var(--dalet-ink-muted)]">{l.id === 'josefo' ? 'História dos Hebreus I a XX · 256 capítulos' : l.id === 'guerra' ? 'Guerra Judaica I a VII · 110 capítulos' : `${l.capitulos} capítulos`} · {l.selo}</span>
                 </span>
               </button>
             ))}
@@ -481,14 +481,14 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
           <Tradutor idioma={idioma} trocarIdioma={trocarIdioma} />
           {seletorAberto === 'livros' && meta.obra && (
             <div id="textos-antigos-grade-livros" role="dialog" aria-label={`Livros de ${meta.titulo}`}
-              className="absolute left-0 top-full z-20 mt-2 w-full min-w-0 max-w-2xl rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-lg sm:p-5">
+              className="absolute left-0 top-full z-20 mt-2 flex max-h-[calc(100dvh-10rem)] w-full min-w-0 max-w-2xl flex-col rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-lg sm:max-h-[70dvh] sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
                 <button type="button" onClick={() => setSeletorAberto(null)} aria-label="Fechar livros"
                   className="min-h-[48px] min-w-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] text-base font-semibold text-[var(--dalet-ink)]">✕</button>
               </div>
               <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">Toque no livro para abrir os capítulos dele</p>
-              <nav aria-label="Livros" className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+              <nav aria-label="Livros" className="mt-3 grid max-h-[42dvh] min-h-0 grid-cols-2 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:max-h-[50dvh] sm:grid-cols-3">
                 {JOSEFO_LIVROS.filter((l) => l.obra === meta.obra).map((l) => (
                   <button key={l.numero} type="button" aria-pressed={livroJosefo === l.numero}
                     aria-current={livroJosefo === l.numero ? 'page' : undefined}
@@ -503,14 +503,14 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
           )}
           {seletorAberto === 'capitulos' && (
             <div id="textos-antigos-grade-capitulos" role="dialog" aria-label={`Capítulos de ${meta.titulo}`}
-              className="absolute left-0 top-full z-20 mt-2 w-full min-w-0 max-w-2xl rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-lg sm:p-5">
+              className="absolute left-0 top-full z-20 mt-2 flex max-h-[calc(100dvh-10rem)] w-full min-w-0 max-w-2xl flex-col rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-4 text-left shadow-lg sm:max-h-[70dvh] sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-dalet-display text-xl font-semibold text-[var(--dalet-olive-950)]">{meta.titulo}</h2>
                 <button type="button" onClick={() => setSeletorAberto(null)} aria-label="Fechar capítulos"
                   className="min-h-[48px] min-w-[48px] cursor-pointer rounded-full border border-[var(--dalet-border)] text-base font-semibold text-[var(--dalet-ink)]">✕</button>
               </div>
               <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">{meta.obra ? `${rotuloLivroVisivel(JOSEFO_LIVROS.find((l) => l.numero === livroJosefo))} · ` : ''}Toque no capítulo (1–{meta.capitulos}) para abrir{meta.capitulosDisponiveis ? ` · disponível agora: capítulo ${meta.capitulosDisponiveis.join(', ')}` : ''}</p>
-              <nav aria-label="Capítulos" className="mt-3 grid max-h-[50vh] grid-cols-5 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-6">
+              <nav aria-label="Capítulos" className="mt-3 grid max-h-[42dvh] min-h-0 grid-cols-5 gap-1.5 overflow-y-auto overscroll-contain pr-1 sm:max-h-[50dvh] sm:grid-cols-6">
                 {Array.from({ length: meta.capitulos }, (_, i) => i + 1).map((n) => (
                   <button key={n} type="button" aria-label={meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(n) ? `Capítulo ${n}, ainda não disponível` : `Capítulo ${n}`}
                     disabled={Boolean(meta.capitulosDisponiveis && !meta.capitulosDisponiveis.includes(n))}
