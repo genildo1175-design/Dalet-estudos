@@ -7,6 +7,7 @@ import type { DaletModuleProps } from '../types/navigation';
 import type { PartePregacao } from '../data/pregacao/edwardsPecadores';
 import capaEdwards from '../../assets/images/autores-biblioteca/autor-jonathan-edwards.webp';
 import capaSpurgeon from '../../assets/images/autores-biblioteca/autor-charles-spurgeon.webp';
+import capaCoroa from '../../assets/images/sermoes/coroa-espinhos-v1.webp';
 
 /**
  * Pregação do Dalet (24 dez 2026). Pregações clássicas em
@@ -113,6 +114,28 @@ const PREGACOES: Pregacao[] = [
     ],
     carregarTexto: () =>
       import('../data/pregacao/spurgeonLuz').then((m) => m.SPURGEON_LUZ_PARTES),
+  },
+  {
+    id: 'spurgeon-coroa',
+    titulo: 'A Coroa de Espinhos',
+    artista: 'Charles H. Spurgeon · sermão nº 1168, 12 de abril de 1874',
+    audioSrc: '/api/audio?f=pregacao/spurgeon-coroa-de-espinhos-v1.mp3',
+    duracaoSegundos: 3077,
+    capa: capaCoroa,
+    capaAlt: 'Ilustração: coroa de espinhos sobre pano escuro, luz dourada',
+    chaveProgresso: 'dalet-pregacao-progresso-spurgeon-coroa-v1',
+    chamada:
+      '“E, tecendo uma coroa de espinhos, puseram-na sobre a Sua cabeça” (Mateus 27:29). Spurgeon contempla o Rei escarnecido em seis olhares: espetáculo doloroso, advertência solene, resistência triunfante, remédio sagrado, coroação mística e poderoso estímulo ao amor.',
+    credito:
+      'Texto de Charles H. Spurgeon (1834–1892), sermão nº 1168, pregado no Tabernáculo Metropolitano, Londres, em 12 de abril de 1874, em domínio público. A tradução para o português e a narração foram geradas por inteligência artificial e ainda não foram revisadas. O mesmo texto está nos Sermões de Spurgeon, na Biblioteca.',
+    referencias: [
+      { rotulo: 'Mateus 27:29', bookId: 'mat', chapter: 27, verse: 29 },
+      { rotulo: 'Isaías 53:3', bookId: 'isa', chapter: 53, verse: 3 },
+      { rotulo: 'Gênesis 3:18', bookId: 'gen', chapter: 3, verse: 18 },
+      { rotulo: 'João 19:5', bookId: 'joa', chapter: 19, verse: 5 },
+    ],
+    carregarTexto: () =>
+      import('../data/pregacao/spurgeonCoroa').then((m) => m.SPURGEON_COROA_PARTES),
   },
 ];
 
