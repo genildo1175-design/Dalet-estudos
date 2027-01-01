@@ -346,8 +346,11 @@ const cacheLivrosInterlinear = new Map<string, Promise<LivroInterlinear | null>>
 function carregarLivroInterlinear(bookId: string): Promise<LivroInterlinear | null> {
   let promessa = cacheLivrosInterlinear.get(bookId);
   if (!promessa) {
-    const origem = process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
+    // Não usar VERCEL_URL: a URL do deploy tem proteção e responde
+    // redirecionamento de login para a própria função. Os arquivos
+    // versionados moram no endereço principal de produção.
+    const origem = process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : 'https://dalet-estudos.vercel.app';
     promessa = (async () => {
       try {

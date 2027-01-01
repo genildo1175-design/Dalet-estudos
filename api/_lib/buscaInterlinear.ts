@@ -278,8 +278,11 @@ const cacheIndices = new Map<string, Promise<IndiceBusca | null>>();
 function carregarIndice(testamento: 'at' | 'nt'): Promise<IndiceBusca | null> {
   let promessa = cacheIndices.get(testamento);
   if (!promessa) {
-    const origem = process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
+    // Não usar VERCEL_URL: a URL do deploy tem proteção e responde
+    // redirecionamento de login para a própria função. O índice
+    // versionado mora no endereço principal de produção.
+    const origem = process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : 'https://dalet-estudos.vercel.app';
     promessa = (async () => {
       try {
