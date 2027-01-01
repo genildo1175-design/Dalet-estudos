@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { abrirVersiculo } from '../core/destinos';
 import { parseBibleReference } from '../core/bibleReference';
 import {
@@ -20,12 +20,13 @@ import type { DaletModuleProps } from '../types/navigation';
 import type { PanelContext } from '../workspace/workspaceTipos';
 import { DaletBottomSheet, SumarioRevista } from '../ui';
 import { oneOf, usePersistedState } from '../core/usePersistedState';
+import { carregarDadosServidor } from '../core/dadosServidor';
 import {
   loadReaderDisplayPrefs,
   persistReaderDisplayPrefs,
 } from '../services/readerDisplayPrefs';
 
-const PORTUGUESE_UNAVAILABLE_LABEL = 'Tradução por palavra indisponível';
+const PORTUGUESE_UNAVAILABLE_LABEL = 'Glossa em português ainda não disponível';
 
 // Morfologia e sintaxe são camadas desta bancada, não páginas
 // rivais: só baixam quando a camada é aberta.
@@ -122,6 +123,72 @@ export default function BibliaInterlinearModule(props: DaletModuleProps & {
   const [result, setResult] = useState<InterlinearVerseResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [retryNonce, setRetryNonce] = useState(0);
+  // Fase 1: ouvir o versículo em hebraico reaproveita o mesmo
+  // áudio gravado do Leitor (/api/audio + tempos por versículo),
+  // sem duplicar base nem player novo.
+  const [ouvindoVersiculo, setOuvindoVersiculo] = useState(false);
+  const [erroAudio, setErroAudio] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const pararEmRef = useRef<number | null>(null);
+  useEffect(() => () => { audioRef.current?.pause(); }, []);
+  useEffect(() => {
+    audioRef.current?.pause();
+    setOuvindoVersiculo(false);
+    setErroAudio(false);
+  }, [bookId, chapter, verse]);
+  const ouvirVersiculoHebraico = async () => {
+    if (ouvindoVersiculo) {
+      audioRef.current?.pause();
+      setOuvindoVersiculo(false);
+      return;
+    }
+    setErroAudio(false);
+    try {
+      const tempos = await carregarDadosServidor<{
+        livros: Record<string, Record<string, number[]>>;
+      }>('hebraico-tempos-v1.json', (d: unknown): d is { livros: Record<string, Record<string, number[]>> } =>
+        Boolean(d && typeof d === 'object' && 'livros' in d),
+      ).then((d) => d.livros[bookId]?.[String(chapter)] ?? null).catch(() => null);
+      let audio = audioRef.current;
+      if (!audio) {
+        audio = new Audio();
+        audio.preload = 'auto';
+        audioRef.current = audio;
+        audio.addEventListener('ended', () => setOuvindoVersiculo(false));
+        audio.addEventListener('error', () => {
+          setOuvindoVersiculo(false);
+          setErroAudio(true);
+        });
+        audio.addEventListener('timeupdate', () => {
+          if (pararEmRef.current !== null && audio && audio.currentTime >= pararEmRef.current) {
+            audio.pause();
+            pararEmRef.current = null;
+            setOuvindoVersiculo(false);
+          }
+        });
+      }
+      const arquivo = `${bookId}-${String(chapter).padStart(3, '0')}.mp3`;
+      const src = `${import.meta.env.BASE_URL}api/audio?f=hebraico/${arquivo}`;
+      if (!audio.src.endsWith(src)) audio.src = src;
+      const inicio = tempos?.[verse - 1] ?? 0;
+      pararEmRef.current = tempos?.[verse] ?? null;
+      const velocidade = Number(localStorage.getItem('dalet-audio-hebraico-velocidade-v1'));
+      const tocar = () => {
+        try { audio.currentTime = inicio; } catch { /* segue do começo */ }
+        audio.playbackRate = Number.isFinite(velocidade) && velocidade >= 0.6 && velocidade <= 1.6 ? velocidade : 1;
+        audio.preservesPitch = true;
+        setOuvindoVersiculo(true);
+        audio.play().catch(() => {
+          setOuvindoVersiculo(false);
+          setErroAudio(true);
+        });
+      };
+      if (audio.readyState >= 1) tocar();
+      else audio.addEventListener('loadedmetadata', tocar, { once: true });
+    } catch {
+      setErroAudio(true);
+    }
+  };
 
   const book = BIBLICAL_BOOKS.find((b) => b.id === bookId) ?? BIBLICAL_BOOKS[0];
   const testament: InterlinearTestament = book.testament;
@@ -160,7 +227,7 @@ export default function BibliaInterlinearModule(props: DaletModuleProps & {
         reference: result.reference,
         demoPortugueseSentence: result.portugueseTranslationAvailable
           ? tokens.map((t) => t.portugueseText).join(' ')
-          : 'Sem tradução palavra por palavra em português; significados em inglês.',
+          : 'Sem glossa palavra por palavra em português neste livro ainda; significados em inglês.',
         demoOriginalOrderSentence: tokens.map((t) => t.originalWord).join(' · '),
         isDemonstrative: false as const,
         sourceNotice: result.notice,
@@ -511,6 +578,19 @@ export default function BibliaInterlinearModule(props: DaletModuleProps & {
             Fonte:
           </strong>{' '}
           {passage.sourceNotice}
+          {result?.fontes?.length ? (
+            <span className="block pt-1">
+              Edição: {result.fontes.join(' · ')}
+              {testament === 'AT'
+                ? ' · Áudio em hebraico: voz sintética (tiny-voca-he, CC BY 4.0; ivrit.ai), pronúncia moderna.'
+                : ''}
+            </span>
+          ) : null}
+          {erroAudio && (
+            <span className="block pt-1 font-semibold text-red-700">
+              Não foi possível tocar o áudio em hebraico agora. Confira a internet e tente de novo.
+            </span>
+          )}
         </div>
       )}
 
@@ -554,7 +634,7 @@ export default function BibliaInterlinearModule(props: DaletModuleProps & {
                 <p className="text-xs font-medium text-[var(--dalet-gold-700)]">
                   {passage.isDemonstrative
                     ? 'Tradução portuguesa (exemplo)'
-                    : 'Tradução portuguesa'}
+                    : 'Glossas em português, na ordem original (glossa por IA · não revisada)'}
                 </p>
                 <p className="text-[var(--dalet-ink)] leading-relaxed">
                   {passage.demoPortugueseSentence}
@@ -723,6 +803,8 @@ export default function BibliaInterlinearModule(props: DaletModuleProps & {
               setWordSheetOpen(false);
               onNavigateModule('laboratorio-idiomas');
             }}
+            onOuvirVersiculo={testament === 'AT' ? ouvirVersiculoHebraico : undefined}
+            ouvindoVersiculo={ouvindoVersiculo}
             onOpenReferenceInReader={(reference, token) => {
               setWordSheetOpen(false);
               handleOpenReferenceInReader(reference, token);

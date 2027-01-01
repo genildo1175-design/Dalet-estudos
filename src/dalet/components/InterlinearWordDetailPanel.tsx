@@ -15,6 +15,9 @@ interface InterlinearWordDetailPanelProps {
   onOpenStrongCode: (code: string, token: InterlinearWordToken) => void;
   onOpenLanguagesLab: (testament: InterlinearTestament) => void;
   onOpenReferenceInReader: (reference: string, token: InterlinearWordToken) => void;
+  /** Fase 1: ouvir o versículo em hebraico (mesmo áudio do Leitor). */
+  onOuvirVersiculo?: () => void;
+  ouvindoVersiculo?: boolean;
 }
 
 /**
@@ -29,6 +32,8 @@ export function InterlinearWordDetailPanel({
   onOpenStrongCode,
   onOpenLanguagesLab,
   onOpenReferenceInReader,
+  onOuvirVersiculo,
+  ouvindoVersiculo,
 }: InterlinearWordDetailPanelProps) {
   const isHebrew = testament === 'AT';
 
@@ -123,10 +128,22 @@ export function InterlinearWordDetailPanel({
           </p>
 
           <p className="text-sm font-medium text-[var(--dalet-olive-900)]">
-            {token.portugueseText
-              ? `Tradução alinhada: “${token.portugueseText}”`
-              : 'Sem tradução palavra por palavra em português.'}
+            {token.portugueseText ? (
+              <>
+                Glossa nesta ocorrência: “{token.portugueseText}”{' '}
+                <span className="rounded-full bg-[var(--dalet-olive-900)] px-2 py-0.5 text-[11px] font-semibold text-[var(--dalet-ivory)]">
+                  glossa por IA · não revisada
+                </span>
+              </>
+            ) : (
+              'Sem glossa palavra por palavra em português neste livro ainda.'
+            )}
           </p>
+          {onOuvirVersiculo && (
+            <DaletButton variant="subtle" size="sm" onClick={onOuvirVersiculo}>
+              {ouvindoVersiculo ? 'Parar áudio' : 'Ouvir versículo em hebraico'}
+            </DaletButton>
+          )}
         </div>
 
         {focusTab === 'lexical' ? (
@@ -150,8 +167,15 @@ export function InterlinearWordDetailPanel({
             </div>
 
             <div className="pb-2.5 border-b border-[var(--dalet-border)] space-y-0.5">
-              <dt className="text-xs text-[var(--dalet-ink-subtle)]">Informações morfológicas</dt>
-              <dd className="text-[var(--dalet-ink)]">{token.morphology}</dd>
+              <dt className="text-xs text-[var(--dalet-ink-subtle)]">Morfologia explicada</dt>
+              <dd className="text-[var(--dalet-ink)] leading-relaxed">
+                {token.morphologyExplained || token.morphology}
+                {token.morphologyExplained && (
+                  <span className="block text-xs text-[var(--dalet-ink-muted)]">
+                    Código: {token.morphology}
+                  </span>
+                )}
+              </dd>
             </div>
 
             <div className="pb-2.5 border-b border-[var(--dalet-border)] space-y-0.5">
@@ -189,7 +213,9 @@ export function InterlinearWordDetailPanel({
               <p className="text-xs font-medium text-[var(--dalet-ink-subtle)]">
                 Análise morfológica e sintática
               </p>
-              <p className="text-[var(--dalet-ink)] leading-relaxed">{token.morphology}</p>
+              <p className="text-[var(--dalet-ink)] leading-relaxed">
+                {token.morphologyExplained || token.morphology}
+              </p>
             </div>
 
             <div className="space-y-1">

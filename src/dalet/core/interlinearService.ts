@@ -4,6 +4,7 @@ import {
   linhasInterlinearVersiculo,
   type LinhaInterlinear,
 } from './interlinearArquivos';
+import { explicarMorfologia } from './morfologiaExplicada';
 /**
  * Dono único do interlinear no core (arquitetura lote 3, 1 jan 2027).
  *
@@ -36,6 +37,8 @@ export interface InterlinearWordToken {
   lexicalMeaning: string;
   partOfSpeech: string;
   morphology: string;
+  /** Código morfológico explicado em português simples (Fase 1). */
+  morphologyExplained?: string;
   rootWord: string;
   linguisticNotes: string;
   relatedReferences: {
@@ -70,6 +73,8 @@ export interface InterlinearVerseResult {
   portugueseTranslationAvailable: boolean;
   /** True quando pelo menos um token traz portuguese_order do banco. */
   portugueseOrderAvailable: boolean;
+  /** Créditos da edição do livro aberto (Fase 1). */
+  fontes: string[];
   notice: string;
   error?: string;
 }
@@ -96,8 +101,9 @@ export interface InterlinearProvider {
 /**
  * Mapeia uma linha do banco para InterlinearWordToken.
  *
- * Honestidade sobre a tradução: portuguese_text é NULL em todos os
- * tokens (Fase 2b — nenhuma fonte aberta traz tradução PT por palavra).
+ * Honestidade sobre a tradução: portuguese_text é NULL na maioria dos
+ * tokens; na Fase 1 (1 jan 2027) Gênesis e João trazem glossa PT por
+ * ocorrência gerada por IA, sempre com o selo na tela.
  * Nesse caso portugueseText fica VAZIO (nunca inventado, e o
  * lexical_meaning em inglês NÃO é passado por tradução portuguesa: ele
  * vai para lexicalMeaning, onde o painel já o exibe como tal). O módulo
@@ -105,7 +111,10 @@ export interface InterlinearProvider {
  * portugueseOrder também é NULL: cai para token_order e o módulo avisa
  * que a ordem portuguesa ainda não está disponível.
  */
-function mapRowToToken(row: LinhaInterlinear): InterlinearWordToken {
+function mapRowToToken(
+  row: LinhaInterlinear,
+  testament: InterlinearTestament,
+): InterlinearWordToken {
   const order = row.token_order;
   return {
     id: `${row.book_id}-${row.chapter}-${row.verse}-${order}`,
@@ -119,6 +128,10 @@ function mapRowToToken(row: LinhaInterlinear): InterlinearWordToken {
     lexicalMeaning: row.lexical_meaning ?? '',
     partOfSpeech: row.part_of_speech ?? 'Não classificado',
     morphology: row.morphology_code ?? row.morphology ?? '',
+    morphologyExplained: explicarMorfologia(
+      row.morphology_code ?? row.morphology ?? '',
+      testament,
+    ),
     rootWord: row.root_word ?? '',
     linguisticNotes: '',
     relatedReferences: [],
@@ -155,6 +168,7 @@ export function createInterlinearProvider(): InterlinearProvider {
         reference,
         portugueseTranslationAvailable: false,
         portugueseOrderAvailable: false,
+        fontes: [],
       };
 
       try {
@@ -163,7 +177,7 @@ export function createInterlinearProvider(): InterlinearProvider {
           ref.chapter,
           ref.verse,
         );
-        const tokens = rows.map(mapRowToToken);
+        const tokens = rows.map((r) => mapRowToToken(r, testament));
         const portugueseTranslationAvailable = rows.some(
           (r) => r.portuguese_text !== null && r.portuguese_text.trim() !== '',
         );
@@ -178,11 +192,12 @@ export function createInterlinearProvider(): InterlinearProvider {
           tokens,
           portugueseTranslationAvailable,
           portugueseOrderAvailable,
+          fontes: rows[0]?.fontes ?? [],
           notice:
             tokens.length === 0
               ? `Nenhuma palavra do interlinear encontrada para ${reference}.`
               : portugueseTranslationAvailable
-                ? `Interlinear de ${reference}.`
+                ? `Interlinear de ${reference}. Glossa em português de cada palavra: glossa por IA · não revisada.`
                 : `Interlinear de ${reference}. Tradução por palavra em português ainda não disponível; cada palavra traz o significado lexical em inglês.`,
         };
       } catch (err) {
@@ -209,7 +224,12 @@ export function createInterlinearProvider(): InterlinearProvider {
         let total = 0;
         for (const [verse, rows] of linhas) {
           total += rows.length;
-          tokensByVerse.set(verse, rows.map(mapRowToToken));
+          tokensByVerse.set(
+          verse,
+          rows.map((r) =>
+            mapRowToToken(r, BIBLICAL_BOOKS.find((b) => b.id === bookId)?.testament ?? 'AT'),
+          ),
+        );
         }
         return {
           status: 'ready',

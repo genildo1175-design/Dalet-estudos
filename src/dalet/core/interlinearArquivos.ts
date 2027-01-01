@@ -62,6 +62,8 @@ export interface LinhaInterlinear {
   root_word: string | null;
   portuguese_text: string | null;
   portuguese_order: number | null;
+  /** Créditos da edição do livro (Fase 1: identificados na tela). */
+  fontes: string[];
 }
 
 function campo(vocab: string[], idx: number): string | null {
@@ -92,6 +94,7 @@ function decodificar(
     original_unpointed: campo(v.semPontos, t[10]) ?? '',
     portuguese_text: t[11],
     portuguese_order: t[12],
+    fontes: livro.fontes ?? [],
   };
 }
 
