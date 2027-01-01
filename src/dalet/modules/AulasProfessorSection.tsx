@@ -173,7 +173,7 @@ export function AulasProfessorSection() {
 
   useEffect(() => {
     let vivo = true;
-    fetch('/dados/cursos/professor-60-v1.json')
+    fetch('/dados/cursos/professor-64-v1.json')
       .then((r) => { if (!r.ok) throw new Error('dados'); return r.json(); })
       .then((d) => { if (vivo) setAulas(d.aulas as AulaProf[]); })
       .catch(() => { if (vivo) setErro(true); });
