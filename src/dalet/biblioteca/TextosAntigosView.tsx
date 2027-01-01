@@ -10,6 +10,7 @@ import capaEnoque from '../../assets/images/textos-antigos-enoque-v1.webp';
 import capaJasar from '../../assets/images/textos-antigos-jasar-v1.webp';
 import capaJosefo from '../../assets/images/textos-antigos-josefo-v1.webp';
 import capaGuerra from '../../assets/images/textos-antigos-guerra-judaica-v1.svg';
+import capaPember from '../../assets/images/textos-antigos-pember-v1.svg';
 import {
   JOSEFO_ARQUIVO_EN,
   JOSEFO_ARQUIVO_PT,
@@ -158,6 +159,28 @@ const LIVROS = [
     marcadorSecao: true,
     chamada:
       'Flávio Josefo — fonte histórica, não faz parte do cânon. Guerra Judaica completa, Livros I a VII, em português e inglês. Fonte: William Whiston, 1737, domínio público.',
+  },
+  {
+    // Pember (pedido de Genildo, 1 jan 2027): estudo clássico
+    // de Gênesis 1–6, tradução nossa do original em domínio
+    // público; a tradução brasileira publicada é protegida e
+    // não foi consultada. Lote 1: capítulos 1 e 2.
+    id: 'pember',
+    obra: null,
+    titulo: 'As Eras Mais Primitivas da Terra',
+    arquivo: 'pember-v1.json',
+    arquivoPt: 'pember-pt-v1.json',
+    capa: capaPember,
+    capitulos: 16,
+    fonteEn: 'G. H. Pember, 1889',
+    resumo:
+      'G. H. Pember estuda Gênesis 1–6: a criação, o intervalo, a queda e os dias de Noé, e a ligação com o espiritualismo e a teosofia do seu tempo.',
+    selo: 'Estudo clássico · interpretação do autor · G. H. Pember, 1889, domínio público',
+    seloLeitura: 'estudo clássico · interpretação do autor',
+    capitulosDisponiveis: [1, 2] as readonly number[] | null,
+    marcadorSecao: true,
+    chamada:
+      'G. H. Pember — estudo clássico de Gênesis 1–6, interpretação do autor, em português e inglês. Capítulos 1 e 2 aqui; os demais ainda não estão. Fonte: Earth’s Earliest Ages, 5ª edição, 1889, domínio público.',
   },
 ] as const;
 
@@ -385,7 +408,7 @@ export function TextosAntigosView({ onAbrirReferencia }: { onAbrirReferencia?: (
   if (!meta) {
     return (
       <section aria-label="Textos antigos" className="min-w-0 max-w-full space-y-5 overflow-x-clip">
-        <p className="text-center text-base leading-relaxed text-[var(--dalet-ink-muted)]">Escritos antigos fora do cânon, para estudo e comparação — nunca no lugar das Escrituras.</p>
+        <p className="text-center text-base leading-relaxed text-[var(--dalet-ink-muted)]">Escritos antigos e estudos clássicos fora do cânon, para estudo e comparação — nunca no lugar das Escrituras.</p>
         <section id="textos-antigos-livros" className="min-w-0 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-dalet-display text-2xl font-semibold text-[var(--dalet-olive-950)]">Livros</h2>

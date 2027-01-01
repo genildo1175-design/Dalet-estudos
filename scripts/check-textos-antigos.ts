@@ -64,7 +64,15 @@ const capsPtJasar = conferirPt('jasar', 'jasar-pt-v1.json', 'jasar-v1.json');
 afirmar(capsPtJasar.length === 91 && capsPtJasar.every((c: any, i: number) => c.capitulo === i + 1), 'jasar-pt capítulos 1–91');
 afirmar(capsPtJasar.reduce((s: number, c: any) => s + c.versiculos.length, 0) === 3910, 'jasar-pt 3910 versículos');
 
+// Pember (1 jan 2027): lote 1, capítulos 1–2 em PT e EN,
+// tradução nossa do original de 1889 em domínio público.
+const capsPtPember = conferirPt('pember', 'pember-pt-v1.json', 'pember-v1.json');
+afirmar(JSON.stringify(capsPtPember.map((c: any) => c.capitulo)) === '[1,2]', 'pember-pt capítulos 1–2');
+afirmar(capsPtPember.reduce((s: number, c: any) => s + c.versiculos.length, 0) === 74, 'pember-pt 74 parágrafos');
 for (const trecho of [
+  "id: 'pember'", "titulo: 'As Eras Mais Primitivas da Terra'",
+  'pember-v1.json', 'pember-pt-v1.json', 'textos-antigos-pember-v1.svg',
+  'Estudo clássico · interpretação do autor', 'capitulosDisponiveis: [1, 2]',
   // Selos honestos e ligação com os dados do servidor.
   'Fora do cânon', 'obra medieval, Veneza 1625', 'carregarDadosServidor',
   'enoque-v1.json', 'jasar-v1.json', 'enoque-pt-v1.json', 'jasar-pt-v1.json',
@@ -84,7 +92,7 @@ for (const trecho of [
   // voltar/Ouvir/favorito/PDF com linha de progresso meio
   // transparente logo abaixo dela.
   'Progresso no livro', 'barraLeituraRef', 'alturaBarraLeitura',
-  'Escritos antigos fora do cânon', '{meta.chamada}',
+  'Escritos antigos e estudos clássicos fora do cânon', '{meta.chamada}',
   // Celular sem rolar de lado.
   'overflow-x-clip', 'grid-cols-1', 'min-w-0',
   // Seletor de capítulos como no texto bíblico: botão Capítulo
