@@ -859,7 +859,7 @@ async function montarIndice(complemento = false): Promise<IndiceEstatico> {
   /* 7. Ferramentas (módulos reais do registro) --------------------- */
   registrar(
     'ferramentas',
-    registroMod.DALET_MODULES.filter((m) => m.id !== 'sistema-visual').map((modulo) =>
+    registroMod.DALET_MODULES.filter((m) => !['sistema-visual', 'hebraico-biblico', 'grego-biblico', 'lexico-hebraico', 'lexico-grego', 'analise-morfologica', 'analise-sintatica'].includes(m.id)).map((modulo) =>
       montarItem({
         id: `ferramentas:${modulo.id}`,
         grupo: 'ferramentas',

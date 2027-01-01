@@ -34,12 +34,15 @@ export interface SyntaxWorkspaceViewProps {
   provider: SyntaxDataProvider;
   hostBridge: SyntaxHostBridge;
   initialReference?: string;
+  /** Página cheia com manchete; como camada do Interlinear, sem repetir o cabeçalho. */
+  revista?: boolean;
 }
 
 export function SyntaxWorkspaceView({
   provider,
   hostBridge,
   initialReference,
+  revista = true,
 }: SyntaxWorkspaceViewProps) {
   const [language, setLanguage] = usePersistedState<SyntaxLanguage | 'ALL'>(
     'dalet-sintaxe-idioma-v1',
@@ -138,6 +141,7 @@ export function SyntaxWorkspaceView({
       {/* Padrão revista Genealogias (22 dez 2026): barra escura,
           linha, manchete, linha e então o assunto. Esta view só
           roda como página cheia (sem painel no Workspace). */}
+      {revista ? (
       <SumarioRevista
         rotulo="DALET | ANÁLISE SINTÁTICA"
         titulo="DALET | ANÁLISE SINTÁTICA"
@@ -149,6 +153,7 @@ export function SyntaxWorkspaceView({
           { id: 'sintaxe-comparacao', rotulo: 'Comparação com o português' },
         ]}
       />
+      ) : null}
       {/* Controles (a abertura é a manchete) */}
       <section
         id="sintaxe-busca"

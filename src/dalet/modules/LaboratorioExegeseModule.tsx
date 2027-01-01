@@ -107,12 +107,12 @@ export default function LaboratorioExegeseModule({
         onOpenContextPanel();
       },
       openMorphology: (surfaceForm, strongCode) => {
-        onNavigateModule('analise-morfologica');
+        onNavigateModule('biblia-interlinear');
         onSelectTool({
           id: `exegese-morf-${strongCode}`,
-          code: strongCode || surfaceForm,
+          code: `camada:morfologia:${strongCode || surfaceForm}`,
           title: `${surfaceForm} (${strongCode})`,
-          category: 'Análise Morfológica',
+          category: 'Bíblia Interlinear · Morfologia',
           summary: `Análise morfológica detalhada de "${surfaceForm}" solicitada pela Exegese.`,
           availabilityLabel: 'Via Laboratório de Exegese',
           iconName: 'sliders',
@@ -122,16 +122,16 @@ export default function LaboratorioExegeseModule({
         onOpenContextPanel();
       },
       openSyntax: (reference) => {
-        onNavigateModule('analise-sintatica');
+        onNavigateModule('biblia-interlinear');
         onSelectTool({
           id: `exegese-sintaxe-${reference}`,
-          code: 'EXE-SINT',
+          code: 'camada:sintaxe',
           title: reference,
-          category: 'Análise Sintática',
+          category: 'Bíblia Interlinear · Sintaxe',
           summary: `Estrutura de orações e dependências de ${reference} aberta pelo Laboratório de Exegese.`,
           availabilityLabel: 'Via Laboratório de Exegese',
           iconName: 'git-fork',
-          targetModuleId: 'analise-sintatica',
+          targetModuleId: 'biblia-interlinear',
           contextNotes: [`Passagem de origem: ${reference}`],
         });
         onOpenContextPanel();
