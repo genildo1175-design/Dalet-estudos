@@ -1,5 +1,14 @@
-// Dashboard ADM do Dalet Estudos (base preparada em 1 jan 2027,
-// escrita acrescentada na preparação do ADM novo).
+// Função única do ADM do Dalet Estudos (base preparada em
+// 1 jan 2027, escrita acrescentada na preparação do ADM novo,
+// consolidada numa função só em 2 jan 2027 para caber no
+// limite de 12 Serverless Functions do plano Hobby da Vercel:
+// acoes e publico viraram _acoes.ts e _publico.ts, que não
+// contam como função, e este arquivo repassa a chamada).
+// Roteamento: POST -> ações de escrita (_acoes.ts, dono
+// conferido lá em toda chamada); GET ?so=publico -> parte
+// pública sem login (_publico.ts, sem dado pessoal, cache
+// curto); GET ?so=conferir -> { dono: true }; GET -> dados
+// do painel. Qualquer outro método: 405.
 // Só o dono: a sessão é conferida no Supabase Auth e o user_id
 // precisa estar em dalet_adm_donos. Esconder o menu não é trava —
 // chamar este endereço direto sem ser dono recebe 403. A chave
@@ -22,6 +31,8 @@ import {
   type PedidoAdm,
   type RespostaAdm,
 } from './_dono.ts';
+import { handlerAcoes } from './_acoes.ts';
+import { handlerPublico } from './_publico.ts';
 
 export interface AcessoAdm {
   nome: string | null;
@@ -141,11 +152,7 @@ async function lerAviso(config: ConfigServidor): Promise<{ texto: string } | nul
   return typeof texto === 'string' && texto.length > 0 ? { texto } : null;
 }
 
-export default async function handler(req: PedidoAdm, res: RespostaAdm): Promise<void> {
-  if (req.method && req.method !== 'GET') {
-    responder(res, 405, { erro: 'Método não permitido.' });
-    return;
-  }
+async function handlerDashboard(req: PedidoAdm, res: RespostaAdm): Promise<void> {
   const conferencia = await conferirDono(req);
   if (!conferencia.ok) {
     responder(res, conferencia.codigo, { erro: conferencia.erro });
@@ -181,4 +188,24 @@ export default async function handler(req: PedidoAdm, res: RespostaAdm): Promise
     acoes,
     geradoEm: new Date().toISOString(),
   });
+}
+
+// Entrada única da função do ADM: repassa pelo método e pelo
+// ?so=, sem afrouxar trava nenhuma — escrita continua exigindo
+// sessão + dono dentro de _acoes.ts, e a parte pública continua
+// sem dado pessoal dentro de _publico.ts.
+export default async function handler(req: PedidoAdm, res: RespostaAdm): Promise<void> {
+  if (req.query?.so === 'publico') {
+    await handlerPublico(req, res);
+    return;
+  }
+  if (req.method === 'POST') {
+    await handlerAcoes(req, res);
+    return;
+  }
+  if (!req.method || req.method === 'GET') {
+    await handlerDashboard(req, res);
+    return;
+  }
+  responder(res, 405, { erro: 'Método não permitido.' });
 }
