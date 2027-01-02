@@ -74,4 +74,5 @@ export type DaletIconName =
   | 'window-drawer'
   | 'fullscreen'
   | 'restore-window'
-  | 'monitor';
+  | 'monitor'
+  | 'download';

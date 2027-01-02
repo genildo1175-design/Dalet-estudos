@@ -94,6 +94,20 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/ContaSincronizacaoModule')),
   },
   {
+    // Downloads offline Fase 1 Base (1 jan 2027, amostra aprovada
+    // por Genildo): nos dois modos, sem conta, módulo preguiçoso.
+    id: 'downloads',
+    label: 'DALET | DOWNLOADS',
+    shortLabel: 'Downloads',
+    group: 'principal',
+    description: 'Baixar a Base (aplicativo, ARC e CVC) para ler sem internet, com o tamanho mostrado antes.',
+    iconName: 'download',
+    supportsContextPanel: false,
+    modos: ['simples', 'estudo'],
+    defaultContextTitle: 'Downloads',
+    component: lazy(() => import('../modules/DownloadsModule')),
+  },
+  {
     id: 'comparador-traducoes',
     label: 'Comparador de Traduções',
     shortLabel: 'Traduções',

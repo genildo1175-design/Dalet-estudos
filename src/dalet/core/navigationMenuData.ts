@@ -106,6 +106,25 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
     ],
   },
   {
+    // Downloads (1 jan 2027, amostra aprovada por Genildo):
+    // categoria de um item só, abre direto, depois de Conta,
+    // nos dois modos e sem conta. Não duplica a oferta de
+    // instalar nem entra no Aa ou na barra inferior.
+    id: 'cat-downloads',
+    title: 'Downloads',
+    iconName: 'download',
+    items: [
+      {
+        id: 'nav-downloads',
+        label: 'Downloads',
+        iconName: 'download',
+        targetModuleId: 'downloads',
+        categoryLabel: 'Downloads',
+        description: 'Baixar para ler sem internet, por partes, com o tamanho mostrado antes.',
+      },
+    ],
+  },
+  {
     // Telão (1 jan 2027, Fase 1 aprovada por Genildo): categoria
     // própria, um toque direto, só no Estudo (o módulo declara o
     // modo; no Simples a categoria some com ele).

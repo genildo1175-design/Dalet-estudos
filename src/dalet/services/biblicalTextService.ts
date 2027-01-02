@@ -1,6 +1,7 @@
 import type { BibleTranslationId } from '../core/biblicalContext';
 import { BIBLICAL_BOOKS, type BiblicalBook } from '../data/biblicalBooks';
 import { dataPortal } from '../core/dataPortal';
+import { lerCapituloBaixado } from '../downloads/downloadsOffline';
 
 export type { BibleTranslationId } from '../core/biblicalContext';
 
@@ -381,6 +382,21 @@ class SupabaseBiblicalTextService implements BiblicalTextService {
     if (storedHit && storedHit.verses.length > 0) {
       this.setMemoryCache(cacheKey, storedHit);
       return storedHit;
+    }
+
+    // 2b. Pacote Base baixado (Downloads): capítulo guardado no
+    // aparelho abre sem internet, antes de qualquer rede.
+    const baixado = await lerCapituloBaixado(translation.id, book.id, validChapter);
+    if (baixado && baixado.length > 0) {
+      const verses = deduplicateAndSortVerses(baixado, book, validChapter, translation);
+      if (verses.length > 0) {
+        const resultado: BibleChapterResult = {
+          book, chapter: validChapter, translation, verses,
+          verseCount: verses.length, fromCache: true, source: 'supabase',
+        };
+        this.setMemoryCache(cacheKey, resultado);
+        return resultado;
+      }
     }
 
     // 3. Deduplicação de requisições simultâneas em voo

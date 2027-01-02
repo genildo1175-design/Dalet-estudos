@@ -180,7 +180,7 @@ self.addEventListener('activate', (evento) => {
       const nomes = await caches.keys();
       await Promise.all(
         nomes
-          .filter((nome) => nome.startsWith('dalet-') && !CACHES_ATUAIS.includes(nome))
+          .filter((nome) => nome.startsWith('dalet-') && !nome.startsWith('dalet-downloads-') && !CACHES_ATUAIS.includes(nome))
           .map((nome) => caches.delete(nome)),
       );
       await self.clients.claim();
@@ -432,6 +432,18 @@ self.addEventListener('fetch', (evento) => {
 
   const url = new URL(pedido.url);
   const mesmoSite = url.origin === self.location.origin;
+
+  // Pacote Base baixado (Downloads, Fase 1): mora no cache
+  // próprio dalet-downloads-*, fora dos tetos e da faxina.
+  // Só a cópia guardada responde; sem download, 404 honesto.
+  if (mesmoSite && url.pathname.startsWith('/offline-base/')) {
+    evento.respondWith(
+      caches.open('dalet-downloads-base-v1')
+        .then((cache) => cache.match(url.pathname))
+        .then((guardado) => guardado ?? new Response('', { status: 404 })),
+    );
+    return;
+  }
 
   // Áudio da casa fora do site oficial: local primeiro, reserva
   // no site oficial quando falta na cópia (inclusive Range).
