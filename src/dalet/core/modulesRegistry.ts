@@ -108,6 +108,22 @@ export const DALET_MODULES: DaletModuleDefinition[] = [
     component: lazy(() => import('../modules/DownloadsModule')),
   },
   {
+    // ADM (1 jan 2027, amostra SaaS aprovada por Genildo): painel
+    // do dono, isolado e preguiçoso, nos dois modos só para a conta
+    // dele. Quem não é dono não vê o item e o servidor recusa.
+    id: 'adm',
+    label: 'DALET | ADM',
+    shortLabel: 'ADM',
+    group: 'principal',
+    description: 'Painel do dono: testadores, acesso ao Estudo e todos os módulos da plataforma.',
+    iconName: 'users',
+    supportsContextPanel: false,
+    modos: ['simples', 'estudo'],
+    somenteDono: true,
+    defaultContextTitle: 'ADM',
+    component: lazy(() => import('../modules/AdmModule')),
+  },
+  {
     id: 'comparador-traducoes',
     label: 'Comparador de Traduções',
     shortLabel: 'Traduções',

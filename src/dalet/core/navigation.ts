@@ -11,6 +11,7 @@ export type DaletModuleId =
   | 'central-oracao'
   | 'conta-sincronizacao'
   | 'downloads'
+  | 'adm'
   | 'comparador-traducoes'
   | 'biblioteca-biblica'
   | 'pesquisa-avancada'
@@ -110,6 +111,8 @@ export interface DaletModuleDefinition {
    * módulo novo sem declarar modo não compila.
    */
   modos: readonly ModoApp[];
+  /** Só o dono: fora do menu de quem não é dono (servidor confere). */
+  somenteDono?: boolean;
   defaultContextTitle: string;
   component: LazyExoticComponent<ComponentType<DaletModuleProps>>;
 }

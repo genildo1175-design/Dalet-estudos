@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ehDonoDoDalet } from '../adm/donoGate';
 import {
   DALET_NAVIGATION_CATEGORIES,
   type DaletNavCategory,
@@ -70,10 +71,30 @@ export function DaletNavigationMenu({
   desktopHidden = false,
 }: DaletNavigationMenuProps) {
   const { modo } = useModoApp();
+  // ADM só para o dono: o item nasce escondido e só entra depois
+  // que o servidor confirma a conta. Sem sessão, nem pergunta.
+  const [ehDono, setEhDono] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    void ehDonoDoDalet().then((dono) => {
+      if (vivo) setEhDono(dono);
+    });
+    return () => {
+      vivo = false;
+    };
+  }, []);
   const categorias = categoriasMenuDoModo(
     DALET_NAVIGATION_CATEGORIES,
     DALET_MODULES,
     modo,
+  ).filter(
+    (categoria) =>
+      ehDono ||
+      !categoria.items.some(
+        (item) =>
+          DALET_MODULES.find((modulo) => modulo.id === item.targetModuleId)
+            ?.somenteDono,
+      ),
   );
   // Regra de Genildo (25 dez 2026 às 00:13): ao abrir/reiniciar,
   // só os menus principais aparecem; nenhum submenu nasce aberto.

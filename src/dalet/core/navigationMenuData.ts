@@ -125,6 +125,24 @@ export const DALET_NAVIGATION_CATEGORIES: DaletNavCategory[] = [
     ],
   },
   {
+    // ADM (1 jan 2027): categoria de um item só, abre direto, depois
+    // de Downloads. Só aparece para o dono — o menu filtra por
+    // somenteDono e o servidor confere de novo.
+    id: 'cat-adm',
+    title: 'ADM',
+    iconName: 'users',
+    items: [
+      {
+        id: 'nav-adm',
+        label: 'ADM',
+        iconName: 'users',
+        targetModuleId: 'adm',
+        categoryLabel: 'ADM',
+        description: 'Painel do dono: testadores, acesso e módulos da plataforma.',
+      },
+    ],
+  },
+  {
     // Telão (1 jan 2027, Fase 1 aprovada por Genildo): categoria
     // própria, um toque direto, só no Estudo (o módulo declara o
     // modo; no Simples a categoria some com ele).
