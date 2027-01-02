@@ -21,6 +21,7 @@ import {
   type TemaAdm,
 } from '../adm/modulosGate';
 import { DaletIcon, type DaletIconName } from '../ui/DaletIcons';
+import { QrCode } from '../ui/QrCode';
 
 /**
  * DALET | ADM — painel do dono com escrita (preparado 2 jan
@@ -71,6 +72,16 @@ interface DadosAdm {
   tema?: string;
   aviso?: { texto: string } | null;
   geradoEm?: string;
+}
+
+interface QrConvite {
+  id: string;
+  url: string;
+  expiraEm: string;
+  email: string;
+  nome: string | null;
+  comEstudo: boolean;
+  validoAte: string | null;
 }
 
 type EstadoTela =
@@ -241,6 +252,7 @@ export default function AdmModule() {
   // Confirmação de remoção: e-mail aberto + texto digitado.
   const [removendoEmail, setRemovendoEmail] = useState<string | null>(null);
   const [confirmacaoRemocao, setConfirmacaoRemocao] = useState('');
+  const [qrConvite, setQrConvite] = useState<QrConvite | null>(null);
 
   const aplicarTema = useCallback((novo: TemaAdm) => {
     setTema(novo);
@@ -311,11 +323,11 @@ export default function AdmModule() {
       corpo: Record<string, unknown>,
       sucessoPadrao: string,
       opcoes?: { relerPublico?: boolean },
-    ): Promise<boolean> => {
+    ): Promise<Record<string, unknown> | null> => {
       const token = await tokenValidoDaSessao();
       if (!token) {
         setEstado({ tipo: 'sem-sessao' });
-        return false;
+        return null;
       }
       setAcaoEmAndamento(chave);
       setMensagem(null);
@@ -328,17 +340,19 @@ export default function AdmModule() {
           },
           body: JSON.stringify(corpo),
         });
-        const resultado = (await resposta.json().catch(() => null)) as {
-          ok?: boolean;
-          mensagem?: string;
-          erro?: string;
-        } | null;
+        const resultado = (await resposta.json().catch(() => null)) as
+          | (Record<string, unknown> & {
+              ok?: boolean;
+              mensagem?: string;
+              erro?: string;
+            })
+          | null;
         if (!resposta.ok || resultado?.ok !== true) {
           setMensagem({
             tipo: 'erro',
             texto: resultado?.erro ?? 'Não foi possível fazer isso agora.',
           });
-          return false;
+          return null;
         }
         setMensagem({
           tipo: 'sucesso',
@@ -346,13 +360,13 @@ export default function AdmModule() {
         });
         if (opcoes?.relerPublico) invalidarModulosGate();
         await carregar({ silencioso: true, temaDoServidor: false });
-        return true;
+        return resultado;
       } catch {
         setMensagem({
           tipo: 'erro',
           texto: 'Sem conexão com o servidor agora. Tente de novo.',
         });
-        return false;
+        return null;
       } finally {
         setAcaoEmAndamento(null);
       }
@@ -418,7 +432,30 @@ export default function AdmModule() {
     : 0;
   const ocupado = acaoEmAndamento !== null;
 
-  const enviarConvite = (evento: FormEvent) => {
+  const mostrarQrDaResposta = (
+    resultado: Record<string, unknown> | null,
+    nome: string | null,
+    comEstudo: boolean,
+  ) => {
+    const qr = resultado?.qr as
+      | { id?: string; url?: string; expiraEm?: string }
+      | undefined;
+    if (!resultado || !qr?.id || !qr.url || !qr.expiraEm) return false;
+    setQrConvite({
+      id: qr.id,
+      url: qr.url,
+      expiraEm: qr.expiraEm,
+      email: String(resultado.email ?? ''),
+      nome,
+      comEstudo,
+      validoAte:
+        typeof resultado.validoAte === 'string' ? resultado.validoAte : null,
+    });
+    return true;
+  };
+
+  // Mesmo convite, duas entregas: QR na tela ou link por e-mail.
+  const enviarConvite = (evento: FormEvent, porQr = false) => {
     evento.preventDefault();
     const nome = conviteNome.trim();
     const email = conviteEmail.trim();
@@ -430,20 +467,50 @@ export default function AdmModule() {
       return;
     }
     void executarAcao(
-      'convidar',
+      porQr ? 'convite-qr' : 'convidar',
       {
-        acao: 'convidar',
+        acao: porQr ? 'convite-qr' : 'convidar',
         nome,
         email,
         dias: conviteDias,
         comEstudo: conviteEstudo,
       },
-      `Convite enviado para ${email}.`,
-    ).then((ok) => {
-      if (ok) {
+      porQr
+        ? `QR code do convite pronto para ${email}.`
+        : `Convite enviado para ${email}.`,
+    ).then((resultado) => {
+      if (resultado) {
+        if (porQr) mostrarQrDaResposta(resultado, nome, conviteEstudo);
+        else setQrConvite(null);
         setConviteNome('');
         setConviteEmail('');
       }
+    });
+  };
+
+  const mostrarQrExistente = (acesso: AcessoAdm) => {
+    void executarAcao(
+      `convite-qr-${acesso.email}`,
+      { acao: 'convite-qr-existente', email: acesso.email },
+      `QR code do convite pronto para ${acesso.email}.`,
+    ).then((resultado) => {
+      mostrarQrDaResposta(
+        resultado,
+        acesso.nome,
+        acesso.estudo_ligado !== false && Boolean(acesso.estudo_ate),
+      );
+    });
+  };
+
+  const cancelarQrConvite = () => {
+    if (!qrConvite) return;
+    const email = qrConvite.email;
+    void executarAcao(
+      'convite-qr-cancelar',
+      { acao: 'convite-qr-cancelar', email },
+      'QR code do convite cancelado. Ele não vale mais.',
+    ).then((resultado) => {
+      if (resultado) setQrConvite(null);
     });
   };
 
@@ -1024,11 +1091,14 @@ export default function AdmModule() {
 
           <div className="mt-[18px] grid gap-[18px] lg:grid-cols-2">
             <section aria-label="Convidar testador" className={classePainel}>
-              <h2 className="text-[19px] font-bold">Convidar testador</h2>
+              <h2 className="text-[19px] font-bold">Convidar pessoa</h2>
               <p className="mt-0.5 text-[13px] [color:var(--adm-muted)]">
-                O convite chega por e-mail, com link para entrar.
+                Mesmo convite, duas entregas: QR code na tela ou link por e-mail.
               </p>
-              <form onSubmit={enviarConvite} className="mt-4 flex flex-col gap-3">
+              <form
+                onSubmit={(evento) => enviarConvite(evento, false)}
+                className="mt-4 flex flex-col gap-3"
+              >
                 <label className="flex flex-col gap-1.5 text-sm font-semibold">
                   Nome
                   <input
@@ -1073,16 +1143,82 @@ export default function AdmModule() {
                     aoTrocar={() => setConviteEstudo((valor) => !valor)}
                   />
                 </div>
-                <button
-                  type="submit"
-                  disabled={ocupado}
-                  className={classeBotaoForte}
-                >
-                  {acaoEmAndamento === 'convidar'
-                    ? 'Enviando…'
-                    : 'Enviar convite'}
-                </button>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    disabled={ocupado}
+                    onClick={(evento) => enviarConvite(evento, true)}
+                    className={classeBotaoForte}
+                  >
+                    {acaoEmAndamento === 'convite-qr'
+                      ? 'Gerando…'
+                      : 'Mostrar QR code do convite'}
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={ocupado}
+                    className={classeBotao}
+                  >
+                    {acaoEmAndamento === 'convidar'
+                      ? 'Enviando…'
+                      : 'Enviar convite por e-mail'}
+                  </button>
+                </div>
               </form>
+              {qrConvite && (
+                <div className="mt-5 rounded-2xl border border-[var(--adm-card-border)] [background:var(--adm-input-bg)] p-4">
+                  <div className="flex flex-wrap items-center gap-5">
+                    <QrCode
+                      texto={qrConvite.url}
+                      rotulo="QR code do convite"
+                      classe="h-48 w-48 max-w-[72vw]"
+                    />
+                    <div className="min-w-0 flex-1 basis-52">
+                      <h3 className="text-[17px] font-bold">
+                        Convite de {qrConvite.nome ?? qrConvite.email}
+                      </h3>
+                      <p className="mt-1 break-all text-sm [color:var(--adm-muted)]">
+                        {qrConvite.email}
+                      </p>
+                      <dl className="mt-3 space-y-1.5 text-sm">
+                        <div className="flex justify-between gap-4">
+                          <dt className="[color:var(--adm-muted)]">Modo Estudo</dt>
+                          <dd className="font-bold">
+                            {qrConvite.comEstudo ? 'Incluído' : 'Sem Modo Estudo'}
+                          </dd>
+                        </div>
+                        {qrConvite.validoAte && (
+                          <div className="flex justify-between gap-4">
+                            <dt className="[color:var(--adm-muted)]">Acesso válido até</dt>
+                            <dd className="font-bold">
+                              {new Date(`${qrConvite.validoAte.slice(0, 10)}T12:00:00`).toLocaleDateString('pt-BR')}
+                            </dd>
+                          </div>
+                        )}
+                        <div className="flex justify-between gap-4">
+                          <dt className="[color:var(--adm-muted)]">Este QR vale até</dt>
+                          <dd className="font-bold">
+                            {new Date(qrConvite.expiraEm).toLocaleString('pt-BR')}
+                          </dd>
+                        </div>
+                      </dl>
+                      <p className="mt-3 text-sm [color:var(--adm-muted)]">
+                        A pessoa aponta a câmera, confere o nome e toca em
+                        Entrar. Uso único; reenviar o convite ou remover a
+                        pessoa cancela este QR.
+                      </p>
+                      <button
+                        type="button"
+                        disabled={ocupado}
+                        onClick={cancelarQrConvite}
+                        className={`${classeBotao} mt-4`}
+                      >
+                        Cancelar QR
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </section>
 
             <section aria-label="Aviso para todos" className={classePainel}>
@@ -1198,6 +1334,16 @@ export default function AdmModule() {
                         </span>
                         {!ehDono && (
                           <span className="flex flex-wrap items-center gap-2">
+                            {acesso.convite_estado === 'pendente' && (
+                              <button
+                                type="button"
+                                disabled={ocupado}
+                                onClick={() => mostrarQrExistente(acesso)}
+                                className={classeBotao}
+                              >
+                                Mostrar QR code
+                              </button>
+                            )}
                             <button
                               type="button"
                               disabled={ocupado}
@@ -1206,7 +1352,9 @@ export default function AdmModule() {
                                   `reenviar-${acesso.email}`,
                                   { acao: 'reenviar', email: acesso.email },
                                   `Link reenviado para ${acesso.email}.`,
-                                )
+                                ).then((resultado) => {
+                                  if (resultado) setQrConvite(null);
+                                })
                               }
                               className={classeBotao}
                             >
@@ -1305,6 +1453,7 @@ export default function AdmModule() {
                                   if (ok) {
                                     setRemovendoEmail(null);
                                     setConfirmacaoRemocao('');
+                                    setQrConvite(null);
                                   }
                                 })
                               }

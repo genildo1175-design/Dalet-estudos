@@ -2,12 +2,18 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { SumarioRevista } from '../ui/SumarioRevista';
 import {
-  adotarSessaoDoLink, apagarOracaoDaNuvem, aparelhoId, definirSenha, entrar,
-  listarAparelhos, oracaoSyncLigada,
+  adotarSessaoDoLink, adotarSessaoRecebida, apagarOracaoDaNuvem, aparelhoId,
+  definirSenha, entrar, listarAparelhos, nomeDesteAparelho, oracaoSyncLigada,
   removerAparelho, sair, sessaoAtual, sincronizarAgora,
   SYNC_ORACAO_KEY, type AparelhoSync, type SessaoSync,
 } from '../sincronizacao/sincronizacao';
-import { conferirDono, type EstadoDono } from '../adm/donoGate';
+import {
+  cancelarQrGerado, codigoQrDoEndereco, confirmarQr, estadoQrGerado,
+  gerarQrOutroAparelho, listarEntradasQr, preverQr, relogioCurto,
+  segundosRestantes, type EntradaQr, type PreviaQr, type QrGerado,
+} from '../sincronizacao/loginQr';
+import { QrCode } from '../ui/QrCode';
+import { conferirDono, tokenValidoDaSessao, type EstadoDono } from '../adm/donoGate';
 
 /** Versão curta desta cópia, para conferir no aparelho. */
 function versaoCurta(): string {
@@ -77,6 +83,16 @@ export default function ContaSincronizacaoModule() {
   const [novaSenha, setNovaSenha] = useState('');
   const [estadoDono, setEstadoDono] = useState<EstadoDono | null>(null);
   const linkTratado = useRef('');
+  // Login por QR code: QR gerado neste aparelho logado, prévia
+  // de confirmação neste aparelho novo e entradas recentes.
+  const [qrGerado, setQrGerado] = useState<QrGerado | null>(null);
+  const [qrSegundos, setQrSegundos] = useState(0);
+  const [entradasQr, setEntradasQr] = useState<EntradaQr[]>([]);
+  const [codigoQr, setCodigoQr] = useState<string | null>(() =>
+    typeof window !== 'undefined' ? codigoQrDoEndereco(window.location.hash) : null,
+  );
+  const [previaQr, setPreviaQr] = useState<PreviaQr | null>(null);
+  const [erroQr, setErroQr] = useState('');
 
   // Logado sem confirmação de dono não pode ser silêncio total
   // (defeito de 1 jan 2027: ADM sumiu no celular sem explicação).
@@ -94,6 +110,73 @@ export default function ContaSincronizacaoModule() {
   }, []);
 
   useEffect(() => { if (sessao) void carregarAparelhos(); }, [sessao, carregarAparelhos]);
+
+  const carregarEntradasQr = useCallback(async () => {
+    const token = await tokenValidoDaSessao().catch(() => null);
+    if (!token) return;
+    setEntradasQr(await listarEntradasQr(token).catch(() => []));
+  }, []);
+
+  useEffect(() => { if (sessao) void carregarEntradasQr(); }, [sessao, carregarEntradasQr]);
+
+  // QR aberto pela câmera com o aplicativo já aberto: o endereço
+  // muda sem recarregar e a confirmação aparece nesta tela.
+  useEffect(() => {
+    const aoMudarEndereco = () => {
+      const codigo = codigoQrDoEndereco(window.location.hash);
+      if (codigo) setCodigoQr(codigo);
+    };
+    window.addEventListener('hashchange', aoMudarEndereco);
+    return () => window.removeEventListener('hashchange', aoMudarEndereco);
+  }, []);
+
+  // Prévia da confirmação: quem é, sem expor e-mail inteiro e
+  // sem consumir o código. Só o toque em Entrar consome.
+  useEffect(() => {
+    if (!codigoQr) { setPreviaQr(null); return; }
+    let vivo = true;
+    setErroQr('');
+    void preverQr(codigoQr, aparelhoId())
+      .then((previa) => { if (vivo) setPreviaQr(previa); })
+      .catch((erro) => {
+        if (vivo) {
+          setPreviaQr(null);
+          setErroQr(erro instanceof Error ? erro.message : 'Este QR code não vale mais.');
+        }
+      });
+    return () => { vivo = false; };
+  }, [codigoQr]);
+
+  // Contagem e estado do QR gerado: o PC fica sabendo na hora
+  // que o outro aparelho entrou, expirou ou foi cancelado.
+  useEffect(() => {
+    if (!qrGerado) return;
+    let vivo = true;
+    const conferir = async () => {
+      const restantes = segundosRestantes(qrGerado.expiraEm);
+      if (vivo) setQrSegundos(restantes);
+      const token = await tokenValidoDaSessao().catch(() => null);
+      if (!token || !vivo) return;
+      const estadoAtual = await estadoQrGerado(token, qrGerado.id).catch(() => null);
+      if (!vivo || !estadoAtual) return;
+      if (estadoAtual.estado === 'usado') {
+        setQrGerado(null);
+        setEstado('Um aparelho entrou na sua Conta pelo QR code.');
+        await carregarAparelhos();
+        await carregarEntradasQr();
+      } else if (estadoAtual.estado !== 'pendente' || restantes <= 0) {
+        setQrGerado(null);
+        setEstado(
+          estadoAtual.estado === 'cancelado'
+            ? 'QR code cancelado. Ele não vale mais.'
+            : 'Este QR code expirou. Gere um novo se ainda precisar.',
+        );
+      }
+    };
+    void conferir();
+    const timer = window.setInterval(() => void conferir(), 2000);
+    return () => { vivo = false; window.clearInterval(timer); };
+  }, [qrGerado, carregarAparelhos, carregarEntradasQr]);
 
   // Link do e-mail (convite/magic link): a sessão vem no endereço.
   // Entrar direto e sincronizar, sem pedir senha que ainda não existe.
@@ -144,6 +227,43 @@ export default function ContaSincronizacaoModule() {
     return resultado.mensagem;
   });
 
+  const gerarQr = () => acao(async () => {
+    const token = await tokenValidoDaSessao();
+    if (!token) throw new Error('Sessão vencida. Entre de novo para gerar o QR code.');
+    const qr = await gerarQrOutroAparelho(token, aparelhoId());
+    setQrGerado(qr);
+    setQrSegundos(segundosRestantes(qr.expiraEm));
+    return 'Aponte a câmera do outro aparelho para este código.';
+  });
+
+  const cancelarQr = () => acao(async () => {
+    if (!qrGerado) return '';
+    const token = await tokenValidoDaSessao();
+    if (!token) throw new Error('Sessão vencida. Entre de novo.');
+    const mensagem = await cancelarQrGerado(token, qrGerado.id);
+    setQrGerado(null);
+    return mensagem;
+  });
+
+  const limparCodigoQrDoEndereco = () => {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+    setCodigoQr(null);
+    setPreviaQr(null);
+    setErroQr('');
+  };
+
+  const entrarPeloQr = () => acao(async () => {
+    if (!codigoQr) return '';
+    const nova = await confirmarQr(codigoQr, aparelhoId(), nomeDesteAparelho());
+    adotarSessaoRecebida(nova);
+    limparCodigoQrDoEndereco();
+    setSessao(nova);
+    const resultado = await sincronizarAgora();
+    await carregarAparelhos();
+    await carregarEntradasQr();
+    return `Você entrou neste aparelho. ${resultado.mensagem}`;
+  });
+
   return (
     <div className="mx-auto w-full min-w-0 max-w-[1440px] space-y-5 overflow-x-clip px-4 py-3 sm:px-5 sm:py-4 lg:px-6">
       <SumarioRevista
@@ -154,6 +274,96 @@ export default function ContaSincronizacaoModule() {
         itens={[{ id: 'conta-inicio', rotulo: 'Conta' }]}
       />
       <div id="conta-inicio" className="mx-auto w-full min-w-0 max-w-3xl space-y-5">
+        {codigoQr && (
+          <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5 text-center">
+            {previaQr ? (
+              <>
+                <div
+                  aria-hidden="true"
+                  className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#2F3B1F] font-serif text-2xl text-white"
+                >
+                  {(previaQr.nome.trim()[0] ?? 'D').toUpperCase()}
+                </div>
+                <h2 className="mt-3 text-xl font-semibold">
+                  Entrar como {previaQr.nome} neste aparelho?
+                </h2>
+                <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">
+                  {previaQr.emailMascarado}
+                </p>
+                <dl className="mx-auto mt-4 max-w-sm space-y-2 text-left text-sm">
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-[var(--dalet-ink-muted)]">Conta</dt>
+                    <dd className="font-semibold">
+                      {previaQr.tipo === 'convite' ? 'Convite do dono' : 'A mesma do outro aparelho'}
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-[var(--dalet-ink-muted)]">Modo Estudo</dt>
+                    <dd className="font-semibold">{previaQr.estudoIncluido ? 'Incluído' : 'Sem Modo Estudo'}</dd>
+                  </div>
+                  {previaQr.admIncluido && (
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-[var(--dalet-ink-muted)]">ADM</dt>
+                      <dd className="font-semibold">Incluído</dd>
+                    </div>
+                  )}
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-[var(--dalet-ink-muted)]">Senha</dt>
+                    <dd className="font-semibold">Não é pedida</dd>
+                  </div>
+                </dl>
+                {sessao && (
+                  <p className="mx-auto mt-4 max-w-sm text-sm text-[var(--dalet-ink-muted)]">
+                    Este aparelho já está na conta {sessao.email}. Entrar troca a conta neste aparelho.
+                  </p>
+                )}
+                {!previaQr.aparelhoCabe && (
+                  <p role="alert" className="mx-auto mt-4 max-w-sm text-sm">
+                    Esta conta já tem 2 aparelhos. Remova um em Conta → Aparelhos
+                    no aparelho que já está dentro e gere um novo QR code.
+                  </p>
+                )}
+                <div className="mx-auto mt-5 grid max-w-sm gap-3">
+                  <button
+                    type="button"
+                    disabled={ocupado || !previaQr.aparelhoCabe}
+                    onClick={() => void entrarPeloQr()}
+                    className="min-h-[52px] w-full rounded-full bg-[#2F3B1F] px-5 font-semibold text-white disabled:opacity-50 cursor-pointer"
+                  >
+                    Entrar
+                  </button>
+                  <button
+                    type="button"
+                    disabled={ocupado}
+                    onClick={limparCodigoQrDoEndereco}
+                    className="min-h-[52px] w-full rounded-full border border-[var(--dalet-border)] px-5 font-semibold cursor-pointer"
+                  >
+                    Agora não
+                  </button>
+                </div>
+                <p className="mt-4 text-xs text-[var(--dalet-ink-muted)]">
+                  O código vale poucos minutos e só pode ser usado uma vez.
+                </p>
+              </>
+            ) : (
+              <>
+                <h2 className="text-lg font-semibold">Entrar pelo QR code</h2>
+                <p role={erroQr ? 'alert' : 'status'} className="mt-2 text-sm text-[var(--dalet-ink-muted)]">
+                  {erroQr || 'Conferindo o código…'}
+                </p>
+                {erroQr && (
+                  <button
+                    type="button"
+                    onClick={limparCodigoQrDoEndereco}
+                    className="mt-4 min-h-[48px] rounded-full border border-[var(--dalet-border)] px-5 font-semibold cursor-pointer"
+                  >
+                    Fechar
+                  </button>
+                )}
+              </>
+            )}
+          </section>
+        )}
         {!sessao ? (
           <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
             <h2 className="text-lg font-semibold">Entrar</h2>
@@ -209,6 +419,69 @@ export default function ContaSincronizacaoModule() {
                   Sair
                 </button>
               </div>
+            </section>
+
+            <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
+              <h2 className="text-lg font-semibold">Entrar em outro aparelho</h2>
+              <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">
+                Aponte a câmera do celular para este código. O outro aparelho
+                entra na sua Conta, sem digitar senha.
+              </p>
+              {qrGerado ? (
+                <div className="mt-4 flex flex-wrap items-center gap-5">
+                  <QrCode
+                    texto={qrGerado.url}
+                    rotulo="QR code para entrar em outro aparelho"
+                  />
+                  <div className="min-w-0 flex-1 basis-52">
+                    <p className="inline-flex rounded-full border border-[var(--dalet-border)] px-3 py-1 text-sm font-semibold">
+                      Vale por {relogioCurto(qrSegundos)}
+                    </p>
+                    <p className="mt-3 text-sm text-[var(--dalet-ink-muted)]">
+                      Uso único: depois que o outro aparelho entrar, este
+                      código morre. Se ninguém usar, ele expira sozinho.
+                    </p>
+                    <button
+                      type="button"
+                      disabled={ocupado}
+                      onClick={() => void cancelarQr()}
+                      className="mt-4 min-h-[48px] rounded-full border border-[var(--dalet-border)] px-5 font-semibold cursor-pointer"
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  disabled={ocupado}
+                  onClick={() => void gerarQr()}
+                  className="mt-4 min-h-[48px] rounded-full bg-[#2F3B1F] px-5 font-semibold text-white disabled:opacity-50 cursor-pointer"
+                >
+                  Gerar QR code
+                </button>
+              )}
+              {entradasQr.length > 0 && (
+                <div className="mt-5 border-t border-[var(--dalet-border)] pt-4">
+                  <h3 className="text-sm font-semibold">Entradas por QR code</h3>
+                  <ul className="mt-2 space-y-1.5 text-sm text-[var(--dalet-ink-muted)]">
+                    {entradasQr.map((entrada) => (
+                      <li key={entrada.id}>
+                        {entrada.aparelhoNome ?? 'Aparelho'} entrou
+                        {entrada.usadoEm
+                          ? ` em ${new Date(entrada.usadoEm).toLocaleString('pt-BR')}`
+                          : ''}
+                        .
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-2 text-xs text-[var(--dalet-ink-muted)]">
+                    Para tirar um aparelho da sincronização, use Remover em
+                    Aparelhos abaixo. Isso não encerra a sessão já aberta nele;
+                    para isso, saia da Conta naquele aparelho.
+                  </p>
+                </div>
+              )}
             </section>
 
             {estadoDono === 'nao-confirmado' && (
