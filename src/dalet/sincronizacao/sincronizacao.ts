@@ -188,6 +188,24 @@ export async function adotarSessaoDoLink(): Promise<SessaoSync | null> {
   return sessao;
 }
 
+/**
+ * Adota uma sessão criada pelo servidor no login por QR code.
+ * Mesmo lugar e mesmo formato da sessão do link do e-mail e da
+ * senha: quem chama já confirmou na tela do aparelho novo.
+ */
+export function adotarSessaoRecebida(sessao: SessaoSync): SessaoSync {
+  if (!sessao.accessToken || !sessao.refreshToken || !sessao.userId) {
+    throw new Error('Não foi possível entrar agora. Gere um novo QR code e tente de novo.');
+  }
+  localStorage.setItem(SYNC_SESSAO_KEY, JSON.stringify(sessao));
+  return sessao;
+}
+
+/** Nome curto deste aparelho, igual ao registro da sincronização. */
+export function nomeDesteAparelho(): string {
+  return navigator.userAgent.includes('Android') ? 'Celular' : 'Computador ou tablet';
+}
+
 /** Senha opcional: quem entrou pelo link pode definir uma para depois. */
 export async function definirSenha(novaSenha: string): Promise<void> {
   const inicial = sessaoAtual();
@@ -281,7 +299,7 @@ export async function sincronizarAgora(): Promise<ResultadoSync> {
     body: JSON.stringify({
       user_id: sessao.userId,
       aparelho_id: aparelho,
-      nome: navigator.userAgent.includes('Android') ? 'Celular' : 'Computador ou tablet',
+      nome: nomeDesteAparelho(),
       ultimo_uso_em: new Date().toISOString(),
     }),
   }, sessao);
