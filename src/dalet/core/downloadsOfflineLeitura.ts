@@ -34,6 +34,11 @@ export const CACHE_DOWNLOADS_ESTUDO = 'dalet-downloads-estudo-v1';
 export const CACHE_DOWNLOADS_BUSCA = 'dalet-downloads-busca-v1';
 export const CACHE_DOWNLOADS_IMAGENS = 'dalet-downloads-imagens-v1';
 export const CACHE_DOWNLOADS_LIVROS = 'dalet-downloads-livros-v1';
+// Fase 4: áudio um a um (podcast, pregação, rádio, cursos, hebraico
+// por livro) no mesmo cache próprio; cada item tem meta próprio em
+// /offline-audio/meta/<id>.json, gravado por último.
+export const CACHE_DOWNLOADS_AUDIO = 'dalet-downloads-audio-v1';
+export const MANIFESTO_AUDIO_URL = '/dados/downloads-audio-v1.json';
 
 export const META_BASE_URL = '/offline-base/meta.json';
 export const META_ESTUDO_URL = '/offline-estudo/meta.json';
@@ -69,9 +74,9 @@ export const META_DO_PACOTE: Record<PacoteOffline, string> = {
  */
 export function cardsDownloadsVisiveis(
   modo: 'simples' | 'estudo',
-): PacoteOffline[] {
+): Array<PacoteOffline | 'audio'> {
   return modo === 'estudo'
-    ? ['base', 'estudo', 'busca', 'imagens', 'livros']
+    ? ['base', 'estudo', 'busca', 'imagens', 'livros', 'audio']
     : ['base'];
 }
 

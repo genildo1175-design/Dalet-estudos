@@ -2,6 +2,8 @@ import { dataPortal } from '../core/dataPortal';
 import { BIBLICAL_BOOKS } from '../data/biblicalBooks';
 import {
   CACHE_DO_PACOTE,
+  CACHE_DOWNLOADS_AUDIO,
+  MANIFESTO_AUDIO_URL,
   CAMPOS_STRONG_LOCAL,
   META_DO_PACOTE,
   arquivosDadosBusca,
@@ -604,3 +606,138 @@ export function baixarLivros(
 ): Promise<EstadoPacote> { return baixarManifesto('livros', aoProgredir); }
 export const apagarImagens = (): Promise<void> => apagarPacote('imagens');
 export const apagarLivros = (): Promise<void> => apagarPacote('livros');
+
+/* ------------------------------------------------------------------ */
+/* Fase 4 — Áudio um a um (podcast, pregação, rádio, cursos, hebraico) */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Nada de baixar tudo: cada episódio, pregação, faixa, aula e livro
+ * em hebraico é um item com tamanho mostrado ANTES de baixar, no
+ * manifesto versionado /dados/downloads-audio-v1.json (tamanhos
+ * medidos; cursos e hebraico estimados, declarados "cerca de").
+ * Cache próprio `dalet-downloads-audio-v1`, fora dos tetos e da
+ * faxina: arquivo em /offline-audio/<caminho> e meta do item em
+ * /offline-audio/meta/<id>.json gravado POR ÚLTIMO — sem meta, o
+ * service worker não serve o item como baixado. Apagar um item
+ * apaga só os arquivos dele; anotações e escolhas intactas.
+ *
+ * O download passa por /api/audio?f=<caminho>&baixar=1 (o baixar=1
+ * avisa o service worker para ir à rede de verdade): com o áudio
+ * no Backblaze, a resposta vem assinada de lá; sem ativação, vem
+ * o arquivo local. ATENÇÃO ao teto gratuito diário do Backblaze
+ * (download): baixar muitos itens no mesmo dia consome o teto —
+ * a tela avisa antes, e o hebraico é livro a livro por isso.
+ * Resposta que não é áudio (erro, página) aborta sem guardar meta.
+ */
+export interface ItemAudioOffline {
+  id: string;
+  titulo: string;
+  detalhe: string;
+  bytes: number;
+  arquivos: string[];
+}
+export interface GrupoAudioOffline {
+  id: string;
+  titulo: string;
+  descricao: string;
+  totalBytes: number;
+  itens: ItemAudioOffline[];
+}
+
+const CAMINHO_AUDIO_VALIDO =
+  /^(?:(?:radio|podcast|pregacao|musicas|hebraico|historia)\/[a-z0-9][a-z0-9-]*|cursos\/professor\/[a-z0-9][a-z0-9-]*)\.(?:mp3|opus|ogg|m4a)$/;
+
+export async function catalogoAudioOffline(): Promise<GrupoAudioOffline[]> {
+  const resposta = await fetch(MANIFESTO_AUDIO_URL, {
+    credentials: 'same-origin',
+  }).catch(() => null);
+  if (!resposta?.ok) {
+    throw new Error('Não foi possível carregar a lista de áudios. Confira a internet e tente de novo.');
+  }
+  const envelope = (await resposta.json().catch(() => null)) as {
+    versao?: number; dados?: { grupos?: GrupoAudioOffline[] };
+  } | null;
+  const grupos = envelope?.versao === 1 ? envelope.dados?.grupos : null;
+  if (!Array.isArray(grupos) || grupos.length === 0) {
+    throw new Error('A lista de áudios veio em formato inesperado.');
+  }
+  for (const grupo of grupos) {
+    for (const item of grupo.itens) {
+      if (!(item.bytes > 0) || item.arquivos.length === 0 ||
+          item.arquivos.some((a) => !CAMINHO_AUDIO_VALIDO.test(a))) {
+        throw new Error('A lista de áudios veio em formato inesperado.');
+      }
+    }
+  }
+  return grupos;
+}
+
+/** Ids dos itens de áudio já baixados neste aparelho. */
+export async function itensAudioBaixados(): Promise<Set<string>> {
+  const baixados = new Set<string>();
+  if (typeof caches === 'undefined') return baixados;
+  try {
+    const cache = await caches.open(CACHE_DOWNLOADS_AUDIO);
+    for (const pedido of await cache.keys()) {
+      const caminho = new URL(pedido.url).pathname;
+      const m = caminho.match(/^\/offline-audio\/meta\/([a-z0-9-]+)\.json$/);
+      if (m) baixados.add(m[1]);
+    }
+  } catch { /* estado honesto: nada baixado */ }
+  return baixados;
+}
+
+export async function baixarItemAudio(
+  item: ItemAudioOffline,
+  aoProgredir: (feito: number, total: number) => void,
+): Promise<void> {
+  if (typeof caches === 'undefined') {
+    throw new Error('Este navegador não guarda downloads. Abra o Dalet instalado ou no Chrome.');
+  }
+  await pedirPersistencia();
+  const cache = await caches.open(CACHE_DOWNLOADS_AUDIO);
+  const tinhaItem = (await cache.match(`/offline-audio/meta/${item.id}.json`)) != null;
+  try {
+    let feito = 0;
+    for (const arquivo of item.arquivos) {
+      const resposta = await fetch(
+        `/api/audio?f=${encodeURIComponent(arquivo)}&baixar=1`,
+        { credentials: 'same-origin' },
+      ).catch(() => null);
+      const tipo = resposta?.headers.get('content-type') ?? '';
+      if (!resposta?.ok || (!tipo.startsWith('audio/') && tipo !== 'application/octet-stream')) {
+        throw new Error(
+          'O download parou no meio e nada foi guardado como baixado. Confira a internet — e o limite diário do servidor de áudios — e tente de novo.',
+        );
+      }
+      await cache.put(`/offline-audio/${arquivo}`, resposta);
+      feito += 1;
+      aoProgredir(feito, item.arquivos.length);
+    }
+    // Meta por último: é a marca de item completo.
+    await cache.put(`/offline-audio/meta/${item.id}.json`, new Response(
+      JSON.stringify({ baixadoEm: new Date().toISOString(), bytes: item.bytes, arquivos: item.arquivos.length }),
+      { headers: { 'Content-Type': 'application/json' } },
+    ));
+  } catch (erro) {
+    // Incompleto sem meta não é servido; sem item anterior, limpa
+    // os arquivos pela metade para não ocupar o aparelho.
+    if (!tinhaItem) {
+      for (const arquivo of item.arquivos) {
+        await cache.delete(`/offline-audio/${arquivo}`).catch(() => false);
+      }
+    }
+    throw erro;
+  }
+}
+
+/** Apaga só os arquivos do item: anotações e escolhas intactas. */
+export async function apagarItemAudio(item: ItemAudioOffline): Promise<void> {
+  if (typeof caches === 'undefined') return;
+  const cache = await caches.open(CACHE_DOWNLOADS_AUDIO);
+  await cache.delete(`/offline-audio/meta/${item.id}.json`);
+  for (const arquivo of item.arquivos) {
+    await cache.delete(`/offline-audio/${arquivo}`);
+  }
+}

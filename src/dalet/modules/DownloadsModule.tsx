@@ -12,6 +12,9 @@ import {
   IMAGENS_BAIXAR_MB, IMAGENS_GUARDAR_MB,
   LIVROS_BAIXAR_MB, LIVROS_GUARDAR_MB,
   type EstadoBase, type EstadoPacote,
+  apagarItemAudio, baixarItemAudio, catalogoAudioOffline,
+  itensAudioBaixados,
+  type GrupoAudioOffline, type ItemAudioOffline,
 } from '../downloads/downloadsOffline';
 
 /**
@@ -129,6 +132,119 @@ function CardPacote(props: CardPacoteProps) {
   );
 }
 
+function formatarMb(bytes: number): string {
+  const mb = bytes / 1_000_000;
+  return `${mb >= 10 ? mb.toFixed(0) : mb.toFixed(1).replace('.', ',')} MB`;
+}
+
+/**
+ * Áudio um a um (Fase 4): episódio, pregação, faixa, aula e livro
+ * em hebraico com tamanho antes de baixar e apagar por item.
+ * Só Modo Estudo, na mesma tela Downloads, sem menu novo.
+ */
+function SecaoAudio() {
+  const [grupos, setGrupos] = useState<GrupoAudioOffline[] | null>(null);
+  const [baixados, setBaixados] = useState<Set<string>>(new Set());
+  const [ocupado, setOcupado] = useState<string | null>(null);
+  const [progresso, setProgresso] = useState<number | null>(null);
+  const [mensagem, setMensagem] = useState('');
+
+  const recarregar = useCallback(async () => {
+    setBaixados(await itensAudioBaixados());
+  }, []);
+  useEffect(() => {
+    let vivo = true;
+    catalogoAudioOffline()
+      .then((g) => { if (vivo) setGrupos(g); })
+      .catch((erro) => {
+        if (vivo) setMensagem(erro instanceof Error ? erro.message : 'Não foi possível carregar a lista de áudios.');
+      });
+    void recarregar();
+    return () => { vivo = false; };
+  }, [recarregar]);
+
+  async function baixar(item: ItemAudioOffline) {
+    setOcupado(item.id); setMensagem(''); setProgresso(0);
+    try {
+      await baixarItemAudio(item, (feito, total) =>
+        setProgresso(Math.min(100, Math.round((feito / total) * 100))));
+      await recarregar();
+      setMensagem(`“${item.titulo}” baixado. Toca sem internet, neste aparelho.`);
+    } catch (erro) {
+      setMensagem(erro instanceof Error ? erro.message : 'Não foi possível baixar agora.');
+    } finally { setOcupado(null); setProgresso(null); }
+  }
+
+  async function apagar(item: ItemAudioOffline) {
+    setOcupado(item.id); setMensagem('');
+    try {
+      await apagarItemAudio(item);
+      await recarregar();
+      setMensagem(`“${item.titulo}” apagado deste aparelho. Suas anotações e escolhas continuam como estavam.`);
+    } finally { setOcupado(null); }
+  }
+
+  return (
+    <div id="downloads-audio" className="rounded-2xl border border-black/10 bg-white/70 p-5 shadow-sm">
+      <h2 className="text-xl font-semibold">Áudio — um a um</h2>
+      <p className="mt-2 leading-relaxed">
+        Podcast, pregação, faixas da Rádio, aulas dos cursos e o áudio
+        em hebraico por livro: baixe só o que quiser ouvir sem
+        internet, com o tamanho mostrado antes. Apagar um item apaga
+        só ele.
+      </p>
+      <p className="mt-2 text-sm opacity-80">
+        Baixar muitos áudios no mesmo dia consome o limite diário do
+        servidor de áudios: baixe aos poucos, começando pelo que você
+        mais ouve. O hebraico é livro a livro por isso.
+      </p>
+      {mensagem ? <p className="mt-3" role="status">{mensagem}</p> : null}
+      {grupos == null && !mensagem ? (
+        <p className="mt-3 text-sm opacity-80">Carregando a lista de áudios…</p>
+      ) : null}
+      {grupos?.map((grupo) => (
+        <details key={grupo.id} className="mt-4 border-t border-black/10 pt-3">
+          <summary className="min-h-11 cursor-pointer font-semibold">
+            {grupo.titulo} · {grupo.itens.length} itens · cerca de {formatarMb(grupo.totalBytes)} no total
+          </summary>
+          <p className="mt-1 text-sm opacity-80">{grupo.descricao}</p>
+          <ul className="mt-2 divide-y divide-black/10">
+            {grupo.itens.map((item) => {
+              const baixado = baixados.has(item.id);
+              const esteOcupado = ocupado === item.id;
+              return (
+                <li key={item.id} className="flex flex-wrap items-center gap-3 py-2.5">
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-medium">{item.titulo}</span>
+                    <span className="block text-sm opacity-80">
+                      {item.detalhe} · cerca de {formatarMb(item.bytes)}
+                      {baixado ? ' · Baixado' : ''}
+                      {esteOcupado && progresso != null ? ` · Baixando… ${progresso}%` : ''}
+                    </span>
+                  </span>
+                  {baixado ? (
+                    <button type="button" onClick={() => void apagar(item)}
+                      disabled={ocupado != null}
+                      className="min-h-11 shrink-0 rounded-full border border-red-900 px-4 py-2 font-medium text-red-900 disabled:opacity-50">
+                      Apagar
+                    </button>
+                  ) : (
+                    <button type="button" onClick={() => void baixar(item)}
+                      disabled={ocupado != null}
+                      className="min-h-11 shrink-0 rounded-full bg-emerald-900 px-4 py-2 font-medium text-white disabled:opacity-50">
+                      Baixar
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      ))}
+    </div>
+  );
+}
+
 export default function DownloadsModule() {
   const { modo } = useModoApp();
   const visiveis = cardsDownloadsVisiveis(modo);
@@ -157,6 +273,8 @@ export default function DownloadsModule() {
       ? [{ id: 'downloads-imagens', rotulo: 'Imagens' }] : []),
     ...(visiveis.includes('livros')
       ? [{ id: 'downloads-livros', rotulo: 'Livros e cursos' }] : []),
+    ...(visiveis.includes('audio')
+      ? [{ id: 'downloads-audio', rotulo: 'Áudio' }] : []),
   ];
 
   return (
@@ -281,9 +399,11 @@ export default function DownloadsModule() {
             recarregar={recarregar}
           />
         ) : null}
+        {visiveis.includes('audio') ? <SecaoAudio /> : null}
         <p className="text-sm opacity-80">
-          Sem internet continuam precisando de conexão: a IA, a
-          sincronização da conta e os áudios.
+          Sem internet continuam precisando de conexão: a IA e a
+          sincronização da conta. Áudio não baixado também precisa
+          de internet para tocar.
         </p>
       </section>
     </div>

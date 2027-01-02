@@ -438,6 +438,46 @@ async function dadosComReserva(evento, url) {
   return resposta ?? guardado ?? new Response('', { status: 504 });
 }
 
+// Áudio baixado um a um (Downloads, Fase 4): /api/audio?f=<caminho>
+// responde da cópia do cache dalet-downloads-audio-v1 quando o item
+// foi baixado (meta do item presente é conferida por quem baixa;
+// aqui só arquivo guardado responde), com Range fatiado para o
+// player tocar, adiantar e retomar sem internet. Sem cópia, segue
+// o caminho de sempre (rede/reserva do pendrive). baixar=1 é o
+// download de verdade: sempre rede, nunca a cópia.
+const CAMINHO_AUDIO_BAIXADO =
+  /^(?:(?:radio|podcast|pregacao|musicas|hebraico|historia)\/[a-z0-9][a-z0-9-]*|cursos\/professor\/[a-z0-9][a-z0-9-]*)\.(?:mp3|opus|ogg|m4a)$/;
+
+async function audioBaixado(evento, url) {
+  const f = url.searchParams.get('f') ?? '';
+  if (!CAMINHO_AUDIO_BAIXADO.test(f)) return null;
+  const cache = await caches.open('dalet-downloads-audio-v1');
+  const guardado = await cache.match(`/offline-audio/${f}`);
+  if (!guardado) return null;
+  const pedaco = evento.request.headers.get('range');
+  if (!pedaco) return guardado;
+  const bytes = await guardado.arrayBuffer();
+  const m = pedaco.match(/^bytes=(\d*)-(\d*)$/);
+  if (!m) return guardado;
+  let inicio = m[1] === '' ? Math.max(0, bytes.byteLength - Number(m[2] || 0)) : Number(m[1]);
+  let fim = m[1] === '' || m[2] === '' ? bytes.byteLength - 1 : Math.min(Number(m[2]), bytes.byteLength - 1);
+  if (inicio > fim || inicio >= bytes.byteLength) {
+    return new Response('', {
+      status: 416,
+      headers: { 'Content-Range': `bytes */${bytes.byteLength}` },
+    });
+  }
+  return new Response(bytes.slice(inicio, fim + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': guardado.headers.get('content-type') || 'audio/mpeg',
+      'Content-Range': `bytes ${inicio}-${fim}/${bytes.byteLength}`,
+      'Content-Length': String(fim - inicio + 1),
+      'Accept-Ranges': 'bytes',
+    },
+  });
+}
+
 self.addEventListener('fetch', (evento) => {
   const pedido = evento.request;
   if (pedido.method !== 'GET') return;
@@ -493,6 +533,22 @@ self.addEventListener('fetch', (evento) => {
       caches.open('dalet-downloads-livros-v1')
         .then((cache) => cache.match(url.pathname))
         .then((guardado) => guardado ?? new Response('', { status: 404 })),
+    );
+    return;
+  }
+
+  // Áudio baixado (Fase 4): cópia do item responde antes da rede,
+  // inclusive com Range; baixar=1 vai à rede de verdade.
+  if (mesmoSite && url.pathname === '/api/audio' &&
+      url.searchParams.get('baixar') !== '1') {
+    evento.respondWith(
+      audioBaixado(evento, url).then((guardado) => {
+        if (guardado) return guardado;
+        if (self.location.origin !== SITE_OFICIAL && ehAudioDaCasa(url)) {
+          return audioComReserva(evento, url);
+        }
+        return fetch(evento.request);
+      }),
     );
     return;
   }
