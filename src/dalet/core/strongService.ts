@@ -35,6 +35,12 @@ import {
   type DataPortal,
   type DataResult,
 } from './dataPortal';
+import {
+  buscarStrongLocal,
+  carregarStrongLocal,
+  linhasStrongLocal,
+  type LinhaStrongLocal,
+} from './downloadsOfflineLeitura';
 
 export type StrongLexiconArea = 'hebraico' | 'grego';
 
@@ -248,6 +254,30 @@ export function createStrongService(portal: DataPortal = dataPortal) {
     partOfSpeech?: string | null;
     signal?: AbortSignal;
   }): Promise<DataResult<StrongLexiconSearchRaw<TItem>>> {
+    // Pacote Estudo baixado: a ficha e a busca respondem do
+    // aparelho, sem rede (Fase 2 offline). Sem pacote, segue o
+    // caminho de sempre — e sem rede a falha continua honesta,
+    // nunca vira ausência.
+    const locais = await carregarStrongLocal(args.area);
+    if (locais) {
+      const resultado = buscarStrongLocal(locais, {
+        area: args.area,
+        term: args.term,
+        mode: args.mode,
+        limit: args.limit,
+        offset: args.offset,
+        partOfSpeech: args.partOfSpeech ?? null,
+      });
+      return {
+        status: 'ok',
+        httpStatus: 200,
+        headers: new Headers(),
+        data: {
+          items: resultado.items as unknown as TItem[],
+          totalCount: resultado.totalCount,
+        },
+      };
+    }
     const rpc =
       args.area === 'hebraico'
         ? 'dalet_hebrew_lexicon_search'
@@ -446,10 +476,35 @@ export function createStrongService(portal: DataPortal = dataPortal) {
    * interlinear). A consulta mora aqui; o formato da linha é de quem
    * pede. Resultado tipado do portal, sem apagar falha.
    */
-  function fetchRows<TRow>(
+  /** Todas as linhas do pacote Estudo, ou null sem pacote completo. */
+  async function linhasLocaisCompletas(): Promise<LinhaStrongLocal[] | null> {
+    const [hebraico, grego] = await Promise.all([
+      carregarStrongLocal('hebraico'),
+      carregarStrongLocal('grego'),
+    ]);
+    if (!hebraico || !grego) return null;
+    return [...hebraico, ...grego];
+  }
+
+  async function fetchRows<TRow>(
     params: Record<string, string>,
     options?: { signal?: AbortSignal },
   ): Promise<DataResult<TRow[]>> {
+    // Com o pacote Estudo baixado, as linhas vêm do aparelho
+    // (mesmo select/filtros que iriam ao Supabase). Filtro que o
+    // leitor local não conhece cai para a rede, sem inventar.
+    const locais = await linhasLocaisCompletas();
+    if (locais) {
+      const linhas = linhasStrongLocal(locais, params);
+      if (linhas) {
+        return {
+          status: 'ok',
+          data: linhas as unknown as TRow[],
+          httpStatus: 200,
+          headers: new Headers(),
+        };
+      }
+    }
     return portal.table<TRow[]>('strong_entries', params, options);
   }
 
@@ -458,6 +513,11 @@ export function createStrongService(portal: DataPortal = dataPortal) {
     params: Record<string, string>,
     options?: { cacheKey?: string; cacheTtlMs?: number },
   ): Promise<TRow[]> {
+    const locais = await linhasLocaisCompletas();
+    if (locais) {
+      const linhas = linhasStrongLocal(locais, params);
+      if (linhas) return linhas as unknown as TRow[];
+    }
     const { data } = await portal.tableOrThrow<unknown>(
       'strong_entries',
       params,

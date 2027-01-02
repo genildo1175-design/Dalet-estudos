@@ -8,7 +8,14 @@
  * do trabalhador de cache) para abrir sem internet depois.
  * Falha sem cópia é honesta: lança erro para a tela declarar,
  * nunca inventa conteúdo nem devolve lista vazia fingindo sucesso.
+ *
+ * Fase 2 offline (1 jan 2027): antes da rede, procura também nos
+ * pacotes baixados Estudo/Busca (core/downloadsOfflineLeitura) —
+ * interlinear, originais, nomes e ocorrências baixados abrem sem
+ * internet pelo mesmo caminho. Só pacote completo (meta presente)
+ * é servido daqui.
  */
+import { lerDadosDeDownloads } from './downloadsOfflineLeitura';
 
 interface EnvelopeDados<T> {
   versao: number;
@@ -29,12 +36,17 @@ function urlDados(arquivo: string): string {
 
 async function lerCache(url: string): Promise<Response | null> {
   try {
-    if (typeof caches === 'undefined') return null;
-    const cache = await caches.open(CACHE_DADOS);
-    return (await cache.match(url, { ignoreVary: true })) ?? null;
+    if (typeof caches !== 'undefined') {
+      const cache = await caches.open(CACHE_DADOS);
+      const guardado = await cache.match(url, { ignoreVary: true });
+      if (guardado) return guardado;
+    }
   } catch {
-    return null;
+    // Segue para os pacotes baixados abaixo.
   }
+  // Pacotes Estudo/Busca baixados: cópia completa no aparelho,
+  // fora dos tetos da navegação, antes de qualquer rede.
+  return lerDadosDeDownloads(url);
 }
 
 async function guardarCache(url: string, resposta: Response): Promise<void> {

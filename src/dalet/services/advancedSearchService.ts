@@ -5,6 +5,7 @@ import {
   ocorrenciasStrongComTexto,
 } from '../core/buscaInterlinear';
 import { parseBibleReference, splitBookPrefix } from './bibleReference';
+import { lerCapituloBaseBaixado } from '../core/downloadsOfflineLeitura';
 
 // O reconhecimento de referência mora no módulo leve bibleReference
 // (a casca importa de lá sem arrastar esta busca inteira); reexportado
@@ -352,19 +353,35 @@ async function searchByRoot(
   const totalCount = resultado.totalCount;
 
   // Texto ARC dos versículos desta página, numa só consulta.
-  const verseKeys = new Map<string, { book: string; chapter: number; verse: number }>();
+  const verseKeys = new Map<
+    string,
+    { book: string; bookId: string; chapter: number; verse: number }
+  >();
   for (const item of morphItems) {
     if (!item.bookName || item.chapter == null || item.verse == null) continue;
     const key = `${item.bookName}|${item.chapter}|${item.verse}`;
     if (!verseKeys.has(key)) {
       verseKeys.set(key, {
         book: item.bookName,
+        bookId: item.bookId ?? '',
         chapter: item.chapter,
         verse: item.verse,
       });
     }
   }
   const verseTexts = new Map<string, string>();
+  // Base baixada primeiro (Fase 2 offline): com Busca + Base no
+  // aparelho, a raiz abre com texto sem internet. Só o que faltar
+  // na Base vai ao Supabase, na mesma consulta em lote.
+  for (const [key, v] of [...verseKeys]) {
+    if (!v.bookId) continue;
+    const linhas = await lerCapituloBaseBaixado('ARC', v.bookId, v.chapter);
+    const linha = linhas?.find((l) => Number(l.verse) === v.verse);
+    if (linha) {
+      verseTexts.set(key, linha.text);
+      verseKeys.delete(key);
+    }
+  }
   if (verseKeys.size > 0) {
     const orValue = [...verseKeys.values()]
       .map(

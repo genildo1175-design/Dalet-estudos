@@ -394,8 +394,16 @@ async function audioComReserva(evento, url) {
 // novo. Fora do site oficial (pendrive antigo sem a pasta), a
 // reserva busca o mesmo arquivo no oficial e guarda a cópia.
 async function dadosComReserva(evento, url) {
+  // caches.match procura em TODOS os caches: a cópia do pacote
+  // baixado (Estudo/Busca, dalet-downloads-*) responde aqui também.
   const guardado = await caches.match(evento.request, { ignoreVary: true });
-  if (guardado) return guardado;
+  // Download de pacote (Downloads Fase 2): quem guarda é o cache
+  // próprio do pacote, fora dos tetos — não duplicar a cópia no
+  // cache de navegação durante o download. E baixar de novo vai à
+  // rede de verdade, não devolve a cópia que já está no pacote.
+  const ehDownloadPacote =
+    evento.request.headers.get('x-dalet-download-pacote') === '1';
+  if (guardado && !ehDownloadPacote) return guardado;
   let resposta = null;
   try {
     resposta = await fetch(evento.request);
@@ -403,7 +411,9 @@ async function dadosComReserva(evento, url) {
     resposta = null;
   }
   if (resposta?.ok) {
-    evento.waitUntil(guardar(CACHE_DADOS, evento.request, resposta, TETO_DADOS));
+    if (!ehDownloadPacote) {
+      evento.waitUntil(guardar(CACHE_DADOS, evento.request, resposta, TETO_DADOS));
+    }
     return resposta;
   }
   if (
@@ -415,7 +425,9 @@ async function dadosComReserva(evento, url) {
         credentials: 'omit',
       });
       if (oficial.ok || oficial.type === 'opaque') {
-        evento.waitUntil(guardar(CACHE_DADOS, evento.request, oficial, TETO_DADOS));
+        if (!ehDownloadPacote) {
+          evento.waitUntil(guardar(CACHE_DADOS, evento.request, oficial, TETO_DADOS));
+        }
         return oficial;
       }
       return oficial;
@@ -423,7 +435,7 @@ async function dadosComReserva(evento, url) {
       return resposta ?? new Response('', { status: 504 });
     }
   }
-  return resposta ?? new Response('', { status: 504 });
+  return resposta ?? guardado ?? new Response('', { status: 504 });
 }
 
 self.addEventListener('fetch', (evento) => {
@@ -439,6 +451,26 @@ self.addEventListener('fetch', (evento) => {
   if (mesmoSite && url.pathname.startsWith('/offline-base/')) {
     evento.respondWith(
       caches.open('dalet-downloads-base-v1')
+        .then((cache) => cache.match(url.pathname))
+        .then((guardado) => guardado ?? new Response('', { status: 404 })),
+    );
+    return;
+  }
+
+  // Pacotes Estudo e Busca baixados (Downloads, Fase 2): mesma
+  // regra da Base — só a cópia guardada responde, sem download
+  // 404 honesto, fora dos tetos e da faxina.
+  if (mesmoSite && url.pathname.startsWith('/offline-estudo/')) {
+    evento.respondWith(
+      caches.open('dalet-downloads-estudo-v1')
+        .then((cache) => cache.match(url.pathname))
+        .then((guardado) => guardado ?? new Response('', { status: 404 })),
+    );
+    return;
+  }
+  if (mesmoSite && url.pathname.startsWith('/offline-busca/')) {
+    evento.respondWith(
+      caches.open('dalet-downloads-busca-v1')
         .then((cache) => cache.match(url.pathname))
         .then((guardado) => guardado ?? new Response('', { status: 404 })),
     );
@@ -493,7 +525,9 @@ self.addEventListener('fetch', (evento) => {
   if (!mesmoSite) return;
 
   // Dados grandes versionados: cópia no aparelho, reserva oficial.
-  if (/^\/dados\/[^/]+-v\d+\.json$/.test(url.pathname)) {
+  // Inclui subpasta (/dados/interlinear/<livro>-v1.json etc.):
+  // sem isso o interlinear baixado não era servido da cópia.
+  if (/^\/dados\/(?:[^/]+\/)*[^/]+-v\d+\.json$/.test(url.pathname)) {
     evento.respondWith(dadosComReserva(evento, url));
     return;
   }

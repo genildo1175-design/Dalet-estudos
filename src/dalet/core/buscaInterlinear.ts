@@ -4,6 +4,11 @@ import {
   ocorrenciasInterlinear,
   type OcorrenciaInterlinear,
 } from './interlinearArquivos';
+import {
+  buscarNosIndicesLocal,
+  carregarIndicesBuscaLocal,
+  lerCapituloBaseBaixado,
+} from './downloadsOfflineLeitura';
 
 /**
  * Buscas do interlinear sem a tabela do Supabase (1 jan 2027).
@@ -67,7 +72,10 @@ async function textosArc(
   signal?: AbortSignal,
 ): Promise<Map<string, string>> {
   const textos = new Map<string, string>();
-  const chaves = new Map<string, { book: string; chapter: number; verse: number }>();
+  const chaves = new Map<
+    string,
+    { book: string; bookId: string; chapter: number; verse: number }
+  >();
   for (const ocorrencia of ocorrencias) {
     const livro = LIVRO_POR_ID.get(ocorrencia.book_id);
     if (!livro) continue;
@@ -78,8 +86,30 @@ async function textosArc(
       if (verse < 1) continue;
       const chave = `${livro.name}|${ocorrencia.chapter}|${verse}`;
       if (!chaves.has(chave)) {
-        chaves.set(chave, { book: livro.name, chapter: ocorrencia.chapter, verse });
+        chaves.set(chave, {
+          book: livro.name, bookId: livro.id,
+          chapter: ocorrencia.chapter, verse,
+        });
       }
+    }
+  }
+  if (chaves.size === 0) return textos;
+  // Base baixada primeiro (Fase 2 offline): o texto ARC já está no
+  // aparelho e a ocorrência abre sem internet. Só o que faltar na
+  // Base vai ao Supabase, na mesma consulta em lote de sempre.
+  const capitulosBase = new Map<string, Promise<Array<{ verse: number; text: string }> | null>>();
+  for (const [chave, v] of [...chaves]) {
+    const chaveCapitulo = `${v.bookId}|${v.chapter}`;
+    let promessa = capitulosBase.get(chaveCapitulo);
+    if (!promessa) {
+      promessa = lerCapituloBaseBaixado('ARC', v.bookId, v.chapter);
+      capitulosBase.set(chaveCapitulo, promessa);
+    }
+    const linhas = await promessa;
+    const linha = linhas?.find((l) => Number(l.verse) === v.verse);
+    if (linha) {
+      textos.set(chave, linha.text);
+      chaves.delete(chave);
     }
   }
   if (chaves.size === 0) return textos;
@@ -220,6 +250,30 @@ export async function buscarMorfologiaNoServidor(opcoes: {
   offset: number;
   signal?: AbortSignal;
 }): Promise<{ items: ItemMorfologiaServidor[]; totalCount: number }> {
+  // Pacote Busca baixado: raiz/morfologia busca no aparelho, nos
+  // índices busca-at/nt, com a mesma semântica da função do
+  // servidor (Fase 2 offline). Sem pacote, servidor como hoje.
+  const indices = await carregarIndicesBuscaLocal();
+  if (indices) {
+    const resultado = buscarNosIndicesLocal(
+      indices,
+      {
+        termo: opcoes.term,
+        idioma: opcoes.language === 'ALL' ? null : opcoes.language,
+        classe:
+          opcoes.posFilter && opcoes.posFilter !== 'ALL'
+            ? opcoes.posFilter
+            : null,
+        limite: opcoes.limit,
+        deslocamento: opcoes.offset,
+      },
+      BIBLICAL_BOOKS,
+    );
+    return {
+      items: resultado.items as unknown as ItemMorfologiaServidor[],
+      totalCount: resultado.totalCount,
+    };
+  }
   const params = new URLSearchParams({
     termo: opcoes.term,
     limite: String(Math.min(Math.max(1, opcoes.limit), 100)),
