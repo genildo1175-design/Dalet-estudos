@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import type { DaletDestino } from '../core/destinos';
 import type {
   DaletModuleDefinition,
@@ -15,6 +15,12 @@ import { DaletIcon } from '../ui/DaletIcons';
 import { LoadingState } from '../ui/LoadingState';
 import { BotaoRetornoRevista, SetasPadraoDalet } from './NavegacaoEditorialRevista';
 import { useTelaLimpaLeitor } from '../services/telaLimpaLeitor';
+import { conferirDono } from '../adm/donoGate';
+import {
+  moduloBloqueado,
+  moduloProtegido,
+  useModulosGate,
+} from '../adm/modulosGate';
 
 interface CentralWorkspaceProps {
   activeModule: DaletModuleDefinition;
@@ -65,6 +71,45 @@ export function CentralWorkspace({
   const telaLimpaLeitor = useTelaLimpaLeitor();
   const convidarEstudo =
     decisaoDestinoNoModo(activeModule, modo) === 'convidar-estudo';
+  // Módulo desligado no ADM não monta para quem não é dono.
+  // Só confere o dono quando o módulo ativo está na lista de
+  // desligados; enquanto confere, o módulo não monta. Dono
+  // confirmado abre normalmente; protegido nunca corta.
+  const { desligados } = useModulosGate();
+  const candidatoBloqueio =
+    !moduloProtegido(activeModule.id) &&
+    desligados.includes(activeModule.id);
+  const [donoDoModuloDesligado, setDonoDoModuloDesligado] = useState<{
+    moduloId: string;
+    ehDono: boolean;
+  } | null>(null);
+  useEffect(() => {
+    if (!candidatoBloqueio) return;
+    let vivo = true;
+    const moduloId = activeModule.id;
+    void conferirDono().then((estadoDono) => {
+      if (vivo) {
+        setDonoDoModuloDesligado({
+          moduloId,
+          ehDono: estadoDono === 'dono',
+        });
+      }
+    });
+    return () => {
+      vivo = false;
+    };
+  }, [candidatoBloqueio, activeModule.id]);
+  const conferindoDono =
+    candidatoBloqueio &&
+    donoDoModuloDesligado?.moduloId !== activeModule.id;
+  const bloqueadoDesligado =
+    candidatoBloqueio &&
+    !conferindoDono &&
+    moduloBloqueado(
+      activeModule.id,
+      desligados,
+      donoDoModuloDesligado?.ehDono ?? false,
+    );
 
   return (
     <main
@@ -91,7 +136,33 @@ export function CentralWorkspace({
                 'dalet-pagina-padrao max-w-none px-0 pt-0 pb-24 sm:px-6 sm:pt-2 sm:pb-24 lg:px-10 lg:pb-9 lg:pt-3'
         }`}
       >
-        {convidarEstudo ? (
+        {conferindoDono ? (
+          <p
+            role="status"
+            className="mx-auto mt-10 max-w-xl rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 text-center text-[15px] text-[var(--dalet-ink-muted)] shadow-sm"
+          >
+            Carregando…
+          </p>
+        ) : bloqueadoDesligado ? (
+          <section
+            aria-labelledby="modulo-desligado-heading"
+            className="mx-auto mt-10 max-w-xl rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 sm:p-8 text-center shadow-sm"
+          >
+            <h2
+              id="modulo-desligado-heading"
+              className="text-2xl font-semibold text-[var(--dalet-ink)]"
+            >
+              Este módulo está desligado no momento.
+            </h2>
+            <button
+              type="button"
+              onClick={onVoltarInicio}
+              className="mt-6 min-h-[48px] rounded-full bg-[var(--dalet-olive-900)] px-6 text-sm font-semibold text-[var(--dalet-ivory)] cursor-pointer transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              Voltar à página inicial
+            </button>
+          </section>
+        ) : convidarEstudo ? (
           <section
             aria-labelledby="convite-estudo-heading"
             className="mx-auto mt-10 max-w-xl rounded-3xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-6 sm:p-8 text-center shadow-sm"

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ehDonoDoDalet } from '../adm/donoGate';
+import { itemMenuVisivel, useModulosGate } from '../adm/modulosGate';
 import {
   DALET_NAVIGATION_CATEGORIES,
   type DaletNavCategory,
@@ -94,19 +95,31 @@ export function DaletNavigationMenu({
       vivo = false;
     };
   }, [mobileOpen]);
+  // Módulo desligado no ADM some do menu para quem não é dono;
+  // dono confirmado continua vendo tudo. Falha ao ler a lista
+  // pública não esconde nada (lista vazia no portão).
+  const { desligados } = useModulosGate();
   const categorias = categoriasMenuDoModo(
     DALET_NAVIGATION_CATEGORIES,
     DALET_MODULES,
     modo,
-  ).filter(
-    (categoria) =>
-      ehDono ||
-      !categoria.items.some(
-        (item) =>
-          DALET_MODULES.find((modulo) => modulo.id === item.targetModuleId)
-            ?.somenteDono,
+  )
+    .filter(
+      (categoria) =>
+        ehDono ||
+        !categoria.items.some(
+          (item) =>
+            DALET_MODULES.find((modulo) => modulo.id === item.targetModuleId)
+              ?.somenteDono,
+        ),
+    )
+    .map((categoria) => ({
+      ...categoria,
+      items: categoria.items.filter((item) =>
+        itemMenuVisivel(item.targetModuleId, desligados, ehDono),
       ),
-  );
+    }))
+    .filter((categoria) => categoria.items.length > 0);
   // Regra de Genildo (25 dez 2026 às 00:13): ao abrir/reiniciar,
   // só os menus principais aparecem; nenhum submenu nasce aberto.
   // Abrir é só pelo clique e vale na sessão — não persiste, para a
@@ -388,7 +401,8 @@ export function DaletNavigationMenu({
 
       {/* Rodapé discreto para utilitários; "Todas as ferramentas" é
           módulo só-estudo e some no simples junto do avançado. */}
-      {modo === 'estudo' && (
+      {modo === 'estudo' &&
+        itemMenuVisivel('biblioteca-modulos', desligados, ehDono) && (
       <div className="pt-3 space-y-1">
         {!isCompact && (
           <p className="px-2.5 pb-1 text-[11px] font-medium tracking-[0.05em] text-white/60">

@@ -27,6 +27,12 @@ import { WorkspaceHeader } from './WorkspaceHeader';
 import { useRadioLigada } from '../player/useRadioLigada';
 import { useReaderMusic } from '../services/readerMusicService';
 import { useTelaLimpaLeitor } from '../services/telaLimpaLeitor';
+import {
+  CHAVE_DISPENSA_AVISO,
+  avisoDispensado,
+  identidadeAviso,
+  useModulosGate,
+} from '../adm/modulosGate';
 
 // Peças fechadas da casca sob demanda (corte lote 3, 29 dez 2026):
 // painel contextual, música da leitura e miniplayer só baixam
@@ -591,6 +597,32 @@ export function DaletShell() {
   const telaLimpaLeitor = useTelaLimpaLeitor();
   const leitorTelaLimpa =
     telaLimpaLeitor && activeModuleId === 'leitura-biblica';
+  // Aviso ativo do ADM: faixa curta acima da área central,
+  // dispensável só nesta sessão. Sem aviso, nenhuma faixa
+  // ocupa espaço nem empurra o texto.
+  const { aviso: avisoAdm } = useModulosGate();
+  const [avisoDispensadoTexto, setAvisoDispensadoTexto] = useState<
+    string | null
+  >(() => {
+    try {
+      return sessionStorage.getItem(CHAVE_DISPENSA_AVISO);
+    } catch {
+      return null;
+    }
+  });
+  const mostrarAvisoAdm =
+    avisoAdm !== null &&
+    !avisoDispensado(avisoAdm.texto, avisoDispensadoTexto);
+  const dispensarAvisoAdm = () => {
+    if (!avisoAdm) return;
+    const identidade = identidadeAviso(avisoAdm.texto);
+    setAvisoDispensadoTexto(identidade);
+    try {
+      sessionStorage.setItem(CHAVE_DISPENSA_AVISO, identidade);
+    } catch {
+      // Dispensar vale nesta tela mesmo sem guardar.
+    }
+  };
 
   return (
     <div className="dalet-linen-texture flex h-full min-h-0 w-full overflow-hidden bg-[var(--dalet-ivory)] text-[var(--dalet-ink)]">
@@ -617,6 +649,23 @@ export function DaletShell() {
             onGoBack={handleGoBack}
             onToggleSidebar={() => setSidebarCollapsed((prev) => !prev)}
           />
+        )}
+
+        {mostrarAvisoAdm && avisoAdm && (
+          <div
+            role="status"
+            className="flex shrink-0 items-center gap-2 border-b border-[var(--dalet-border)] bg-[var(--dalet-surface)] py-1 pl-4 pr-1 text-sm text-[var(--dalet-ink)] sm:pl-6"
+          >
+            <p className="min-w-0 flex-1 break-words py-1.5">{avisoAdm.texto}</p>
+            <button
+              type="button"
+              onClick={dispensarAvisoAdm}
+              aria-label="Fechar aviso"
+              className="inline-flex min-h-[48px] min-w-[48px] shrink-0 cursor-pointer items-center justify-center rounded-full text-lg leading-none text-[var(--dalet-ink-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--dalet-gold-600)]"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
         )}
 
         <div className="flex flex-1 min-h-0 overflow-hidden">
