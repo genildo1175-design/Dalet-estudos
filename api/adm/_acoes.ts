@@ -5,7 +5,9 @@
 // Toda chamada confere sessão + dono no servidor (401 sem sessão,
 // 403 não-dono) antes de qualquer escrita. Cada ação feita fica
 // registrada em dalet_adm_acoes. Erros curtos em português, sem
-// vazar chave nem link de convite (o link vai só por e-mail).
+// vazar chave nem link de convite (o link vai só por e-mail; a
+// única exceção é o QR de convite, que volta só para a tela do
+// dono que pediu, para a pessoa apontar a câmera na frente dele).
 // Se o SQL 013 ainda não rodou, responde 503 orientando rodar o
 // SQL antes — nada é gravado pela metade.
 // Nenhum conteúdo privado é tocado aqui.
@@ -20,6 +22,11 @@ import {
   type PedidoAdm,
   type RespostaAdm,
 } from './_dono.ts';
+import {
+  criarCodigoQr,
+  expiracaoConviteQr,
+  revogarQrConvite,
+} from '../_lib/loginQr.ts';
 
 const URL_APP = 'https://dalet-estudos.vercel.app/';
 const ERRO_013 =
@@ -115,7 +122,8 @@ export function estudoAteAoLigar(
 // ---------- Leitura do pedido (validação antes de tocar no banco) ----------
 
 type PedidoValido =
-  | { acao: 'convidar'; nome: string | null; email: string; dias: number; comEstudo: boolean }
+  | { acao: 'convidar' | 'convite-qr'; nome: string | null; email: string; dias: number; comEstudo: boolean }
+  | { acao: 'convite-qr-existente' | 'convite-qr-cancelar'; email: string }
   | { acao: 'reenviar' | 'renovar' | 'remover'; email: string }
   | { acao: 'estudo'; email: string; ligado: boolean }
   | { acao: 'modulo'; moduloId: string; ligado: boolean }
@@ -128,7 +136,8 @@ export function analisarPedido(corpo: Record<string, unknown>): Analise {
   const acao = corpo.acao;
   const email = normalizarEmail(corpo.email);
   switch (acao) {
-    case 'convidar': {
+    case 'convidar':
+    case 'convite-qr': {
       if (!emailValido(email)) return { ok: false, erro: 'E-mail inválido. Confira e tente de novo.' };
       if (!diasConviteValido(corpo.dias))
         return { ok: false, erro: 'Prazo inválido. Use 30, 90, 180 ou 365 dias.' };
@@ -142,6 +151,11 @@ export function analisarPedido(corpo: Record<string, unknown>): Analise {
         ok: true,
         pedido: { acao, nome: nome || null, email, dias: corpo.dias as number, comEstudo: corpo.comEstudo },
       };
+    }
+    case 'convite-qr-existente':
+    case 'convite-qr-cancelar': {
+      if (!emailValido(email)) return { ok: false, erro: 'E-mail inválido. Confira e tente de novo.' };
+      return { ok: true, pedido: { acao, email } };
     }
     case 'reenviar':
     case 'renovar': {
@@ -342,8 +356,9 @@ async function enviarEmailAcesso(
 
 async function acaoConvidar(
   ctx: ContextoDono,
-  pedido: Extract<PedidoValido, { acao: 'convidar' }>,
+  pedido: Extract<PedidoValido, { acao: 'convidar' | 'convite-qr' }>,
 ): Promise<Saida> {
+  const porQr = pedido.acao === 'convite-qr';
   const leitura = await lerAcesso(ctx, pedido.email);
   if (!('linha' in leitura)) return leitura;
   const existente = leitura.linha;
@@ -376,6 +391,43 @@ async function acaoConvidar(
     if (falta013(r)) return falha(503, ERRO_013);
     return falha(502, 'Não foi possível registrar o acesso agora. Tente de novo.');
   }
+  if (porQr) {
+    // Mesmo convite, outra entrega: sem e-mail, sem duplicar a
+    // linha de acesso. QR pendente anterior deste e-mail morre.
+    await revogarQrConvite(ctx, pedido.email);
+    const expiraEm = expiracaoConviteQr(validoAte);
+    if (!expiraEm) {
+      return falha(400, 'A validade deste convite já venceu. Renove antes de gerar o QR code.');
+    }
+    const criado = await criarCodigoQr(ctx, {
+      tipo: 'convite',
+      userId: existente?.user_id ?? null,
+      geradoPor: ctx.usuario.id,
+      geradorAparelhoId: null,
+      email: pedido.email,
+      nome: pedido.nome ?? existente?.nome ?? null,
+      expiraEm,
+      authTipo: conviteEstado === 'aceito' ? 'magiclink' : 'invite',
+    });
+    if (!('qr' in criado)) return criado;
+    await registrarAcao(ctx, 'convite por QR', pedido.email);
+    return {
+      codigo: 200,
+      corpo: {
+        ok: true,
+        email: pedido.email,
+        validoAte,
+        estudoAte,
+        estudoLigado: pedido.comEstudo,
+        conviteEstado,
+        qr: criado.qr,
+        mensagem: `QR code do convite pronto para ${pedido.email}. Acesso válido até ${validoAte}.`,
+      },
+    };
+  }
+  // Convite por e-mail novo também aposenta QR pendente antigo:
+  // uma entrega vigente por vez, sem duas chaves circulando.
+  await revogarQrConvite(ctx, pedido.email);
   const envio = await enviarEmailAcesso(ctx, pedido.email, pedido.nome ?? existente?.nome ?? null);
   if (envio.estado === 'convite' && envio.userId) {
     // Liga a linha ao usuário criado; se falhar, a remoção acha
@@ -425,6 +477,57 @@ async function acaoConvidar(
   };
 }
 
+// QR para um convite que já existe: não muda validade, Estudo
+// nem estado — só troca a entrega. O QR vale até 7 dias, nunca
+// além do fim do acesso já registrado.
+async function acaoConviteQrExistente(ctx: ContextoDono, email: string): Promise<Saida> {
+  const leitura = await lerAcesso(ctx, email);
+  if (!('linha' in leitura)) return leitura;
+  const linha = leitura.linha;
+  if (!linha) return falha(404, 'Acesso não encontrado para este e-mail.');
+  if (linha.papel === 'dono') return falha(400, 'Este e-mail é do dono. Não precisa de convite.');
+  if (!linha.ativo) return falha(400, 'Este acesso está desligado. Renove antes de gerar o QR code.');
+  const expiraEm = expiracaoConviteQr(linha.valido_ate);
+  if (!expiraEm) {
+    return falha(400, 'A validade deste convite já venceu. Renove antes de gerar o QR code.');
+  }
+  await revogarQrConvite(ctx, email);
+  const criado = await criarCodigoQr(ctx, {
+    tipo: 'convite',
+    userId: linha.user_id,
+    geradoPor: ctx.usuario.id,
+    geradorAparelhoId: null,
+    email,
+    nome: linha.nome,
+    expiraEm,
+    authTipo: linha.convite_estado === 'aceito' ? 'magiclink' : 'invite',
+  });
+  if (!('qr' in criado)) return criado;
+  await registrarAcao(ctx, 'convite por QR', email);
+  return {
+    codigo: 200,
+    corpo: {
+      ok: true,
+      email,
+      validoAte: linha.valido_ate,
+      estudoAte: linha.estudo_ate,
+      estudoLigado: linha.estudo_ligado,
+      conviteEstado: linha.convite_estado,
+      qr: criado.qr,
+      mensagem: `QR code do convite pronto para ${email}.`,
+    },
+  };
+}
+
+async function acaoConviteQrCancelar(ctx: ContextoDono, email: string): Promise<Saida> {
+  await revogarQrConvite(ctx, email);
+  await registrarAcao(ctx, 'cancelar QR de convite', email);
+  return {
+    codigo: 200,
+    corpo: { ok: true, email, mensagem: 'QR code do convite cancelado. Ele não vale mais.' },
+  };
+}
+
 async function acaoReenviar(ctx: ContextoDono, email: string): Promise<Saida> {
   const leitura = await lerAcesso(ctx, email);
   if (!('linha' in leitura)) return leitura;
@@ -432,7 +535,9 @@ async function acaoReenviar(ctx: ContextoDono, email: string): Promise<Saida> {
   const linha = leitura.linha;
   // Mesmo envio do convite, sem duplicar linha e sem mexer na
   // validade. Quem já aceitou continua 'aceito'; os demais voltam
-  // (ou ficam) 'pendente' até entrarem pelo link.
+  // (ou ficam) 'pendente' até entrarem pelo link. O QR pendente
+  // anterior morre: uma entrega vigente por vez.
+  await revogarQrConvite(ctx, email);
   const envio = await enviarEmailAcesso(ctx, email, linha.nome);
   if (envio.estado === 'limite') {
     return falha(429, 'Limite de e-mails atingido agora. Tente reenviar daqui a pouco.');
@@ -517,6 +622,8 @@ async function acaoRemover(ctx: ContextoDono, email: string): Promise<Saida> {
   if (leitura.linha.papel === 'dono') {
     return falha(400, 'O dono não pode ser removido.');
   }
+  // QR de convite pendente morre junto com a remoção.
+  await revogarQrConvite(ctx, email);
   const achado = await acharUsuarioAuth(ctx, email, leitura.linha.user_id);
   if (!('id' in achado)) return achado;
   let authRemovido = false;
@@ -754,7 +861,14 @@ export async function handlerAcoes(req: PedidoAdm, res: RespostaAdm): Promise<vo
   try {
     switch (pedido.acao) {
       case 'convidar':
+      case 'convite-qr':
         saida = await acaoConvidar(ctx, pedido);
+        break;
+      case 'convite-qr-existente':
+        saida = await acaoConviteQrExistente(ctx, pedido.email);
+        break;
+      case 'convite-qr-cancelar':
+        saida = await acaoConviteQrCancelar(ctx, pedido.email);
         break;
       case 'reenviar':
         saida = await acaoReenviar(ctx, pedido.email);
