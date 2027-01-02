@@ -2,7 +2,8 @@
  * Portão público dos módulos do ADM (preparado 2 jan 2027, etapa
  * de escrita autorizada só para preparar e aprovar).
  *
- * Lê GET /api/adm/publico — { desligados: string[],
+ * Lê GET /api/adm/dashboard?so=publico (função única do ADM)
+ * — { desligados: string[],
  * aviso: { texto } | null } — e entrega para o menu, a área
  * central e a faixa de aviso da casca. Regras firmes:
  * - Falha de leitura nunca esconde nada: lista vazia, sem aviso.
@@ -303,7 +304,7 @@ async function lerPublicoDoServidor(): Promise<PublicoAdm> {
   const controle = new AbortController();
   const prazo = setTimeout(() => controle.abort(), PRAZO_LEITURA_MS);
   try {
-    const resposta = await fetch('/api/adm/publico', {
+    const resposta = await fetch('/api/adm/dashboard?so=publico', {
       signal: controle.signal,
     });
     if (!resposta.ok) throw new Error('leitura recusada');
