@@ -301,7 +301,8 @@ export default function AdmModule() {
   }, [carregar]);
 
   /**
-   * Toda escrita passa por aqui: POST /api/adm/acoes, mensagem
+   * Toda escrita passa por aqui: POST /api/adm/dashboard
+   * (função única do ADM), mensagem
    * do servidor na tela e recarregamento dos dados em seguida.
    */
   const executarAcao = useCallback(
@@ -319,7 +320,7 @@ export default function AdmModule() {
       setAcaoEmAndamento(chave);
       setMensagem(null);
       try {
-        const resposta = await fetch('/api/adm/acoes', {
+        const resposta = await fetch('/api/adm/dashboard', {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${token}`,
