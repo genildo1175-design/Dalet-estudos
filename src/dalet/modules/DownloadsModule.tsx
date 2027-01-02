@@ -3,12 +3,14 @@ import { SumarioRevista } from '../ui/SumarioRevista';
 import { useModoApp } from '../core/modoApp';
 import { cardsDownloadsVisiveis } from '../core/downloadsOfflineLeitura';
 import {
-  apagarBase, apagarBusca, apagarEstudo,
-  baixarBase, baixarBusca, baixarEstudo,
-  estadoBase, estadoBusca, estadoEstudo,
+  apagarBase, apagarBusca, apagarEstudo, apagarImagens, apagarLivros,
+  baixarBase, baixarBusca, baixarEstudo, baixarImagens, baixarLivros,
+  estadoBase, estadoBusca, estadoEstudo, estadoImagens, estadoLivros,
   BASE_BAIXAR_MB, BASE_GUARDAR_MB,
   BUSCA_BAIXAR_MB, BUSCA_GUARDAR_MB,
   ESTUDO_BAIXAR_MB, ESTUDO_GUARDAR_MB,
+  IMAGENS_BAIXAR_MB, IMAGENS_GUARDAR_MB,
+  LIVROS_BAIXAR_MB, LIVROS_GUARDAR_MB,
   type EstadoBase, type EstadoPacote,
 } from '../downloads/downloadsOffline';
 
@@ -133,12 +135,15 @@ export default function DownloadsModule() {
   const [base, setBase] = useState<EstadoBase | null>(null);
   const [estudo, setEstudo] = useState<EstadoPacote | null>(null);
   const [busca, setBusca] = useState<EstadoPacote | null>(null);
+  const [imagens, setImagens] = useState<EstadoPacote | null>(null);
+  const [livros, setLivros] = useState<EstadoPacote | null>(null);
 
   const recarregar = useCallback(async () => {
-    const [novaBase, novoEstudo, novaBusca] = await Promise.all([
-      estadoBase(), estadoEstudo(), estadoBusca(),
+    const [novaBase, novoEstudo, novaBusca, novasImagens, novosLivros] = await Promise.all([
+      estadoBase(), estadoEstudo(), estadoBusca(), estadoImagens(), estadoLivros(),
     ]);
     setBase(novaBase); setEstudo(novoEstudo); setBusca(novaBusca);
+    setImagens(novasImagens); setLivros(novosLivros);
   }, []);
   useEffect(() => { void recarregar(); }, [recarregar]);
 
@@ -148,6 +153,10 @@ export default function DownloadsModule() {
       ? [{ id: 'downloads-estudo', rotulo: 'Estudo' }] : []),
     ...(visiveis.includes('busca')
       ? [{ id: 'downloads-busca', rotulo: 'Busca' }] : []),
+    ...(visiveis.includes('imagens')
+      ? [{ id: 'downloads-imagens', rotulo: 'Imagens' }] : []),
+    ...(visiveis.includes('livros')
+      ? [{ id: 'downloads-livros', rotulo: 'Livros e cursos' }] : []),
   ];
 
   return (
@@ -224,6 +233,51 @@ export default function DownloadsModule() {
             mensagemApagado="Pacote Busca apagado deste aparelho. Suas anotações e escolhas continuam como estavam."
             baixar={baixarBusca}
             apagar={apagarBusca}
+            recarregar={recarregar}
+          />
+        ) : null}
+
+        {visiveis.includes('imagens') ? (
+          <CardPacote
+            id="downloads-imagens"
+            titulo="Imagens das revistas"
+            descricao="As imagens das revistas e dos módulos de estudo, guardadas neste aparelho para abrir as páginas completas sem internet."
+            baixarMb={IMAGENS_BAIXAR_MB}
+            guardarMb={IMAGENS_GUARDAR_MB}
+            baixado={imagens?.baixado ?? false}
+            baixadoEm={imagens?.baixadoEm ?? null}
+            detalheBaixado={imagens?.baixado && imagens.detalhe.arquivos
+              ? `${imagens.detalhe.arquivos} imagens` : null}
+            persistente={imagens?.persistente ?? null}
+            usoMb={imagens?.usoMb ?? null}
+            quotaMb={imagens?.quotaMb ?? null}
+            rotuloBaixar="Baixar as Imagens"
+            mensagemBaixado="Imagens baixadas. As revistas abrem completas sem internet, neste aparelho."
+            mensagemApagado="Pacote Imagens apagado deste aparelho. Suas anotações e escolhas continuam como estavam."
+            baixar={baixarImagens}
+            apagar={apagarImagens}
+            recarregar={recarregar}
+          />
+        ) : null}
+        {visiveis.includes('livros') ? (
+          <CardPacote
+            id="downloads-livros"
+            titulo="Livros e cursos — texto"
+            descricao="O texto dos livros antigos e das aulas dos cursos de hebraico e grego, guardado neste aparelho. O áudio das aulas não entra neste pacote."
+            baixarMb={LIVROS_BAIXAR_MB}
+            guardarMb={LIVROS_GUARDAR_MB}
+            baixado={livros?.baixado ?? false}
+            baixadoEm={livros?.baixadoEm ?? null}
+            detalheBaixado={livros?.baixado && livros.detalhe.arquivos
+              ? `${livros.detalhe.arquivos} arquivos de texto` : null}
+            persistente={livros?.persistente ?? null}
+            usoMb={livros?.usoMb ?? null}
+            quotaMb={livros?.quotaMb ?? null}
+            rotuloBaixar="Baixar Livros e cursos"
+            mensagemBaixado="Livros e cursos baixados em texto. Abrem sem internet, neste aparelho."
+            mensagemApagado="Pacote Livros e cursos apagado deste aparelho. Suas anotações e escolhas continuam como estavam."
+            baixar={baixarLivros}
+            apagar={apagarLivros}
             recarregar={recarregar}
           />
         ) : null}

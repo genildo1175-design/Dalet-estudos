@@ -443,3 +443,164 @@ export async function apagarPacote(
 
 export const apagarEstudo = (): Promise<void> => apagarPacote('estudo');
 export const apagarBusca = (): Promise<void> => apagarPacote('busca');
+
+/* ------------------------------------------------------------------ */
+/* Fase 3 — Imagens das revistas + Livros/Cursos em texto              */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Pacotes separados, só Modo Estudo (revistas, Biblioteca de estudo
+ * e cursos moram no Estudo; Base continua nos dois modos):
+ * - Imagens (`dalet-downloads-imagens-v1`): imagens das revistas e
+ *   módulos de estudo nas URLs públicas — o service worker acha a
+ *   cópia do pacote antes da rede.
+ * - Livros (`dalet-downloads-livros-v1`): textos dos livros antigos
+ *   e dos cursos em /dados/... — carregarDadosServidor lê o pacote
+ *   completo antes da rede. Áudio dos cursos NÃO entra (Fase 4).
+ * A lista exata mora nos manifestos versionados
+ * /dados/downloads-{imagens,livros}-v1.json (gerados do repo na
+ * publicação), para a lista não pesar no JS. Tamanho mostrado
+ * antes de baixar; meta por último; incompleto sem meta e cache
+ * incompleto apagado se não havia pacote; apagar só o pacote.
+ */
+export const IMAGENS_BAIXAR_MB = 32.6;
+export const IMAGENS_GUARDAR_MB = 32.6;
+export const LIVROS_BAIXAR_MB = 3.4;
+export const LIVROS_GUARDAR_MB = 13.2;
+
+interface ManifestoPacote {
+  arquivos: Array<{ url: string; bytes: number }>;
+  totalBytes: number;
+}
+
+async function baixarManifesto(
+  pacote: 'imagens' | 'livros',
+  aoProgredir: (feito: number, total: number) => void,
+): Promise<EstadoPacote> {
+  if (typeof caches === 'undefined') {
+    throw new Error('Este navegador não guarda downloads. Abra o Dalet instalado ou no Chrome.');
+  }
+  await pedirPersistencia();
+  const urlManifesto = pacote === 'imagens'
+    ? '/dados/downloads-imagens-v1.json'
+    : '/dados/downloads-livros-v1.json';
+  const respostaManifesto = await fetch(urlManifesto, {
+    credentials: 'same-origin',
+    headers: { 'x-dalet-download-pacote': '1' },
+  }).catch(() => null);
+  if (!respostaManifesto?.ok) {
+    throw new Error('Não foi possível começar o download. Confira a internet e tente de novo.');
+  }
+  const envelope = (await respostaManifesto.json().catch(() => null)) as {
+    versao?: number; dados?: ManifestoPacote;
+  } | null;
+  const manifesto = envelope?.versao === 1 ? envelope.dados : null;
+  if (!manifesto || !Array.isArray(manifesto.arquivos) || manifesto.arquivos.length === 0) {
+    throw new Error('A lista do pacote veio em formato inesperado e nada foi guardado.');
+  }
+  for (const arquivo of manifesto.arquivos) {
+    if (!arquivo.url.startsWith('/') || arquivo.url.startsWith('//') ||
+        !(arquivo.bytes > 0)) {
+      throw new Error('A lista do pacote veio em formato inesperado e nada foi guardado.');
+    }
+  }
+  const tinhaPacote = (await metaPacote(pacote)) !== null;
+  const cache = await caches.open(CACHE_DO_PACOTE[pacote]);
+  try {
+    let feito = 0;
+    for (const arquivo of manifesto.arquivos) {
+      const resposta = await fetch(arquivo.url, {
+        credentials: 'same-origin',
+        headers: { 'x-dalet-download-pacote': '1' },
+      }).catch(() => null);
+      if (!resposta?.ok) {
+        throw new Error('O download parou no meio e nada foi guardado como pacote. Confira a internet e tente de novo.');
+      }
+      await cache.put(arquivo.url, resposta);
+      feito += 1;
+      aoProgredir(feito, manifesto.arquivos.length);
+    }
+    await cache.put(META_DO_PACOTE[pacote], new Response(JSON.stringify({
+      baixadoEm: new Date().toISOString(),
+      arquivos: manifesto.arquivos.length,
+      bytes: manifesto.totalBytes,
+    }), { headers: { 'Content-Type': 'application/json' } }));
+  } catch (erro) {
+    if (!tinhaPacote) await caches.delete(CACHE_DO_PACOTE[pacote]);
+    throw erro;
+  }
+  return estadoPacote(pacote);
+}
+
+export const estadoImagens = (): Promise<EstadoPacote> => estadoPacote('imagens');
+export const estadoLivros = (): Promise<EstadoPacote> => estadoPacote('livros');
+/**
+ * Imagens das revistas moram em src/assets/images/<revista>/ e o
+ * Vite emite /assets/<nome>-<hash>.webp: a lista exata só existe
+ * no build. import.meta.glob (só URLs, preguiçoso neste módulo)
+ * entrega as URLs reais sem manifesto nem mover arquivo — e sem
+ * baixar imagem nenhuma até a pessoa tocar em Baixar. Só pastas
+ * de revistas/módulos do Modo Estudo (329 imagens, 32.604.588 B
+ * medidos na main afe2a49); imagens do Simples (devocional,
+ * livros, palavra de hoje, início) não entram neste pacote.
+ */
+const URLS_IMAGENS_REVISTAS = Object.values(
+  import.meta.glob(
+    [
+      '../../assets/images/escatologia/*.webp',
+      '../../assets/images/genealogias/*.webp',
+      '../../assets/images/linha-do-tempo/*.webp',
+      '../../assets/images/simbolismo/*.webp',
+      '../../assets/images/tabernaculo/*.webp',
+      '../../assets/images/tempos-de-deus/*.webp',
+      '../../assets/images/povos/*.webp',
+      '../../assets/images/podcast/*.webp',
+      '../../assets/images/sermoes/*.webp',
+    ],
+    { eager: true, query: '?url', import: 'default' },
+  ) as Record<string, string>,
+);
+
+export async function baixarImagens(
+  aoProgredir: (feito: number, total: number) => void,
+): Promise<EstadoPacote> {
+  if (typeof caches === 'undefined') {
+    throw new Error('Este navegador não guarda downloads. Abra o Dalet instalado ou no Chrome.');
+  }
+  const urls = [...new Set(URLS_IMAGENS_REVISTAS)];
+  if (urls.length === 0) {
+    throw new Error('A lista de imagens veio vazia e nada foi guardado.');
+  }
+  await pedirPersistencia();
+  const tinhaPacote = (await metaPacote('imagens')) !== null;
+  const cache = await caches.open(CACHE_DO_PACOTE.imagens);
+  try {
+    let feito = 0;
+    for (const url of urls) {
+      const resposta = await fetch(url, {
+        credentials: 'same-origin',
+        headers: { 'x-dalet-download-pacote': '1' },
+      }).catch(() => null);
+      if (!resposta?.ok) {
+        throw new Error('O download parou no meio e nada foi guardado como pacote. Confira a internet e tente de novo.');
+      }
+      await cache.put(url, resposta);
+      feito += 1;
+      aoProgredir(feito, urls.length);
+    }
+    await cache.put(META_DO_PACOTE.imagens, new Response(JSON.stringify({
+      baixadoEm: new Date().toISOString(),
+      arquivos: urls.length,
+      bytes: 32604588,
+    }), { headers: { 'Content-Type': 'application/json' } }));
+  } catch (erro) {
+    if (!tinhaPacote) await caches.delete(CACHE_DO_PACOTE.imagens);
+    throw erro;
+  }
+  return estadoPacote('imagens');
+}
+export function baixarLivros(
+  aoProgredir: (feito: number, total: number) => void,
+): Promise<EstadoPacote> { return baixarManifesto('livros', aoProgredir); }
+export const apagarImagens = (): Promise<void> => apagarPacote('imagens');
+export const apagarLivros = (): Promise<void> => apagarPacote('livros');

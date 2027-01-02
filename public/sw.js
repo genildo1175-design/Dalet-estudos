@@ -477,6 +477,34 @@ self.addEventListener('fetch', (evento) => {
     return;
   }
 
+  // Pacotes Imagens e Livros/Cursos (Downloads, Fase 3): meta só
+  // da cópia; os arquivos moram nas URLs públicas e caches.match
+  // acha a cópia do pacote antes da rede (imagens e /dados/).
+  if (mesmoSite && url.pathname.startsWith('/offline-imagens/')) {
+    evento.respondWith(
+      caches.open('dalet-downloads-imagens-v1')
+        .then((cache) => cache.match(url.pathname))
+        .then((guardado) => guardado ?? new Response('', { status: 404 })),
+    );
+    return;
+  }
+  if (mesmoSite && url.pathname.startsWith('/offline-livros/')) {
+    evento.respondWith(
+      caches.open('dalet-downloads-livros-v1')
+        .then((cache) => cache.match(url.pathname))
+        .then((guardado) => guardado ?? new Response('', { status: 404 })),
+    );
+    return;
+  }
+
+  // Download de pacote: rede de verdade, sem duplicar no cache
+  // de navegação/tetos — quem guarda é o cache do pacote.
+  if (pedido.headers.get('x-dalet-download-pacote') === '1' &&
+      !/^\/dados\/(?:[^/]+\/)*[^/]+-v\d+\.json$/.test(url.pathname)) {
+    evento.respondWith(fetch(pedido));
+    return;
+  }
+
   // Áudio da casa fora do site oficial: local primeiro, reserva
   // no site oficial quando falta na cópia (inclusive Range).
   if (mesmoSite && self.location.origin !== SITE_OFICIAL && ehAudioDaCasa(url)) {

@@ -1,0 +1,265 @@
+{
+ "versao": 1,
+ "fonte": "Manifesto Downloads Fase 3 — livros e cursos em texto (main afe2a49)",
+ "dados": {
+  "arquivos": [
+   {
+    "url": "/dados/cursos/professor-96-v2.json",
+    "bytes": 675191
+   },
+   {
+    "url": "/dados/enoque-pt-v1.json",
+    "bytes": 235644
+   },
+   {
+    "url": "/dados/enoque-v1.json",
+    "bytes": 216476
+   },
+   {
+    "url": "/dados/jasar-pt-v1.json",
+    "bytes": 916174
+   },
+   {
+    "url": "/dados/jasar-v1.json",
+    "bytes": 836951
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro01-en-v1.json",
+    "bytes": 138029
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro01-pt-v1.json",
+    "bytes": 134622
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro02-en-v1.json",
+    "bytes": 148851
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro02-pt-v1.json",
+    "bytes": 147869
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro03-en-v1.json",
+    "bytes": 136233
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro03-pt-v1.json",
+    "bytes": 133802
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro04-en-v1.json",
+    "bytes": 145632
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro04-pt-v1.json",
+    "bytes": 145479
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro05-en-v1.json",
+    "bytes": 145872
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro05-pt-v1.json",
+    "bytes": 145870
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro06-en-v1.json",
+    "bytes": 167246
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro06-pt-v1.json",
+    "bytes": 165344
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro07-en-v1.json",
+    "bytes": 172029
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro07-pt-v1.json",
+    "bytes": 169895
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro08-en-v1.json",
+    "bytes": 186458
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro08-pt-v1.json",
+    "bytes": 184972
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro09-en-v1.json",
+    "bytes": 120420
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro09-pt-v1.json",
+    "bytes": 118718
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro10-en-v1.json",
+    "bytes": 118576
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro10-pt-v1.json",
+    "bytes": 116803
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro11-en-v1.json",
+    "bytes": 122375
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro11-pt-v1.json",
+    "bytes": 121167
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro12-en-v1.json",
+    "bytes": 143720
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro12-pt-v1.json",
+    "bytes": 142072
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro13-en-v1.json",
+    "bytes": 148636
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro13-pt-v1.json",
+    "bytes": 147251
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro14-en-v1.json",
+    "bytes": 169334
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro14-pt-v1.json",
+    "bytes": 169621
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro15-en-v1.json",
+    "bytes": 152904
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro15-pt-v1.json",
+    "bytes": 156626
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro16-en-v1.json",
+    "bytes": 135583
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro16-pt-v1.json",
+    "bytes": 137533
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro17-en-v1.json",
+    "bytes": 135305
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro17-pt-v1.json",
+    "bytes": 137173
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro18-en-v1.json",
+    "bytes": 137079
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro18-pt-v1.json",
+    "bytes": 139017
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro19-en-v1.json",
+    "bytes": 122557
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro19-pt-v1.json",
+    "bytes": 124695
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro20-en-v1.json",
+    "bytes": 86074
+   },
+   {
+    "url": "/dados/josefo/antiguidades-livro20-pt-v1.json",
+    "bytes": 86125
+   },
+   {
+    "url": "/dados/josefo/guerra-livro01-en-v1.json",
+    "bytes": 278916
+   },
+   {
+    "url": "/dados/josefo/guerra-livro01-pt-v1.json",
+    "bytes": 279761
+   },
+   {
+    "url": "/dados/josefo/guerra-livro02-en-v1.json",
+    "bytes": 220466
+   },
+   {
+    "url": "/dados/josefo/guerra-livro02-pt-v1.json",
+    "bytes": 221434
+   },
+   {
+    "url": "/dados/josefo/guerra-livro03-en-v1.json",
+    "bytes": 139233
+   },
+   {
+    "url": "/dados/josefo/guerra-livro03-pt-v1.json",
+    "bytes": 142009
+   },
+   {
+    "url": "/dados/josefo/guerra-livro04-en-v1.json",
+    "bytes": 173056
+   },
+   {
+    "url": "/dados/josefo/guerra-livro04-pt-v1.json",
+    "bytes": 174389
+   },
+   {
+    "url": "/dados/josefo/guerra-livro05-en-v1.json",
+    "bytes": 165871
+   },
+   {
+    "url": "/dados/josefo/guerra-livro05-pt-v1.json",
+    "bytes": 169102
+   },
+   {
+    "url": "/dados/josefo/guerra-livro06-en-v1.json",
+    "bytes": 124156
+   },
+   {
+    "url": "/dados/josefo/guerra-livro06-pt-v1.json",
+    "bytes": 124346
+   },
+   {
+    "url": "/dados/josefo/guerra-livro07-en-v1.json",
+    "bytes": 116397
+   },
+   {
+    "url": "/dados/josefo/guerra-livro07-pt-v1.json",
+    "bytes": 117334
+   },
+   {
+    "url": "/dados/livros-contexto-v1.json",
+    "bytes": 323351
+   },
+   {
+    "url": "/dados/murray-permanecer-v1.json",
+    "bytes": 304970
+   },
+   {
+    "url": "/dados/pember-pt-v1.json",
+    "bytes": 765537
+   },
+   {
+    "url": "/dados/pember-v1.json",
+    "bytes": 742607
+   },
+   {
+    "url": "/dados/personagens-v1.json",
+    "bytes": 117618
+   }
+  ],
+  "totalBytes": 13238556
+ }
+}

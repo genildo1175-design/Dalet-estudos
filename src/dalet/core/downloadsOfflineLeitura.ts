@@ -32,23 +32,33 @@
 export const CACHE_DOWNLOADS_BASE = 'dalet-downloads-base-v1';
 export const CACHE_DOWNLOADS_ESTUDO = 'dalet-downloads-estudo-v1';
 export const CACHE_DOWNLOADS_BUSCA = 'dalet-downloads-busca-v1';
+export const CACHE_DOWNLOADS_IMAGENS = 'dalet-downloads-imagens-v1';
+export const CACHE_DOWNLOADS_LIVROS = 'dalet-downloads-livros-v1';
 
 export const META_BASE_URL = '/offline-base/meta.json';
 export const META_ESTUDO_URL = '/offline-estudo/meta.json';
 export const META_BUSCA_URL = '/offline-busca/meta.json';
+export const META_IMAGENS_URL = '/offline-imagens/meta.json';
+export const META_LIVROS_URL = '/offline-livros/meta.json';
+export const MANIFESTO_IMAGENS_URL = '/dados/downloads-imagens-v1.json';
+export const MANIFESTO_LIVROS_URL = '/dados/downloads-livros-v1.json';
 
-export type PacoteOffline = 'base' | 'estudo' | 'busca';
+export type PacoteOffline = 'base' | 'estudo' | 'busca' | 'imagens' | 'livros';
 
 export const CACHE_DO_PACOTE: Record<PacoteOffline, string> = {
   base: CACHE_DOWNLOADS_BASE,
   estudo: CACHE_DOWNLOADS_ESTUDO,
   busca: CACHE_DOWNLOADS_BUSCA,
+  imagens: CACHE_DOWNLOADS_IMAGENS,
+  livros: CACHE_DOWNLOADS_LIVROS,
 };
 
 export const META_DO_PACOTE: Record<PacoteOffline, string> = {
   base: META_BASE_URL,
   estudo: META_ESTUDO_URL,
   busca: META_BUSCA_URL,
+  imagens: META_IMAGENS_URL,
+  livros: META_LIVROS_URL,
 };
 
 /**
@@ -60,7 +70,9 @@ export const META_DO_PACOTE: Record<PacoteOffline, string> = {
 export function cardsDownloadsVisiveis(
   modo: 'simples' | 'estudo',
 ): PacoteOffline[] {
-  return modo === 'estudo' ? ['base', 'estudo', 'busca'] : ['base'];
+  return modo === 'estudo'
+    ? ['base', 'estudo', 'busca', 'imagens', 'livros']
+    : ['base'];
 }
 
 /* ------------------------------------------------------------------ */
@@ -162,7 +174,7 @@ export async function pacoteBaixado(pacote: PacoteOffline): Promise<boolean> {
 export async function lerDadosDeDownloads(
   url: string,
 ): Promise<Response | null> {
-  for (const pacote of ['estudo', 'busca'] as const) {
+  for (const pacote of ['estudo', 'busca', 'livros'] as const) {
     if (!(await pacoteBaixado(pacote))) continue;
     const cache = await abrirCache(CACHE_DO_PACOTE[pacote]);
     if (!cache) continue;
