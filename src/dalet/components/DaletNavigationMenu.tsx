@@ -74,6 +74,10 @@ export function DaletNavigationMenu({
   // ADM só para o dono: o item nasce escondido e só entra depois
   // que o servidor confirma a conta. Sem sessão, nem pergunta.
   const [ehDono, setEhDono] = useState(false);
+  // Reconferir a cada abertura do menu do celular: quem entrou na
+  // conta (ou teve a sessão renovada) depois da primeira tela vê o
+  // ADM sem precisar fechar e reabrir o aplicativo. Com a resposta
+  // guardada, reconferir não chama o servidor de novo.
   useEffect(() => {
     let vivo = true;
     void ehDonoDoDalet().then((dono) => {
@@ -82,7 +86,7 @@ export function DaletNavigationMenu({
     return () => {
       vivo = false;
     };
-  }, []);
+  }, [mobileOpen]);
   const categorias = categoriasMenuDoModo(
     DALET_NAVIGATION_CATEGORIES,
     DALET_MODULES,

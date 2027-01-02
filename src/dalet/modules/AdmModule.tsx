@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { tokenDaSessao } from '../adm/donoGate';
+import { tokenValidoDaSessao } from '../adm/donoGate';
 
 /**
  * DALET | ADM — dashboard do dono (base preparada em 1 jan 2027,
@@ -69,7 +69,9 @@ export default function AdmModule() {
   const [filtroModulo, setFiltroModulo] = useState('todos');
 
   const carregar = useCallback(async () => {
-    const token = tokenDaSessao();
+    // Token válido: renova a sessão vencida antes de chamar,
+    // igual ao portão do menu (defeito mobile de 1 jan 2027).
+    const token = await tokenValidoDaSessao();
     if (!token) {
       setEstado({ tipo: 'sem-sessao' });
       return;
