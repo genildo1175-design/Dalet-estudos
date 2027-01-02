@@ -2,6 +2,7 @@ import { abrirLeitura, type DaletDestino } from '../core/destinos';
 import {
   guardarUltimaTela, lerUltimaTela, linkDeContaNoEndereco,
 } from '../core/ultimaTela';
+import { enderecoTemQr } from '../sincronizacao/loginQr';
 import { moduloVisivelNoModo, useModoApp } from '../core/modoApp';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
@@ -92,7 +93,9 @@ export function DaletShell() {
           bottomTabOverride: null,
           scrollTop: 0,
         }
-      : typeof window !== 'undefined' && linkDeContaNoEndereco(window.location.hash)
+      : typeof window !== 'undefined' &&
+        (linkDeContaNoEndereco(window.location.hash) ||
+          enderecoTemQr(window.location.hash))
       ? {
           moduleId: 'conta-sincronizacao' as DaletModuleId,
           navItemId: 'nav-conta-sincronizacao',
@@ -325,9 +328,11 @@ export function DaletShell() {
       // Âncora interna antiga (#dev-dia-30) não viaja para outra tela:
       // sem limpar, o endereço dizia Devocional com a Biblioteca aberta.
       // Link da Conta mantém o hash (a sessão é adotada a partir dele).
-      const endereco = linkDeContaNoEndereco(window.location.hash)
-        ? ''
-        : window.location.pathname + window.location.search;
+      const endereco =
+        linkDeContaNoEndereco(window.location.hash) ||
+        enderecoTemQr(window.location.hash)
+          ? ''
+          : window.location.pathname + window.location.search;
       window.history.pushState({ daletNavDepth: pushed.past.length }, '', endereco);
     }
     applyPage(next);
@@ -337,7 +342,10 @@ export function DaletShell() {
   // sem recarregar; mesmo assim a tela certa é a Conta.
   useEffect(() => {
     const aoMudarEndereco = () => {
-      if (!linkDeContaNoEndereco(window.location.hash)) return;
+      if (
+        !linkDeContaNoEndereco(window.location.hash) &&
+        !enderecoTemQr(window.location.hash)
+      ) return;
       navigateToPage({
         moduleId: 'conta-sincronizacao',
         navItemId: 'nav-conta-sincronizacao',
