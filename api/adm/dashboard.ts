@@ -1,11 +1,28 @@
-// Dashboard ADM do Dalet Estudos (base preparada em 1 jan 2027).
-// Só o dono: a sessão é conferida no Supabase Auth e o user_id precisa
-// estar em dalet_adm_donos. Esconder o menu não é trava — chamar este
-// endereço direto sem ser dono recebe 403. A chave secreta
-// (service_role) mora só nas variáveis do servidor, nunca na tela.
-// Nenhum conteúdo privado é lido aqui: nada de anotação, oração,
-// favorito ou leitura de ninguém — só acessos, módulos e registro
-// de ações do próprio ADM.
+// Dashboard ADM do Dalet Estudos (base preparada em 1 jan 2027,
+// escrita acrescentada na preparação do ADM novo).
+// Só o dono: a sessão é conferida no Supabase Auth e o user_id
+// precisa estar em dalet_adm_donos. Esconder o menu não é trava —
+// chamar este endereço direto sem ser dono recebe 403. A chave
+// secreta (service_role) mora só nas variáveis do servidor, nunca
+// na tela. Nenhum conteúdo privado é lido aqui: nada de anotação,
+// oração, favorito ou leitura de ninguém — só acessos, módulos,
+// tema, aviso ativo e registro de ações do próprio ADM.
+//
+// Tolerância pré-013: se o SQL 013 ainda não rodou (sem colunas
+// estudo_ligado/ligado e sem tabelas de config/avisos), o painel
+// continua respondendo com os padrões (tema 'atual', aviso null,
+// tudo ligado) em vez de quebrar. A ordem recomendada continua
+// sendo rodar o SQL 013 antes de publicar o código.
+import {
+  chamarRest,
+  conferirDono,
+  falta013,
+  responder,
+  type ConfigServidor,
+  type PedidoAdm,
+  type RespostaAdm,
+} from './_dono.ts';
+
 export interface AcessoAdm {
   nome: string | null;
   email: string;
@@ -15,6 +32,8 @@ export interface AcessoAdm {
   valido_ate: string | null;
   convite_estado: string;
   criado_em: string;
+  // Ausente só em leitura pré-013; a resposta sempre traz boolean.
+  estudo_ligado?: boolean;
 }
 
 export interface ModuloAdm {
@@ -23,6 +42,8 @@ export interface ModuloAdm {
   estado: string;
   acesso: string;
   atualizado_em: string;
+  // Ausente só em leitura pré-013; a resposta sempre traz boolean.
+  ligado?: boolean;
 }
 
 function diasAte(data: string | null, hoje: Date): number | null {
@@ -38,7 +59,10 @@ export function resumoAcessos(acessos: AcessoAdm[], hoje = new Date()) {
   return {
     total: acessos.length,
     ativos: ativos.length,
+    // Com estudo = chave ligada E data dentro do prazo. Desligar
+    // a chave tira a pessoa desta conta mesmo com data futura.
     comEstudo: ativos.filter((a) => {
+      if (a.estudo_ligado === false) return false;
       const dias = diasAte(a.estudo_ate, hoje);
       return dias !== null && dias >= 0;
     }).length,
@@ -54,22 +78,67 @@ export function resumoAcessos(acessos: AcessoAdm[], hoje = new Date()) {
   };
 }
 
-interface PedidoAdm {
-  method?: string;
-  query?: Record<string, string | string[] | undefined>;
-  headers?: Record<string, string | string[] | undefined>;
-}
-interface RespostaAdm {
-  status: (codigo: number) => RespostaAdm;
-  setHeader: (nome: string, valor: string) => void;
-  json: (corpo: unknown) => void;
-  end: () => void;
+const TEMAS = ['atual', 'azul', 'branco'];
+
+// Acessos com estudo_ligado; pré-013, relê sem a coluna e assume
+// ligado (era o comportamento antes da chave existir).
+async function lerAcessos(config: ConfigServidor): Promise<AcessoAdm[] | null> {
+  const base = 'nome,email,papel,ativo,estudo_ate,valido_ate,convite_estado,criado_em';
+  const comColuna = await chamarRest(
+    config,
+    `dalet_adm_acessos?select=${base},estudo_ligado&order=criado_em.asc&limit=500`,
+  );
+  if (comColuna.ok && Array.isArray(comColuna.dados)) {
+    return (comColuna.dados as AcessoAdm[]).map((a) => ({
+      ...a,
+      estudo_ligado: a.estudo_ligado !== false,
+    }));
+  }
+  if (!falta013(comColuna)) return null;
+  const semColuna = await chamarRest(
+    config,
+    `dalet_adm_acessos?select=${base}&order=criado_em.asc&limit=500`,
+  );
+  if (!semColuna.ok || !Array.isArray(semColuna.dados)) return null;
+  return (semColuna.dados as AcessoAdm[]).map((a) => ({ ...a, estudo_ligado: true }));
 }
 
-function responder(res: RespostaAdm, codigo: number, corpo: unknown): void {
-  res.status(codigo);
-  res.setHeader('Cache-Control', 'no-store');
-  res.json(corpo);
+// Módulos com ligado; pré-013, relê sem a coluna e assume ligado.
+async function lerModulos(config: ConfigServidor): Promise<ModuloAdm[] | null> {
+  const base = 'modulo_id,nome,estado,acesso,atualizado_em';
+  const comColuna = await chamarRest(
+    config,
+    `dalet_adm_modulos?select=${base},ligado&order=nome.asc&limit=200`,
+  );
+  if (comColuna.ok && Array.isArray(comColuna.dados)) {
+    return (comColuna.dados as ModuloAdm[]).map((m) => ({
+      ...m,
+      ligado: m.ligado !== false,
+    }));
+  }
+  if (!falta013(comColuna)) return null;
+  const semColuna = await chamarRest(
+    config,
+    `dalet_adm_modulos?select=${base}&order=nome.asc&limit=200`,
+  );
+  if (!semColuna.ok || !Array.isArray(semColuna.dados)) return null;
+  return (semColuna.dados as ModuloAdm[]).map((m) => ({ ...m, ligado: true }));
+}
+
+// Tema guardado; sem tabela/linha/valor válido, padrão 'atual'.
+async function lerTema(config: ConfigServidor): Promise<string> {
+  const r = await chamarRest(config, 'dalet_adm_config?select=valor&chave=eq.tema&limit=1');
+  if (!r.ok || !Array.isArray(r.dados)) return 'atual';
+  const valor = (r.dados[0] as { valor?: string } | undefined)?.valor;
+  return valor && TEMAS.includes(valor) ? valor : 'atual';
+}
+
+// Aviso ativo; sem tabela ou sem ativo, null.
+async function lerAviso(config: ConfigServidor): Promise<{ texto: string } | null> {
+  const r = await chamarRest(config, 'dalet_adm_avisos?select=texto&ativo=eq.true&limit=1');
+  if (!r.ok || !Array.isArray(r.dados)) return null;
+  const texto = (r.dados[0] as { texto?: string } | undefined)?.texto;
+  return typeof texto === 'string' && texto.length > 0 ? { texto } : null;
 }
 
 export default async function handler(req: PedidoAdm, res: RespostaAdm): Promise<void> {
@@ -77,86 +146,38 @@ export default async function handler(req: PedidoAdm, res: RespostaAdm): Promise
     responder(res, 405, { erro: 'Método não permitido.' });
     return;
   }
-  const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
-  const anon = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || '';
-  const secreta = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
-  if (!url || !anon || !secreta) {
-    responder(res, 503, { erro: 'ADM ainda não configurado no servidor.' });
+  const conferencia = await conferirDono(req);
+  if (!conferencia.ok) {
+    responder(res, conferencia.codigo, { erro: conferencia.erro });
     return;
   }
-  const cabecalho = req.headers?.authorization;
-  const bruto = Array.isArray(cabecalho) ? cabecalho[0] : cabecalho;
-  const token = bruto?.startsWith('Bearer ') ? bruto.slice(7).trim() : '';
-  if (!token) {
-    responder(res, 401, { erro: 'Entre na sua conta para abrir o ADM.' });
-    return;
-  }
-  // 1) A sessão é de verdade? Quem diz é o Supabase Auth, não a tela.
-  const usuarioResposta = await fetch(`${url}/auth/v1/user`, {
-    headers: { apikey: anon, Authorization: `Bearer ${token}` },
-  }).catch(() => null);
-  if (!usuarioResposta || !usuarioResposta.ok) {
-    responder(res, 401, { erro: 'Sessão inválida ou vencida. Entre de novo.' });
-    return;
-  }
-  const usuario = (await usuarioResposta.json().catch(() => null)) as
-    | { id?: string; email?: string }
-    | null;
-  if (!usuario?.id) {
-    responder(res, 401, { erro: 'Sessão inválida ou vencida. Entre de novo.' });
-    return;
-  }
-  const cabecalhoSecreto = {
-    apikey: secreta,
-    Authorization: `Bearer ${secreta}`,
-    Accept: 'application/json',
-  };
-  // 2) É o dono? Só quem está em dalet_adm_donos passa.
-  const donoResposta = await fetch(
-    `${url}/rest/v1/dalet_adm_donos?select=user_id&user_id=eq.${encodeURIComponent(usuario.id)}&limit=1`,
-    { headers: cabecalhoSecreto },
-  ).catch(() => null);
-  const donos = donoResposta?.ok
-    ? ((await donoResposta.json().catch(() => [])) as unknown[])
-    : [];
-  if (!Array.isArray(donos) || donos.length === 0) {
-    responder(res, 403, { erro: 'Esta área é só do dono do Dalet.' });
-    return;
-  }
-  const soConferir = req.query?.so === 'conferir';
-  if (soConferir) {
+  const ctx = conferencia.contexto;
+  if (req.query?.so === 'conferir') {
     responder(res, 200, { dono: true });
     return;
   }
-  // 3) Dono conferido: acessos, módulos e ações recentes. Nada privado.
-  const [acessosResposta, modulosResposta, acoesResposta] = await Promise.all([
-    fetch(
-      `${url}/rest/v1/dalet_adm_acessos?select=nome,email,papel,ativo,estudo_ate,valido_ate,convite_estado,criado_em&order=criado_em.asc&limit=500`,
-      { headers: cabecalhoSecreto },
-    ).catch(() => null),
-    fetch(
-      `${url}/rest/v1/dalet_adm_modulos?select=modulo_id,nome,estado,acesso,atualizado_em&order=nome.asc&limit=200`,
-      { headers: cabecalhoSecreto },
-    ).catch(() => null),
-    fetch(
-      `${url}/rest/v1/dalet_adm_acoes?select=acao,alvo,criado_em&order=criado_em.desc&limit=20`,
-      { headers: cabecalhoSecreto },
-    ).catch(() => null),
+  // Dono conferido: acessos, módulos, tema, aviso e ações
+  // recentes. Nada privado.
+  const [acessos, modulos, tema, aviso, acoesResposta] = await Promise.all([
+    lerAcessos(ctx),
+    lerModulos(ctx),
+    lerTema(ctx),
+    lerAviso(ctx),
+    chamarRest(ctx, 'dalet_adm_acoes?select=acao,alvo,criado_em&order=criado_em.desc&limit=20'),
   ]);
-  if (!acessosResposta?.ok || !modulosResposta?.ok) {
+  if (!acessos || !modulos) {
     responder(res, 502, { erro: 'Não foi possível ler os dados do ADM agora.' });
     return;
   }
-  const acessos = (await acessosResposta.json().catch(() => [])) as AcessoAdm[];
-  const modulos = (await modulosResposta.json().catch(() => [])) as ModuloAdm[];
-  const acoes = acoesResposta?.ok
-    ? ((await acoesResposta.json().catch(() => [])) as unknown[])
-    : [];
+  const acoes =
+    acoesResposta.ok && Array.isArray(acoesResposta.dados) ? acoesResposta.dados : [];
   responder(res, 200, {
     dono: true,
     resumo: resumoAcessos(acessos),
     acessos,
     modulos,
+    tema,
+    aviso,
     acoes,
     geradoEm: new Date().toISOString(),
   });
