@@ -80,6 +80,13 @@ export function DaletNavigationMenu({
   // guardada, reconferir não chama o servidor de novo.
   useEffect(() => {
     let vivo = true;
+    // Abrir o menu também confere se há versão nova: cópia
+    // antiga presa sem aviso foi o defeito de 1 jan 2027. O
+    // pedido vai por evento para não acoplar o menu ao
+    // instalável (quem escuta é AvisosInstalavel).
+    if (mobileOpen) {
+      window.dispatchEvent(new Event('dalet-conferir-versao'));
+    }
     void ehDonoDoDalet().then((dono) => {
       if (vivo) setEhDono(dono);
     });
