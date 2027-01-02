@@ -137,19 +137,13 @@ export function DaletNavigationMenu({
   const rotuloItem = (item: DaletNavToolItem) =>
     item.id === 'nav-leitor-biblico' ? 'Ler a Bíblia' : item.label;
 
-  // Menu principal direto (correções de Genildo, 25 dez 2026):
-  // categoria de um item só com o mesmo nome do item — o Centro de
-  // Estudos no lugar de "Idiomas Originais" — abre direto, sem
-  // submenu repetindo o que já mora dentro dele. Bíblia também:
-  // ficou só Ler a Bíblia (Comparação e Interlinear moram no
-  // Centro), então abre direto com esse rótulo, sem submenu de um
-  // item só.
+  // Menu principal direto: categoria de um item só abre direto, sem
+  // submenu repetindo o destino (Centro, Bíblia, Devocional, Conta,
+  // Central de Oração e Telão). Defeito de 1 jan 2027: "Devocional"
+  // só expandia para "Devocional do dia" e a tela ficava onde estava
+  // (Biblioteca no print), porque o rótulo do item difere do título.
   const itemDireto = (category: DaletNavCategory) =>
-    category.items.length === 1 &&
-    (category.items[0].label === category.title ||
-      category.id === 'cat-biblia')
-      ? category.items[0]
-      : null;
+    category.items.length === 1 ? category.items[0] : null;
 
   // Item ativo: pelo item tocado ou pelo destino tipado aberto
   // (aba da Biblioteca vinda da barra horizontal, busca ou última

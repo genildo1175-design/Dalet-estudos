@@ -1,4 +1,4 @@
-import { Children, isValidElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Children, isValidElement, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import type { DaletModuleProps } from '../types/navigation';
 import { abrirCentralOracao, abrirVersiculo } from '../core/destinos';
@@ -1253,6 +1253,19 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool, initi
     const alvo = document.getElementById(initialDestino.ref.id);
     if (alvo) { const t = window.setTimeout(() => alvo.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); return () => window.clearTimeout(t); }
   }, [areas, initialDestino, destinoRequestNonce]);
+  // Âncora no endereço (#dev-dia-30) rola à seção ao abrir; os links
+  // internos abaixo não escrevem hash, para a âncora não vazar para
+  // outra tela nem criar entrada de histórico sem profundidade.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!/^dev-(dia-\d+|capa|metodo|planos|progresso)$/.test(id)) return;
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    return () => window.clearTimeout(t);
+  }, []);
+  const irParaSecao = (evento: MouseEvent, id: string) => {
+    evento.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   const hoje = useMemo(diaDeHoje, []);
   const diaHoje = DIAS[hoje - 1];
   useEffect(() => { setProgresso(lerProgresso()); }, []);
@@ -1314,9 +1327,9 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool, initi
       <Figura src={imgCapa} alt="Amanhecer com Bíblia aberta e lamparina" legenda="Representação artística — a manhã e a Palavra aberta (Salmo 5:3)." />
       <VersiculoChave dia={diaHoje} abrir={abrir} />
       <p>{diaHoje.reflexao[0]}</p>
-      <p className="text-center"><a href={`#${diaHoje.id}`} className="font-semibold text-[var(--dalet-gold-700)] underline decoration-dotted underline-offset-2">Fazer o de hoje ↓</a>{feitoNesteMes(progresso.feitos[diaHoje.id]) ? <span className="text-[var(--dalet-ink-muted)]"> · já feito ✓</span> : null}</p>
+      <p className="text-center"><a href={`#${diaHoje.id}`} onClick={(e) => irParaSecao(e, diaHoje.id)} className="font-semibold text-[var(--dalet-gold-700)] underline decoration-dotted underline-offset-2">Fazer o de hoje ↓</a>{feitoNesteMes(progresso.feitos[diaHoje.id]) ? <span className="text-[var(--dalet-ink-muted)]"> · já feito ✓</span> : null}</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {DIAS.map((d) => <a key={d.id} href={`#${d.id}`} className="rounded-xl border border-[var(--dalet-border)] bg-white/40 p-4 text-center no-underline">
+        {DIAS.map((d) => <a key={d.id} href={`#${d.id}`} onClick={(e) => irParaSecao(e, d.id)} className="rounded-xl border border-[var(--dalet-border)] bg-white/40 p-4 text-center no-underline">
           <p className="text-xs font-semibold tracking-[0.14em] text-[var(--dalet-gold-700)]">DIA {d.numero}{d.numero === hoje ? ' · HOJE' : ''}{feitoNesteMes(progresso.feitos[d.id]) ? ' · ✓' : ''}</p>
           <p className="pt-1 font-dalet-display text-base text-[var(--dalet-olive-950)]">{d.tema}</p>
           <p className="pt-1 text-[13px] leading-relaxed text-[var(--dalet-ink-muted)]">{d.titulo}</p>
@@ -1369,7 +1382,7 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool, initi
         {PLANOS.map((plano) => <div key={plano.nome} className="rounded-xl border border-[var(--dalet-border)] bg-white/40 p-4">
           <p className="text-center font-dalet-display text-base text-[var(--dalet-olive-950)]">{plano.nome}</p>
           <p className="pt-1 text-center text-[13px] leading-relaxed text-[var(--dalet-ink-muted)]">{plano.descricao}</p>
-          <p className="pt-2 text-center text-sm leading-loose">{plano.dias.map((numero, i) => { const d = DIAS[numero - 1]; return <span key={numero}>{i > 0 ? ' → ' : ''}<a href={`#${d.id}`} className="font-semibold text-[var(--dalet-gold-700)] underline decoration-dotted underline-offset-2">Dia {numero} · {d.tema}{feitoNesteMes(progresso.feitos[d.id]) ? ' ✓' : ''}</a></span>; })}</p>
+          <p className="pt-2 text-center text-sm leading-loose">{plano.dias.map((numero, i) => { const d = DIAS[numero - 1]; return <span key={numero}>{i > 0 ? ' → ' : ''}<a href={`#${d.id}`} onClick={(e) => irParaSecao(e, d.id)} className="font-semibold text-[var(--dalet-gold-700)] underline decoration-dotted underline-offset-2">Dia {numero} · {d.tema}{feitoNesteMes(progresso.feitos[d.id]) ? ' ✓' : ''}</a></span>; })}</p>
         </div>)}
       </div>
     </Secao>
@@ -1386,7 +1399,7 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool, initi
           <span className="font-dalet-display text-[15px] text-[var(--dalet-olive-950)]">{titulo}</span>
           <Ref dados={{ rotulo: `${areas.NOMES_LIVROS[livro]} ${capitulo}:${versiculo}`, livro, nome: areas.NOMES_LIVROS[livro], capitulo, versiculo }} assunto={`${plano.nome}, dia ${i + 1}`} abrir={abrir} />
           <span className="text-[13px] text-[var(--dalet-ink-muted)]">{foco}</span>
-          <a href={`#${ligada.id}`} className="text-[13px] font-semibold text-[var(--dalet-gold-700)] underline decoration-dotted underline-offset-2">Ligado: {ligada.rotulo}</a>
+          <a href={`#${ligada.id}`} onClick={(e) => irParaSecao(e, ligada.id)} className="text-[13px] font-semibold text-[var(--dalet-gold-700)] underline decoration-dotted underline-offset-2">Ligado: {ligada.rotulo}</a>
           <button type="button" onClick={() => alternarPasso(plano.id, i + 1)} aria-pressed={feito} aria-label={`Dia ${i + 1} de ${plano.nome}: marcar feito`} className="ml-auto cursor-pointer rounded-full border border-[var(--dalet-gold-700)] px-3 py-0.5 text-[13px] font-semibold text-[var(--dalet-gold-700)]">{feito ? '✓ Feito' : 'Marcar feito'}</button>
         </li>; })}
       </ol>
@@ -1395,7 +1408,7 @@ export default function DevocionalModule({ onNavigateModule, onSelectTool, initi
     <Secao id="dev-progresso" etiqueta="MEU PROGRESSO" titulo="Seu progresso, neste aparelho">
       <p className="text-center">{totalFeitos === 0 ? 'Nenhum dia marcado. Comece pelo de hoje, na capa.' : totalFeitos === DIAS.length ? 'Mês completo: todos os dias feitos. No mês que vem, renova do Dia 1.' : `${totalFeitos} de ${DIAS.length} dias feitos. Continue.`}</p>
       <div className="flex flex-wrap justify-center gap-2">
-        {DIAS.map((d) => <a key={d.id} href={`#${d.id}`} className="rounded-full border border-[var(--dalet-border)] bg-white/40 px-4 py-1.5 text-sm font-semibold text-[var(--dalet-olive-950)] no-underline">Dia {d.numero} · {d.tema}{feitoNesteMes(progresso.feitos[d.id]) ? ' ✓' : ''}</a>)}
+        {DIAS.map((d) => <a key={d.id} href={`#${d.id}`} onClick={(e) => irParaSecao(e, d.id)} className="rounded-full border border-[var(--dalet-border)] bg-white/40 px-4 py-1.5 text-sm font-semibold text-[var(--dalet-olive-950)] no-underline">Dia {d.numero} · {d.tema}{feitoNesteMes(progresso.feitos[d.id]) ? ' ✓' : ''}</a>)}
       </div>
       <p>Progresso salvo só neste aparelho, igual ao fechar e reabrir, só mudando quando você marcar ou desmarcar. Guarde o que Deus falou no Caderno, tipo «devocional».</p>
     </Secao>

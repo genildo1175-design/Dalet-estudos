@@ -73,7 +73,20 @@ export function DaletShell() {
   // Sincronização, onde a sessão é adotada e sincroniza — a
   // última tela guardada não pode engolir o link.
   const [telaInicial] = useState(() =>
-    typeof window !== 'undefined' && linkDeContaNoEndereco(window.location.hash)
+    typeof window !== 'undefined' &&
+    /^#dev-(dia-\d+|capa|metodo|planos|progresso)$/.test(window.location.hash)
+      ? {
+          // Âncora do Devocional no endereço manda na abertura, como o
+          // link da Conta: #dev-dia-30 abre o Devocional no dia 30,
+          // não a última tela guardada (Biblioteca no print).
+          moduleId: 'devocional' as DaletModuleId,
+          navItemId: 'nav-devocional',
+          destino: null,
+          selectedTool: null,
+          bottomTabOverride: null,
+          scrollTop: 0,
+        }
+      : typeof window !== 'undefined' && linkDeContaNoEndereco(window.location.hash)
       ? {
           moduleId: 'conta-sincronizacao' as DaletModuleId,
           navItemId: 'nav-conta-sincronizacao',
@@ -303,7 +316,13 @@ export function DaletShell() {
     const pushed = pushNavigation(navHistoryRef.current, captureCurrentPage(), next);
     if (pushed) {
       navHistoryRef.current = pushed;
-      window.history.pushState({ daletNavDepth: pushed.past.length }, '');
+      // Âncora interna antiga (#dev-dia-30) não viaja para outra tela:
+      // sem limpar, o endereço dizia Devocional com a Biblioteca aberta.
+      // Link da Conta mantém o hash (a sessão é adotada a partir dele).
+      const endereco = linkDeContaNoEndereco(window.location.hash)
+        ? ''
+        : window.location.pathname + window.location.search;
+      window.history.pushState({ daletNavDepth: pushed.past.length }, '', endereco);
     }
     applyPage(next);
   };
