@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import { SumarioRevista } from '../ui/SumarioRevista';
 import {
   adotarSessaoDoLink, apagarOracaoDaNuvem, aparelhoId, definirSenha, entrar,
@@ -14,6 +15,48 @@ function versaoCurta(): string {
     'meta[name=dalet-versao]',
   )?.content;
   return versao ? versao.slice(0, 8) : 'não informada nesta cópia';
+}
+
+/**
+ * Campo de senha com olhinho de mostrar/esconder (pedido de Genildo,
+ * 2 jan 2027, para conferir a senha no celular ao entrar e sincronizar).
+ * Nasce escondido, a escolha não é guardada e a senha nunca sai do campo.
+ */
+function CampoSenha({
+  id, rotulo, autoComplete, valor, aoMudar, classeRotulo,
+}: {
+  id: string;
+  rotulo: string;
+  autoComplete: string;
+  valor: string;
+  aoMudar: (valor: string) => void;
+  classeRotulo: string;
+}) {
+  const [mostrar, setMostrar] = useState(false);
+  return (
+    <>
+      <label className={classeRotulo} htmlFor={id}>{rotulo}</label>
+      <div className="relative mt-1">
+        <input
+          id={id} type={mostrar ? 'text' : 'password'} autoComplete={autoComplete} value={valor}
+          onChange={(e) => aoMudar(e.target.value)}
+          className="min-h-[48px] w-full rounded-xl border border-[var(--dalet-border)] bg-transparent pl-3 pr-14"
+        />
+        <button
+          type="button"
+          aria-label={mostrar ? 'Esconder senha' : 'Mostrar senha'}
+          aria-pressed={mostrar}
+          title={mostrar ? 'Esconder senha' : 'Mostrar senha'}
+          onClick={() => setMostrar((atual) => !atual)}
+          className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-[var(--dalet-ink-muted)]"
+        >
+          {mostrar
+            ? <EyeOff size={22} aria-hidden="true" />
+            : <Eye size={22} aria-hidden="true" />}
+        </button>
+      </div>
+    </>
+  );
 }
 
 /**
@@ -123,11 +166,10 @@ export default function ContaSincronizacaoModule() {
               onChange={(e) => setEmail(e.target.value)}
               className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--dalet-border)] bg-transparent px-3"
             />
-            <label className="mt-3 block text-sm font-semibold" htmlFor="conta-senha">Senha</label>
-            <input
-              id="conta-senha" type="password" autoComplete="current-password" value={senha}
-              onChange={(e) => setSenha(e.target.value)}
-              className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--dalet-border)] bg-transparent px-3"
+            <CampoSenha
+              id="conta-senha" rotulo="Senha" autoComplete="current-password"
+              valor={senha} aoMudar={setSenha}
+              classeRotulo="mt-3 block text-sm font-semibold"
             />
             <button
               type="button" disabled={ocupado || !email || !senha}
@@ -196,11 +238,10 @@ export default function ContaSincronizacaoModule() {
                 Quem entrou pelo link do e-mail não precisa de senha. Defina uma só se quiser
                 entrar digitando e-mail e senha da próxima vez.
               </p>
-              <label className="mt-4 block text-sm font-semibold" htmlFor="conta-nova-senha">Nova senha</label>
-              <input
-                id="conta-nova-senha" type="password" autoComplete="new-password" value={novaSenha}
-                onChange={(e) => setNovaSenha(e.target.value)}
-                className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--dalet-border)] bg-transparent px-3"
+              <CampoSenha
+                id="conta-nova-senha" rotulo="Nova senha" autoComplete="new-password"
+                valor={novaSenha} aoMudar={setNovaSenha}
+                classeRotulo="mt-4 block text-sm font-semibold"
               />
               <button
                 type="button" disabled={ocupado || novaSenha.length < 6}
