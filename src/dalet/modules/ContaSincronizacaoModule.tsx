@@ -6,6 +6,15 @@ import {
   removerAparelho, sair, sessaoAtual, sincronizarAgora,
   SYNC_ORACAO_KEY, type AparelhoSync, type SessaoSync,
 } from '../sincronizacao/sincronizacao';
+import { conferirDono, type EstadoDono } from '../adm/donoGate';
+
+/** Versão curta desta cópia, para conferir no aparelho. */
+function versaoCurta(): string {
+  const versao = document.querySelector<HTMLMetaElement>(
+    'meta[name=dalet-versao]',
+  )?.content;
+  return versao ? versao.slice(0, 8) : 'não informada nesta cópia';
+}
 
 /**
  * DALET | CONTA E SINCRONIZAÇÃO — 30 dez 2026, autorização de Genildo.
@@ -23,7 +32,19 @@ export default function ContaSincronizacaoModule() {
   const [oracao, setOracao] = useState<boolean>(() => oracaoSyncLigada());
   const [aparelhos, setAparelhos] = useState<AparelhoSync[]>([]);
   const [novaSenha, setNovaSenha] = useState('');
+  const [estadoDono, setEstadoDono] = useState<EstadoDono | null>(null);
   const linkTratado = useRef('');
+
+  // Logado sem confirmação de dono não pode ser silêncio total
+  // (defeito de 1 jan 2027: ADM sumiu no celular sem explicação).
+  const conferirAcessoDono = useCallback(async () => {
+    setEstadoDono(await conferirDono().catch(() => 'nao-confirmado'));
+  }, []);
+
+  useEffect(() => {
+    if (sessao) void conferirAcessoDono();
+    else setEstadoDono(null);
+  }, [sessao, conferirAcessoDono]);
 
   const carregarAparelhos = useCallback(async () => {
     setAparelhos(await listarAparelhos().catch(() => []));
@@ -148,6 +169,27 @@ export default function ContaSincronizacaoModule() {
               </div>
             </section>
 
+            {estadoDono === 'nao-confirmado' && (
+              <section
+                role="status"
+                className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5"
+              >
+                <p className="text-sm">
+                  Não foi possível confirmar o acesso de administrador
+                  neste aparelho agora. Confira a internet e tente de
+                  novo; se continuar, feche e abra o Dalet.
+                </p>
+                <button
+                  type="button"
+                  disabled={ocupado}
+                  onClick={() => void conferirAcessoDono()}
+                  className="mt-3 min-h-[48px] rounded-full border border-[var(--dalet-border)] px-5 font-semibold disabled:opacity-50 cursor-pointer"
+                >
+                  Tentar de novo
+                </button>
+              </section>
+            )}
+
             <section className="rounded-2xl border border-[var(--dalet-border)] bg-[var(--dalet-surface)] p-5">
               <h2 className="text-lg font-semibold">Senha (opcional)</h2>
               <p className="mt-1 text-sm text-[var(--dalet-ink-muted)]">
@@ -232,6 +274,9 @@ export default function ContaSincronizacaoModule() {
             {estado}
           </p>
         )}
+        <p className="pb-2 text-center text-xs text-[var(--dalet-ink-muted)]">
+          Versão {versaoCurta()}
+        </p>
       </div>
     </div>
   );
